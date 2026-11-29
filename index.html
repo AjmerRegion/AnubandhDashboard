@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
+  <style>
+    :root {
+      --ip-red: #b91c1c;
+      --ip-red-dark: #7f1d1d;
+      --ip-red-light: #fef2f2;
+      --ip-gold: #f59e0b;
+      --ip-gold-bright: #fbbf24;
+      --ip-gold-soft: #fffbeb;
+      --ip-navy: #1e3a8a;
+      --saffron: #ff9933;
+      --india-green: #138808;
+      --bg: #f4f1ee;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-alt: rgba(250, 248, 245, 0.9);
+      --input-bg: #ffffff;
+      --border: #e5dfd8;
+      --shadow-edge: #ddd4ca;
+      --text: #111827;
+      --muted: #4b5563;
+      --green: #15803d; --green-bg: #dcfce7;
+      --amber: #b45309; --amber-bg: #fef3c7;
+      --red: #b91c1c;   --red-bg: #fee2e2;
+      --control-bg: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%);
+      --kpi-bg: linear-gradient(160deg, #ffffff 0%, #fdfbf8 100%);
+      --tfoot-bg: #fef2f2;
+      --hover-row: #fffbeb;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: rgba(30, 41, 59, 0.96);
+      --surface-alt: rgba(15, 23, 42, 0.72);
+      --input-bg: #0f172a;
+      --border: #334155;
+      --shadow-edge: #020617;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ip-red-light: #3b1111;
+      --ip-gold-soft: #2e2008;
+      --control-bg: linear-gradient(135deg, #1e293b 0%, #2b1414 100%);
+      --kpi-bg: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      --tfoot-bg: #2b1414;
+      --hover-row: #273549;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Cambria, Georgia, 'Times New Roman', serif;
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.35;
+      padding: 12px;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 153, 51, 0.10), transparent 30%),
+        radial-gradient(circle at 88% 92%, rgba(19, 136, 8, 0.08), transparent 30%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg transform='rotate(-22 110 80)' opacity='0.055'%3E%3Cpath d='M55 48 L110 78 L165 48' fill='none' stroke='%23991b1b' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='55' y='45' width='110' height='58' rx='6' fill='none' stroke='%23991b1b' stroke-width='5'/%3E%3Cpath d='M32 60 H50 M24 74 H48 M32 88 H50' stroke='%23d97706' stroke-width='4.5' stroke-linecap='round'/%3E%3Ctext x='110' y='124' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='bold' fill='%237f1d1d' letter-spacing='2'%3EINDIA POST%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.dark-mode {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.06), transparent 32%),
+        radial-gradient(circle at 88% 92%, rgba(185, 28, 28, 0.09), transparent 35%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='160' viewBox='0 0 220 160'%3E%3Cg transform='rotate(-22 110 80)' opacity='0.06'%3E%3Cpath d='M55 48 L110 78 L165 48' fill='none' stroke='%23fbbf24' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='55' y='45' width='110' height='58' rx='6' fill='none' stroke='%23fbbf24' stroke-width='5'/%3E%3Cpath d='M32 60 H50 M24 74 H48 M32 88 H50' stroke='%23f87171' stroke-width='4.5' stroke-linecap='round'/%3E%3Ctext x='110' y='124' text-anchor='middle' font-family='Georgia,serif' font-size='13' font-weight='bold' fill='%23fde68a' letter-spacing='2'%3EINDIA POST%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .container { max-width: 1380px; margin: 0 auto; transition: max-width 0.25s ease; }
+
+    /* Mobile View Mode */
+    body.mobile-view { padding: 8px; font-size: 12px; }
+    body.mobile-view .container { max-width: 440px; }
+    body.mobile-view .hero-header { padding: 12px; gap: 10px; }
+    body.mobile-view .hero-title-wrap h1 { font-size: 15.5px; }
+    body.mobile-view .hero-sub-brand { font-size: 9.5px; }
+    body.mobile-view .seal-group { display: none; }
+    body.mobile-view .filters, body.mobile-view .week-filters, body.mobile-view .analytics-grid { grid-template-columns: 1fr !important; }
+    body.mobile-view .kpi-grid { grid-template-columns: 1fr 1fr !important; gap: 8px; }
+    body.mobile-view .kpi-card { padding: 9px 10px; }
+    body.mobile-view .kpi-value { font-size: 15.5px; }
+    body.mobile-view .kpi-icon-3d { width: 32px; height: 32px; font-size: 15px; }
+    body.mobile-view .report-deck { flex-direction: column; align-items: stretch; }
+    body.mobile-view .report-switch-dock { width: 100%; justify-content: space-between; }
+    body.mobile-view .report-card-btn { flex: 1; padding: 8px 10px; }
+    body.mobile-view table { font-size: 11px; }
+    body.mobile-view th, body.mobile-view td { padding: 4px 5px; }
+
+    .tiranga-bar {
+      height: 5px; border-radius: 10px 10px 0 0;
+      background: linear-gradient(90deg, var(--saffron) 0%, var(--saffron) 33.3%, #ffffff 33.3%, #ffffff 66.6%, var(--india-green) 66.6%, var(--india-green) 100%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .hero-header {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #5c0f0f 0%, #991b1b 48%, #b91c1c 78%, #7f1d1d 100%);
+      color: #ffffff; border-radius: 0 0 12px 12px; padding: 15px 20px; margin-bottom: 13px;
+      border-bottom: 4px solid var(--ip-gold-bright);
+      box-shadow: 0 10px 26px rgba(92, 15, 15, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      transition: background 0.3s ease;
+    }
+    body.bo-theme .hero-header { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #1d4ed8 78%, #172554 100%); }
+    .hero-header::after {
+      content: ""; position: absolute; right: -25px; top: -25px; width: 280px; height: 180px;
+      background: repeating-linear-gradient(-25deg, rgba(251,191,36,0.11), rgba(251,191,36,0.11) 8px, transparent 8px, transparent 18px);
+      pointer-events: none; border-radius: 50%;
+    }
+    .hero-brand { display: flex; align-items: center; gap: 13px; position: relative; z-index: 1; }
+    .seal-group { display: flex; align-items: center; gap: 8px; }
+    .emblem-3d {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(145deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35), 0 3px 0 #78350f, inset 0 1px 2px rgba(255,255,255,0.7);
+      flex-shrink: 0; transform: perspective(260px) rotateY(-8deg);
+    }
+    .ashoka-seal {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef3c7, #d97706 75%, #92400e 100%);
+      border: 2px solid #fde68a; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.32), inset 0 1px 3px rgba(255,255,255,0.6); flex-shrink: 0;
+    }
+    .flag-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.30);
+      padding: 4px 9px; border-radius: 20px; backdrop-filter: blur(4px);
+    }
+    .hero-title-wrap h1 { font-size: 19px; font-weight: 700; color: #ffffff; user-select: none; cursor: default; text-shadow: 0 2px 4px rgba(0,0,0,0.35); }
+    .hero-sub-brand { font-size: 10.5px; color: #fde68a; letter-spacing: 0.7px; text-transform: uppercase; font-weight: 700; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; font-size: 11px; }
+    .meta-pill { background: rgba(0,0,0,0.24); border: 1px solid rgba(251,191,36,0.45); padding: 2px 9px; border-radius: 20px; color: #fef3c7; }
+    .meta-pill strong { color: #ffffff; }
+    .live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin-right: 4px; box-shadow: 0 0 6px #4ade80; animation: pulseLive 1.8s infinite; }
+    @keyframes pulseLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; position: relative; z-index: 1; }
+
+    button {
+      font-family: inherit; font-size: 12px; padding: 6px 11px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--input-bg);
+      color: var(--text); cursor: pointer; font-weight: 700;
+      box-shadow: 0 2px 0 var(--shadow-edge), 0 3px 6px rgba(0,0,0,0.08);
+      transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 5px;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #ffffff; border: 1px solid rgba(255,255,255,0.35); box-shadow: 0 2px 0 rgba(0,0,0,0.25); }
+    .btn-glass:hover { background: rgba(255,255,255,0.28); }
+    .btn-gold { background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%); color: #451a03; border-color: #d97706; box-shadow: 0 2px 0 #92400e, 0 4px 10px rgba(0,0,0,0.2); }
+    .btn-primary { background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%); color: #ffffff; border-color: #7f1d1d; box-shadow: 0 2px 0 #450a0a; }
+    .btn-navy { background: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%); color: #ffffff; border-color: #172554; box-shadow: 0 2px 0 #0f172a; }
+    .btn-edit { background: #1d4ed8; color: #fff; border-color: #1e40af; padding: 2px 7px; font-size: 11px; box-shadow: 0 2px 0 #1e3a8a; }
+    .btn-danger { background: #b91c1c; color: #fff; border-color: #991b1b; padding: 2px 7px; font-size: 11px; box-shadow: 0 2px 0 #7f1d1d; }
+    .admin-badge { background: #fbbf24; color: #451a03; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+    /* Interactive Report Switcher Deck */
+    .report-deck {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--control-bg); border: 1.5px solid #f59e0b; border-left: 6px solid var(--ip-red);
+      border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
+      box-shadow: 0 5px 16px rgba(127, 29, 29, 0.12), 0 3px 0 var(--shadow-edge);
+      transition: border-color 0.25s ease;
+    }
+    body.bo-theme .report-deck { border-left-color: var(--ip-navy); }
+    .report-switch-dock { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .report-card-btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 15px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--input-bg); color: var(--text);
+      cursor: pointer; box-shadow: 0 3px 0 var(--shadow-edge), 0 4px 10px rgba(0,0,0,0.06);
+      transition: all 0.2s ease; text-align: left;
+    }
+    .report-card-btn:hover { transform: translateY(-2px); border-color: var(--ip-gold); }
+    .report-card-btn.active-po {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 60%, #7f1d1d 100%);
+      color: #ffffff; border-color: #fde68a; box-shadow: 0 4px 0 #450a0a, 0 8px 18px rgba(185, 28, 28, 0.30);
+    }
+    .report-card-btn.active-bo {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #172554 100%);
+      color: #ffffff; border-color: #fde68a; box-shadow: 0 4px 0 #0f172a, 0 8px 18px rgba(30, 58, 138, 0.32);
+    }
+    .rc-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: rgba(185,28,28,0.10); font-size: 17px; flex-shrink: 0; }
+    .report-card-btn.active-po .rc-icon, .report-card-btn.active-bo .rc-icon { background: rgba(255,255,255,0.18); box-shadow: inset 0 1px 2px rgba(255,255,255,0.35); }
+    .rc-title { font-size: 13px; font-weight: 700; line-height: 1.2; }
+    .rc-sub { font-size: 10.5px; opacity: 0.85; margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+    .rc-count { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 10px; font-weight: 700; background: rgba(0,0,0,0.10); }
+    .report-card-btn.active-po .rc-count, .report-card-btn.active-bo .rc-count { background: #fbbf24; color: #451a03; }
+
+    .toggle-switch { position: relative; display: inline-block; width: 58px; height: 30px; flex-shrink: 0; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: linear-gradient(180deg, #991b1b, #dc2626);
+      border-radius: 30px; transition: 0.25s; border: 2px solid var(--ip-gold-bright); box-shadow: inset 0 2px 5px rgba(0,0,0,0.35);
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 22px; width: 22px; left: 2px; bottom: 2px;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #e5e7eb); border-radius: 50%; transition: 0.25s; box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+    input:checked + .slider { background: linear-gradient(180deg, #1e3a8a, #2563eb); }
+    input:checked + .slider:before { transform: translateX(28px); }
+
+    .deck-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .report-stage { transition: opacity 0.18s ease, transform 0.18s ease; }
+    .report-stage.switching { opacity: 0.45; transform: translateY(3px); }
+
+    .admin-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--ip-gold-soft); border: 1.5px dashed #d97706; border-radius: 9px; padding: 8px 12px; margin-bottom: 12px;
+    }
+    .admin-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; color: #d97706; }
+    .admin-bar-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.08), 0 2px 0 var(--shadow-edge); backdrop-filter: blur(4px);
+    }
+    .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .week-filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); }
+    @media (max-width: 900px) { .filters { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .filters, .week-filters { grid-template-columns: 1fr; } }
+
+    .filter-group label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ip-red-dark); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.45px; }
+    body.dark-mode .filter-group label { color: #fde68a; }
+    .filter-group select {
+      width: 100%; font-family: inherit; font-size: 12.5px; padding: 6px 9px;
+      border: 1.5px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--text);
+    }
+    .filter-group select:focus { outline: none; border-color: var(--ip-red); box-shadow: 0 0 0 3px rgba(185,28,28,0.18); }
+    .filter-group select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .range-banner {
+      background: linear-gradient(90deg, #eff6ff, #dbeafe); border: 1px solid #93c5fd; border-left: 4px solid var(--ip-navy);
+      color: #1e3a8a; padding: 7px 12px; border-radius: 7px; margin-bottom: 10px; font-size: 12px; font-weight: 700;
+    }
+    body.dark-mode .range-banner { background: #172554; border-color: #3b82f6; color: #dbeafe; }
+
+    .view-tabs { display: inline-flex; background: var(--input-bg); padding: 3px; border-radius: 8px; border: 1px solid var(--border); gap: 4px; }
+    .tab-btn { border: none; background: transparent; box-shadow: none; padding: 5px 12px; border-radius: 6px; color: var(--text); }
+    .tab-btn.active { background: linear-gradient(180deg, #dc2626, #991b1b); color: #ffffff; box-shadow: 0 2px 0 #450a0a; }
+    body.bo-theme .tab-btn.active { background: linear-gradient(180deg, #2563eb, #1e3a8a); box-shadow: 0 2px 0 #0f172a; }
+
+    /* Dynamic 3D KPI Grid (Fits 5 cards for PO or 8 cards for BO cleanly) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 11px; margin-bottom: 13px; perspective: 900px; }
+    .kpi-card {
+      position: relative; background: var(--kpi-bg); border: 1px solid var(--border); border-top: 4px solid var(--ip-red);
+      border-radius: 11px; padding: 10px 12px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0, 0, 0, 0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 9px;
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-4px) rotateX(4deg); border-color: var(--ip-gold); }
+    .kpi-label { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px; }
+    .kpi-value { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+    .kpi-sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+    .kpi-hint { font-size: 9.5px; color: #f59e0b; font-weight: 700; margin-top: 4px; }
+    .kpi-icon-3d {
+      width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 18px; box-shadow: inset 0 1px 2px rgba(255,255,255,0.85), 0 3px 6px rgba(0,0,0,0.16);
+    }
+
+    .chart-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .pill-chip {
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: 15px; border: 1px solid var(--border); background: var(--input-bg); color: var(--text);
+      cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.06); transition: all 0.14s ease;
+    }
+    .pill-chip:hover { border-color: var(--ip-gold); transform: translateY(-1px); }
+    .pill-chip.active { background: linear-gradient(135deg, #b91c1c, #7f1d1d); color: #ffffff; border-color: #7f1d1d; box-shadow: 0 2px 5px rgba(127,29,29,0.28); }
+    body.bo-theme .pill-chip.active { background: linear-gradient(135deg, #1d4ed8, #1e3a8a); border-color: #172554; }
+
+    .analytics-grid { display: grid; grid-template-columns: 270px 1fr; gap: 13px; margin-bottom: 13px; }
+    @media (max-width: 860px) { .analytics-grid { grid-template-columns: 1fr; } }
+    .chart-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); min-width: 0;
+    }
+    .line-chart-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); margin-top: 14px;
+    }
+    .chart-title {
+      font-size: 13.5px; font-weight: 700; color: var(--ip-red-dark);
+      border-bottom: 2px solid var(--border); padding-bottom: 7px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    body.dark-mode .chart-title { color: #fde68a; }
+    .gauge-3d-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding-top: 6px; }
+    .gauge-3d-wrap:hover svg { transform: scale(1.03); transition: transform 0.2s ease; }
+
+    .chart-3d-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scroll-behavior: smooth; }
+    .chart-3d-scroll::-webkit-scrollbar { height: 9px; }
+    .chart-3d-scroll::-webkit-scrollbar-track { background: var(--surface-alt); border-radius: 6px; }
+    .chart-3d-scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #b91c1c, #d97706); border-radius: 6px; }
+    .chart-nav-btn { padding: 3px 9px; font-size: 11px; border-radius: 14px; background: var(--ip-gold-soft); border: 1px solid #f59e0b; color: var(--text); }
+
+    .table-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      overflow: hidden; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.10);
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: var(--text); }
+    th, td { border: 1px solid var(--border); padding: 5px 7px; text-align: left; }
+    thead tr.grp-row th {
+      background: linear-gradient(180deg, #6b1111, #7f1d1d); color: #fef3c7; text-align: center;
+      font-size: 10.5px; letter-spacing: 0.3px; text-transform: uppercase; border-bottom: 1px solid rgba(251,191,36,0.4);
+    }
+    thead tr.sub-row th, thead tr.single-head th {
+      background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+      color: #ffffff; font-weight: 700; white-space: nowrap;
+      border-bottom: 3px solid var(--ip-gold-bright); font-size: 11px;
+    }
+    body.bo-theme thead tr.grp-row th { background: linear-gradient(180deg, #172554, #1e3a8a); }
+    body.bo-theme thead tr.sub-row th, body.bo-theme thead tr.single-head th { background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); }
+
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    td.center, th.center { text-align: center; white-space: nowrap; }
+    tbody tr:nth-child(even) { background: var(--surface-alt); }
+    tbody tr:hover { background: var(--hover-row); }
+    tfoot td { background: var(--tfoot-bg); color: var(--ip-red-dark); font-weight: 700; border-top: 2px solid var(--ip-red); }
+    body.dark-mode tfoot td { color: #fde68a; }
+
+    .drill-link { color: var(--ip-red-dark); font-weight: 700; text-decoration: none; border-bottom: 1.5px dashed var(--ip-red); cursor: pointer; }
+    body.dark-mode .drill-link { color: #fde68a; border-bottom-color: #fbbf24; }
+    .drill-link:hover { color: #3b82f6; border-bottom-color: #3b82f6; }
+    .po-link { color: #1e3a8a; font-weight: 700; text-decoration: none; border-bottom: 1px dotted #1e3a8a; cursor: pointer; }
+    body.dark-mode .po-link { color: #93c5fd; border-bottom-color: #93c5fd; }
+    .po-link:hover { color: #f59e0b; border-bottom-color: #f59e0b; }
+
+    .badge { display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .bg-dred   { background: #fee2e2; color: #7f1d1d; }
+    .bg-lred   { background: #ffedd5; color: #dc2626; }
+    .bg-byel   { background: #fef3c7; color: #a16207; }
+    .bg-green  { background: #dcfce7; color: #15803d; }
+    .bg-gold   { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .delta-pos { color: #16a34a; font-weight: 700; }
+    .delta-neg { color: #ef4444; font-weight: 700; }
+
+    .star-100 { display: inline-block; color: #f59e0b; font-size: 13px; line-height: 1; margin-left: 2px; text-shadow: 0 1px 2px rgba(180,83,9,0.45); vertical-align: middle; }
+    .anubandh-seal {
+      display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 1px 7px; border-radius: 12px;
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.45px; color: #ffffff;
+      background: linear-gradient(135deg, #b91c1c 0%, #d97706 55%, #b45309 100%);
+      border: 1px solid #fde68a; box-shadow: 0 2px 5px rgba(180,83,9,0.35), inset 0 1px 1px rgba(255,255,255,0.45);
+      vertical-align: middle; white-space: nowrap;
+    }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.68);
+      align-items: center; justify-content: center; z-index: 1000; padding: 12px; backdrop-filter: blur(3px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.top-layer { z-index: 1200; }
+    .modal {
+      background: var(--surface); color: var(--text); border-radius: 12px; width: 100%; max-width: 600px;
+      max-height: 92vh; overflow-y: auto; padding: 16px; border-top: 5px solid var(--ip-red); box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+    }
+    .modal.modal-wide { max-width: 1280px; }
+    .modal.modal-analytics { max-width: 980px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1.5px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+    .modal-head h2 { font-size: 16px; color: var(--ip-red-dark); margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    body.dark-mode .modal-head h2 { color: #fde68a; }
+    .modal-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .form-section-title { grid-column: 1 / -1; font-size: 11px; font-weight: 700; color: var(--ip-red-dark); background: var(--ip-red-light); padding: 4px 8px; border-radius: 4px; margin-top: 4px; text-transform: uppercase; }
+    body.dark-mode .form-section-title { color: #fde68a; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .form-field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .form-field input, .form-field select { width: 100%; font-family: inherit; font-size: 12.5px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--input-bg); color: var(--text); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .preview-box { background: var(--ip-gold-soft); border: 1px solid #f59e0b; padding: 8px 10px; border-radius: 6px; font-size: 12px; color: var(--text); margin-top: 8px; }
+    .svg-chart-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px; overflow-x: auto; }
+
+    .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; padding: 6px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .status-msg { font-size: 12px; margin-bottom: 10px; padding: 7px 11px; border-radius: 6px; display: none; font-weight: 700; }
+    .status-msg.error { display: block; background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; }
+    .status-msg.info  { display: block; background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .status-msg.success { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .hidden { display: none !important; }
+
+    @media print {
+      @page { size: A4 landscape; margin: 6mm; }
+      body { padding: 0; font-size: 9.5px; background: #fff !important; color: #111 !important; }
+      .no-print, .admin-col, .admin-bar, .kpi-hint { display: none !important; }
+      .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th, td { padding: 2.5px 4px; font-size: 9px; }
+      .kpi-value { font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tiranga-bar"></div>
+
+    <!-- 3D Hero Header (Double-click title or Ctrl+Shift+A for hidden Admin Access) -->
+    <div class="hero-header">
+      <div class="hero-brand">
+        <div class="seal-group" aria-hidden="true">
+          <div class="ashoka-seal" title="Government of India — Department of Posts">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="10" r="4.2" fill="#7F1D1D"/>
+              <circle cx="12.5" cy="11.5" r="3.2" fill="#7F1D1D"/>
+              <circle cx="23.5" cy="11.5" r="3.2" fill="#7F1D1D"/>
+              <path d="M10 15.5 C10 13, 26 13, 26 15.5 L24.5 22 H11.5 Z" fill="#7F1D1D"/>
+              <rect x="9" y="22.5" width="18" height="3.2" rx="1.2" fill="#7F1D1D"/>
+              <circle cx="18" cy="24.1" r="1.4" fill="#FDE68A"/>
+              <path d="M11 26.8 H25 L23 30 H13 Z" fill="#7F1D1D"/>
+            </svg>
+          </div>
+          <div class="emblem-3d" title="India Post">
+            <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 10.5 L18 19 L30 10.5" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="6" y="9" width="24" height="16.5" rx="2.5" stroke="#7F1D1D" stroke-width="2.5"/>
+              <path d="M1.5 13.5 H5.5 M0.5 17.2 H5 M1.5 21 H5.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-title-wrap">
+          <div class="hero-sub-brand">Department of Posts • Ministry of Communications • Government of India</div>
+          <h1 id="dashboardTitle" ondblclick="openLoginModal()">Ajmer Region — Anubandh Post Offices Performance Dashboard</h1>
+          <div class="hero-meta">
+            <span class="meta-pill"><span class="live-dot"></span><strong id="liveSyncBadge">Live Auto-Sync</strong></span>
+            <span class="meta-pill">Report: <strong id="activeReportLabel">HOs / SOs (data_PO)</strong></span>
+            <span class="meta-pill">Scope: <strong id="activeScopeLabel">Ajmer Region</strong></span>
+            <span class="meta-pill">Period: <strong id="activePeriodLabel">Live Data</strong></span>
+            <span class="meta-pill">Updated: <strong id="lastUpdated">Loading...</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <div class="flag-badge" title="India Post — Serving the Nation">
+          <svg width="28" height="19" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" style="border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,0.35);">
+            <rect width="30" height="6.67" y="0" fill="#FF9933"/>
+            <rect width="30" height="6.67" y="6.67" fill="#FFFFFF"/>
+            <rect width="30" height="6.67" y="13.33" fill="#138808"/>
+            <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.6"/>
+            <circle cx="15" cy="10" r="0.6" fill="#000080"/>
+            <g stroke="#000080" stroke-width="0.3">
+              <line x1="15" y1="7.4" x2="15" y2="12.6"/><line x1="12.4" y1="10" x2="17.6" y2="10"/>
+              <line x1="13.2" y1="8.2" x2="16.8" y2="11.8"/><line x1="16.8" y1="8.2" x2="13.2" y2="11.8"/>
+            </g>
+          </svg>
+          <span style="font-size:10px; font-weight:700; color:#fef3c7; letter-spacing:0.4px;">INDIA POST</span>
+        </div>
+        <button id="btnViewMode" class="btn-glass" onclick="toggleViewMode()">📱 Mobile View</button>
+        <button id="btnThemeMode" class="btn-glass" onclick="toggleThemeMode()">🌙 Dark Mode</button>
+        <button class="btn-glass" onclick="exportCSV()">Export CSV</button>
+        <button class="btn-gold" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+
+    <!-- Interactive Report Switcher Deck (data_PO <-> data_BO) -->
+    <div class="report-deck no-print">
+      <div class="report-switch-dock" role="tablist" aria-label="Switch Report Source">
+        <button id="cardBtnHOSO" class="report-card-btn active-po" onclick="setToggle(false)" role="tab" aria-selected="true">
+          <span class="rc-icon" aria-hidden="true">🏛️</span>
+          <span>
+            <div class="rc-title">HOs / SOs Report</div>
+            <div class="rc-sub">Head &amp; Sub Post Offices <span class="rc-count" id="poCountBadge">0</span></div>
+          </span>
+        </button>
+
+        <label class="toggle-switch" title="Toggle between HOs/SOs (data_PO) and BOs (data_BO)">
+          <input type="checkbox" id="reportToggle" onchange="onToggleChange()">
+          <span class="slider"></span>
+        </label>
+
+        <button id="cardBtnBO" class="report-card-btn" onclick="setToggle(true)" role="tab" aria-selected="false">
+          <span class="rc-icon" aria-hidden="true">🏘️</span>
+          <span>
+            <div class="rc-title">BOs Report</div>
+            <div class="rc-sub">Branch Post Offices <span class="rc-count" id="boCountBadge">0</span></div>
+          </span>
+        </button>
+      </div>
+
+      <div class="deck-right">
+        <div class="view-tabs">
+          <button id="tabSummary" class="tab-btn active" onclick="switchTab('summary')">Summary Report</button>
+          <button id="tabDetail" class="tab-btn" onclick="switchTab('detail')">Detailed Report</button>
+        </div>
+        <button id="btnRefresh" onclick="manualRefresh()" title="Force reload latest data from data_PO and data_BO">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- Hidden Admin Toolbar -->
+    <div id="adminBar" class="admin-bar hidden no-print">
+      <div class="admin-bar-left">
+        <span class="admin-badge">Admin Mode</span>
+        <span id="adminEditTarget">Editing: Live "data_PO" Sheet</span>
+        <span id="autoSyncStatus" style="font-weight:400; color:var(--muted);"></span>
+      </div>
+      <div class="admin-bar-right">
+        <button class="btn-gold" onclick="openRecordModal()">+ Add Office</button>
+        <button class="btn-navy" onclick="openSnapshotModal()">Save / Update Week Snapshot</button>
+        <button class="btn-primary" onclick="enableAutoSync()">Enable Daily Auto-Sync</button>
+        <button onclick="logoutAdmin()">Exit Admin</button>
+      </div>
+    </div>
+
+    <div id="statusMsg" class="status-msg no-print"></div>
+
+    <!-- Main Filter Panel -->
+    <div class="panel no-print">
+      <div class="filters">
+        <div class="filter-group">
+          <label>1. Region / Division</label>
+          <select id="fScope" onchange="onScopeChange()">
+            <option value="region" selected>Ajmer Region</option>
+            <option value="division">Division</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>2. Division Name</label>
+          <select id="fDivision" onchange="onDivisionChange()" disabled></select>
+        </div>
+        <div class="filter-group">
+          <label>3. Sub-Division Name</label>
+          <select id="fSubDivision" onchange="onSubDivisionChange()" disabled>
+            <option value="">All Sub Divisions</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>4. Office Name</label>
+          <select id="fOfficeName" onchange="renderAll()">
+            <option value="">All Offices</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="week-filters">
+        <div class="filter-group">
+          <label>5. Performance Period</label>
+          <select id="fPeriodMode" onchange="onPeriodModeChange()">
+            <option value="live" selected>Live / Current Data</option>
+            <option value="single">Till Selected Week (Weekly Snapshot)</option>
+            <option value="range">From – To Week Comparison</option>
+          </select>
+        </div>
+        <div class="filter-group" id="wrapSingleWeek">
+          <label>Select Week (Mon–Sun)</label>
+          <select id="fSingleWeek" onchange="onSingleWeekChange()" disabled>
+            <option value="">No weekly records saved yet</option>
+          </select>
+        </div>
+        <div class="filter-group hidden" id="wrapFromWeek">
+          <label>From Week (Baseline)</label>
+          <select id="fFromWeek" onchange="onRangeChange()"></select>
+        </div>
+        <div class="filter-group hidden" id="wrapToWeek">
+          <label>To Week (End Week)</label>
+          <select id="fToWeek" onchange="onRangeChange()"></select>
+        </div>
+      </div>
+    </div>
+
+    <div id="rangeBanner" class="range-banner hidden"></div>
+
+    <!-- Report Stage -->
+    <div id="reportStage" class="report-stage">
+      <!-- Dynamic 3D KPI Cards (5 cards for HOs/SOs, 8 cards for BOs) -->
+      <div id="kpiGrid" class="kpi-grid"></div>
+
+      <!-- 3D Anubandh Badge Gauge + 3D Glossy Cylinder Bar Chart -->
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <div class="chart-title">3D Anubandh Achievement Gauge</div>
+          <div id="gauge3dContainer" class="gauge-3d-wrap" onclick="openAchieversModal('all', 'Anubandh Offices — 100% in All Segments')" title="Click to view Anubandh offices"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">
+            <span id="barChartHeading">3D Division-wise Performance (%)</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;" class="no-print">
+              <div id="barChartPills" class="chart-pills"></div>
+              <div id="barScrollControls" class="hidden" style="display:inline-flex; gap:4px; align-items:center;">
+                <button class="chart-nav-btn" onclick="scrollBarChart(-360)" title="Scroll Left">◀</button>
+                <button class="chart-nav-btn" onclick="scrollBarChart(360)" title="Scroll Right">▶</button>
+              </div>
+            </div>
+          </div>
+          <div id="barChartList" class="chart-3d-scroll"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Streamlined Summary Report -->
+      <div id="viewSummary" class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead id="summaryHead"></thead>
+            <tbody id="summaryBody"></tbody>
+            <tfoot id="summaryFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Dynamic Detailed Report -->
+      <div id="viewDetail" class="table-card hidden">
+        <div class="table-wrap">
+          <table>
+            <thead id="detailHead"></thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Multi-Colored Week-wise / Month-wise Line Chart (Below Summary Report) -->
+      <div class="line-chart-card">
+        <div class="chart-title">
+          <span id="lineChartHeading">Week-wise Performance Line Chart (%)</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" class="no-print">
+            <div id="lineChartMetricPills" class="chart-pills"></div>
+            <div class="view-tabs">
+              <button id="btnLineWeekly" class="tab-btn active" onclick="setMainLineMode('weekly')">Week-wise</button>
+              <button id="btnLineMonthly" class="tab-btn" onclick="setMainLineMode('monthly')">Month-wise</button>
+            </div>
+          </div>
+        </div>
+        <div id="lineChartContainer" class="chart-3d-scroll"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Office of the Postmaster General, Southern Region, Ajmer • Rajasthan Postal Circle</span>
+      <span>•</span>
+      <span><span class="star-100">★</span> = 100% Segment Target Achieved</span>
+      <span>•</span>
+      <span class="anubandh-seal" style="margin-left:0;">★ ANUBANDH</span> <span id="footerAnubandhNote">= ≥100% in All 4 Segments</span>
+    </div>
+  </div>
+
+  <!-- MODAL 1: Division / Sub-Division Detailed Offices Popup -->
+  <div id="groupDetailModal" class="modal-backdrop">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="groupModalTitle">Division Detailed Report</h2>
+          <div class="modal-sub" id="groupModalSub">Click any PO Name to view its Week-wise &amp; Month-wise Line Chart</div>
+        </div>
+        <button onclick="closeModal('groupDetailModal')">✕ Close</button>
+      </div>
+      <div class="table-wrap" style="max-height: 70vh; overflow-y: auto;">
+        <table>
+          <thead id="groupModalHead"></thead>
+          <tbody id="groupModalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: 100% Achievers / Anubandh Leaderboard Popup -->
+  <div id="achieversModal" class="modal-backdrop">
+    <div class="modal modal-analytics">
+      <div class="modal-head">
+        <div>
+          <h2 id="achieversModalTitle">100% Achievers</h2>
+          <div class="modal-sub" id="achieversModalSub">Ordered newest to complete on top • Click any PO Name for Line Chart</div>
+        </div>
+        <button onclick="closeModal('achieversModal')">✕ Close</button>
+      </div>
+      <div class="table-wrap" style="max-height: 68vh; overflow-y: auto;">
+        <table>
+          <thead><tr class="single-head" id="achieversHeadRow"></tr></thead>
+          <tbody id="achieversBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Individual Office Popup (LINE CHART ONLY) -->
+  <div id="officeAnalysisModal" class="modal-backdrop top-layer">
+    <div class="modal modal-analytics">
+      <div class="modal-head">
+        <div>
+          <h2 id="officeModalTitle">Office Performance Line Chart</h2>
+          <div class="modal-sub" id="officeModalSub">-</div>
+        </div>
+        <button onclick="closeModal('officeAnalysisModal')">✕ Close</button>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div id="officeMetricPills" class="chart-pills"></div>
+        <div class="view-tabs">
+          <button id="btnOfficeWeekly" class="tab-btn active" onclick="setOfficeChartMode('weekly')">Week-wise</button>
+          <button id="btnOfficeMonthly" class="tab-btn" onclick="setOfficeChartMode('monthly')">Month-wise</button>
+        </div>
+      </div>
+
+      <div id="officeChartBox" class="svg-chart-box">Loading line chart...</div>
+    </div>
+  </div>
+
+  <!-- Hidden Admin Login Modal -->
+  <div id="loginModal" class="modal-backdrop top-layer">
+    <div class="modal" style="max-width: 340px;">
+      <div class="modal-head"><h2>Admin Access</h2></div>
+      <div class="form-field">
+        <label>Passcode</label>
+        <input type="password" id="passcodeInput" placeholder="Enter passcode" onkeydown="if(event.key==='Enter') submitLogin()">
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('loginModal')">Cancel</button>
+        <button class="btn-primary" onclick="submitLogin()">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save / Update Week Snapshot Modal -->
+  <div id="snapshotModal" class="modal-backdrop top-layer">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head"><h2>Save / Update Weekly Snapshot</h2></div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Saves current <strong>data_PO</strong> and <strong>data_BO</strong> figures permanently for the selected Monday–Sunday week.
+      </p>
+      <div class="form-field">
+        <label>Select Any Date in That Week</label>
+        <input type="date" id="snapDateInput" oninput="updateSnapshotPreview()">
+      </div>
+      <div id="snapPreview" class="preview-box">Week Label: -</div>
+      <div class="modal-footer">
+        <button onclick="closeModal('snapshotModal')">Cancel</button>
+        <button class="btn-primary" id="btnSaveSnap" onclick="submitSnapshot()">Save Weekly Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Add/Edit Office Modal -->
+  <div id="recordModal" class="modal-backdrop top-layer">
+    <div class="modal">
+      <div class="modal-head"><h2 id="recordModalTitle">Add / Update Post Office</h2></div>
+      <input type="hidden" id="origOfficeId">
+      <div class="form-grid">
+        <div class="form-section-title">Office Details</div>
+        <div class="form-field"><label>Office ID *</label><input type="text" id="recOfficeId" required></div>
+        <div class="form-field"><label>PO Name *</label><input type="text" id="recPoName" required></div>
+        <div class="form-field">
+          <label>Office Type *</label>
+          <select id="recOfficeType"><option value="HO">HO</option><option value="SO" selected>SO</option><option value="BO">BO</option></select>
+        </div>
+        <div class="form-field"><label>Division Name *</label><select id="recDivision" onchange="populateModalSubDivisions()"></select></div>
+        <div class="form-field" style="grid-column: 1 / -1;"><label>Sub Division Name *</label><select id="recSubDivision"></select></div>
+      </div>
+      <div id="dynamicSegmentInputs" class="form-grid" style="margin-top:6px;"></div>
+      <div class="modal-footer">
+        <button onclick="closeModal('recordModal')">Cancel</button>
+        <button class="btn-primary" id="btnSaveRec" onclick="saveRecord()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQjVtgj883dDbH6Mc23dfNwgwAn82z_oTAYtFhHlJ-OqXgMZBoCUToE-QU48HBbB6rmD5bBCNb9a3QwLOs6gZMuOGQQHJ5fIMk8hH5dacB7DDn3txEv96k_hQJ1G-fEePV0pfXLKQ-R2ip1myfRjt8F5A8UrqbEtAtzzvBfmO2ku8fqrauXwY6la5bfVyol34RhY_2w3oeYyAj_PfipGe1NmVvmXvieHMpLiGuKmWASlSyh6tPrUnUC4JKZqway-Rv7hxNZgAKPU25pVs0Qnr8ML8sqAQ&lib=MFMCA-VTZsHKoaGzROvSJS5lR0fuxxeHa';
+
+    // Drop-in bridge replacing google.script.run using cookie-free fetch()
+    (function setupApiBridge() {
+      if (typeof google !== 'undefined' && google.script && google.script.run) return;
+      const GET_ACTIONS = new Set([
+        'getInitialData', 'getAllHistory', 'getWeekSnapshot', 'getRangeSnapshots', 'getOfficeHistory'
+      ]);
+
+      function createRunner(onSuccess, onFailure) {
+        return new Proxy({}, {
+          get(_, fnName) {
+            if (fnName === 'withSuccessHandler') return (cb) => createRunner(cb, onFailure);
+            if (fnName === 'withFailureHandler') return (cb) => createRunner(onSuccess, cb);
+            return (...args) => {
+              let req;
+              if (GET_ACTIONS.has(fnName)) {
+                const qs = new URLSearchParams({ action: fnName, args: JSON.stringify(args) });
+                req = fetch(`${API_URL}?${qs.toString()}`, {
+                  method: 'GET',
+                  credentials: 'omit',
+                  redirect: 'follow'
+                });
+              } else {
+                // Uses text/plain to avoid CORS preflight OPTIONS failure on Apps Script
+                req = fetch(API_URL, {
+                  method: 'POST',
+                  credentials: 'omit',
+                  redirect: 'follow',
+                  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                  body: JSON.stringify({ action: fnName, args: args })
+                });
+              }
+              req
+                .then(res => {
+                  if (!res.ok) throw new Error('HTTP ' + res.status);
+                  return res.json();
+                })
+                .then(json => {
+                  if (json && json.ok === false) throw new Error(json.error || 'Server error');
+                  if (onSuccess) onSuccess(json.data);
+                })
+                .catch(err => {
+                  if (onFailure) onFailure(err);
+                });
+            };
+          }
+        });
+      }
+
+      window.google = { script: { run: createRunner(null, null) } };
+    })();
+    const DIV_SUBDIV_MAP = {
+      "Ajmer Division": ["Kishangarh Sub Division", "Ajmer Sub Division"],
+      "Beawar Division": ["Kekri Sub Division", "Beawar Sub Division", "Nasirabad Sub Division"],
+      "Bhilwara Division": ["Bhilwara West Sub Division", "Gulabpura Sub Division", "Bhilwara East Sub Division", "Shahapura Sub Division"],
+      "Chittorgarh Division": ["Dhariawad Sub Division", "Chittorgarh North Sub Division", "Pratapgarh Sub Division", "Chittorgarh South Sub Division", "Nimbahera Sub Division"],
+      "Dungarpur Division": ["Banswara South Sub Division", "Sagwara Sub Division", "Banswara North Sub Division", "Dungarpur North Sub Division", "Dungarpur South Sub Division"],
+      "Jhalawar Division": ["Baran North Sub Division", "Jhalawar Sub Division", "Baran South Sub Division", "Bhawani Mandi Sub Division"],
+      "Kota Division": ["Kota East Sub Division", "Kota West Sub Division"],
+      "Tonk Division": ["Bundi West Sub Division", "Bundi East Sub Division", "Malpura Sub Division", "Tonk Sub Division"],
+      "Udaipur Division": ["Udaipur Central Sub Division", "Salumber Sub Division", "Udaipur East Sub Division", "Udaipur North Sub Division", "Udaipur South Sub Division"]
+    };
+
+    // Exact Segment Schemas for data_PO (4 segments) and data_BO (7 segments)
+    const PO_SCHEMA = [
+      { key: 'm1', label: 'Total Revenue',       short: 'Total Rev.',    accent: '#f59e0b', iconBg: '#fef3c7', icon: '📈' },
+      { key: 'm2', label: 'Parcel Revenue',      short: 'Parcel',        accent: '#15803d', iconBg: '#dcfce7', icon: '📦' },
+      { key: 'm3', label: 'International Mails', short: 'International', accent: '#1e3a8a', iconBg: '#dbeafe', icon: '🌐' },
+      { key: 'm4', label: 'POSB Net Addition',   short: 'POSB Net',      accent: '#0d9488', iconBg: '#ccfbf1', icon: '🏦' }
+    ];
+
+    const BO_SCHEMA = [
+      { key: 'm1', label: 'POSB Net Addition',     short: 'POSB Net',      accent: '#f59e0b', iconBg: '#fef3c7', icon: '🏦' },
+      { key: 'm2', label: 'PLI Initial Premium',   short: 'PLI',           accent: '#15803d', iconBg: '#dcfce7', icon: '🛡️' },
+      { key: 'm3', label: 'RPLI Initial Premium',  short: 'RPLI',          accent: '#0d9488', iconBg: '#ccfbf1', icon: '🌾' },
+      { key: 'm4', label: 'PO Booking Revenue',    short: 'PO Booking',    accent: '#b91c1c', iconBg: '#fee2e2', icon: '📮' },
+      { key: 'm5', label: 'IPPB GI Policy',        short: 'IPPB GI',       accent: '#1e3a8a', iconBg: '#dbeafe', icon: '🏥' },
+      { key: 'm6', label: 'IPPB Premium Account',  short: 'IPPB Prem.',    accent: '#7c3aed', iconBg: '#ede9fe', icon: '💳' },
+      { key: 'm7', label: 'Aadhar/POSA/CELC Tran.',short: 'Aadhar/CELC',   accent: '#c2410c', iconBg: '#ffedd5', icon: '🆔' }
+    ];
+
+    let poLiveRecords = [], boLiveRecords = [];
+    let poWeeks = [], boWeeks = [];
+    let poFirst100Map = {}, boFirst100Map = {};
+
+    let activeRecords = [];
+    let currentFilteredData = [];
+    let allWeeklyHistory = [];
+    let rangeWeeksData = [];
+    let isAdmin = false;
+    let adminPasscode = '';
+    let activeTab = 'summary';
+    let reportType = 'HOSO';
+
+    let barChartMetric = 'm1';
+    let lineChartMetric = 'm1';
+    let mainLineMode = 'weekly';
+
+    let officeChartMode = 'weekly';
+    let officeChartMetric = 'm1';
+    let currentOfficeRec = null;
+    let currentOfficeHistory = { weekly: [], monthly: [] };
+
+    const LIVE_POLL_INTERVAL_MS = 10000;
+    let lastDataFingerprint = '';
+    let isPolling = false;
+    let livePollTimer = null;
+
+    function getSchema() { return reportType === 'BO' ? BO_SCHEMA : PO_SCHEMA; }
+    function getCurrentLiveRecords() { return reportType === 'BO' ? boLiveRecords : poLiveRecords; }
+    function getCurrentWeeks() { return reportType === 'BO' ? boWeeks : poWeeks; }
+    function getCurrentFirst100Map() { return reportType === 'BO' ? boFirst100Map : poFirst100Map; }
+    function getActiveSheetName() { return reportType === 'BO' ? 'data_BO' : 'data_PO'; }
+
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function normDiv(s) { return String(s || '').toLowerCase().replace(/\bdivision\b/g, '').replace(/\s+/g, ' ').trim(); }
+    function normSub(s) {
+      const clean = String(s || '').toLowerCase().replace(/\bsub[\s-]*division\b/g, '').replace(/\s+/g, ' ').trim();
+      return clean === 'ajmer north' ? 'ajmer' : clean;
+    }
+    function canonicalDiv(s) { const n = normDiv(s); return Object.keys(DIV_SUBDIV_MAP).find(k => normDiv(k) === n) || String(s || '').trim(); }
+    function canonicalSub(div, s) {
+      const cDiv = canonicalDiv(div);
+      const n = normSub(s);
+      if (n === 'ajmer' && cDiv === 'Ajmer Division') return 'Ajmer Sub Division';
+      const list = DIV_SUBDIV_MAP[cDiv] || [];
+      return list.find(k => normSub(k) === n) || String(s || '').trim();
+    }
+    function normalizeRecords(list) { return (list || []).map(r => ({ ...r, division: canonicalDiv(r.division), subDivision: canonicalSub(r.division, r.subDivision) })); }
+    function pct(ach, tgt) { return tgt > 0 ? (ach / tgt) * 100 : 0; }
+    function fmt(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+    function fmtSigned(n) { return (n >= 0 ? '+' : '') + fmt(n); }
+    function isDarkMode() { return document.body.classList.contains('dark-mode'); }
+
+    function bandColor(p) {
+      if (p < 25) return '#7f1d1d';
+      if (p < 50) return '#ef4444';
+      if (p < 75) return '#b45309';
+      if (p < 90) return '#4ade80';
+      if (p < 100) return '#16a34a';
+      return '#14532d';
+    }
+    function badgeClass(p) {
+      if (p < 25) return 'bg-dred';
+      if (p < 50) return 'bg-lred';
+      if (p < 75) return 'bg-byel';
+      return 'bg-green';
+    }
+    function starIf100(p) { return p >= 100 ? '<span class="star-100" title="100% Segment Target Achieved">★</span>' : ''; }
+
+    function isAllCategories100(r, schemaOverride) {
+      const schema = schemaOverride || getSchema();
+      return schema.every(s => (r[s.key + 'Tgt'] || 0) > 0 && (r[s.key + 'Ach'] || 0) >= (r[s.key + 'Tgt'] || 0));
+    }
+    function anubandhBadge(r) {
+      const n = getSchema().length;
+      return isAllCategories100(r) ? `<span class="anubandh-seal" title="Anubandh Office: ≥100% in All ${n} Segments">★ ANUBANDH</span>` : '';
+    }
+    function badge(p) { return `<span class="badge ${badgeClass(p)}">${p.toFixed(1)}%${p >= 100 ? ' ★' : ''}</span>`; }
+    function inlineValPct(val, p, signed) {
+      const vStr = signed ? `<span class="${val >= 0 ? 'delta-pos' : 'delta-neg'}">${fmtSigned(val)}</span>` : `<strong>${fmt(val)}</strong>`;
+      return `${vStr}${starIf100(p)} <span class="badge ${badgeClass(p)}">(${p.toFixed(1)}%)</span>`;
+    }
+
+    function initDisplayPreferences() {
+      try {
+        if (localStorage.getItem('ajmer_dash_theme') === 'dark') document.body.classList.add('dark-mode');
+        const savedView = localStorage.getItem('ajmer_dash_view');
+        if (savedView === 'mobile' || (!savedView && window.innerWidth <= 680)) document.body.classList.add('mobile-view');
+      } catch (e) {}
+      updatePreferenceButtons();
+    }
+    function updatePreferenceButtons() {
+      document.getElementById('btnViewMode').textContent = document.body.classList.contains('mobile-view') ? '🖥️ Desktop View' : '📱 Mobile View';
+      document.getElementById('btnThemeMode').textContent = isDarkMode() ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+    function toggleViewMode() {
+      document.body.classList.toggle('mobile-view');
+      try { localStorage.setItem('ajmer_dash_view', document.body.classList.contains('mobile-view') ? 'mobile' : 'desktop'); } catch (e) {}
+      updatePreferenceButtons();
+    }
+    function toggleThemeMode() {
+      document.body.classList.toggle('dark-mode');
+      try { localStorage.setItem('ajmer_dash_theme', isDarkMode() ? 'dark' : 'light'); } catch (e) {}
+      updatePreferenceButtons();
+      renderAll();
+      if (document.getElementById('officeAnalysisModal').classList.contains('open')) renderOfficeLineChart();
+    }
+
+    function initDropdowns() {
+      const divs = Object.keys(DIV_SUBDIV_MAP);
+      document.getElementById('recDivision').innerHTML = divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      populateModalSubDivisions();
+      syncFilterState();
+      renderChartFilterPills();
+    }
+
+    function renderChartFilterPills() {
+      const schema = getSchema();
+      if (!schema.some(s => s.key === barChartMetric)) barChartMetric = schema[0].key;
+      if (!schema.some(s => s.key === lineChartMetric)) lineChartMetric = schema[0].key;
+      document.getElementById('barChartPills').innerHTML = schema.map(m =>
+        `<button class="pill-chip ${barChartMetric === m.key ? 'active' : ''}" onclick="setBarMetric('${m.key}')">${esc(m.short)}</button>`
+      ).join('');
+      document.getElementById('lineChartMetricPills').innerHTML = schema.map(m =>
+        `<button class="pill-chip ${lineChartMetric === m.key ? 'active' : ''}" onclick="setLineMetric('${m.key}')">${esc(m.short)}</button>`
+      ).join('');
+    }
+    function setBarMetric(key) { barChartMetric = key; renderChartFilterPills(); renderAll(); }
+    function setLineMetric(key) { lineChartMetric = key; renderChartFilterPills(); renderMainLineChart(); }
+
+    function syncFilterState() {
+      const scope = document.getElementById('fScope').value;
+      const fDiv = document.getElementById('fDivision'), fSub = document.getElementById('fSubDivision');
+      if (scope === 'region') {
+        fDiv.innerHTML = '<option value="">All Divisions (Ajmer Region)</option>'; fDiv.disabled = true;
+        fSub.innerHTML = '<option value="">All Sub Divisions</option>'; fSub.disabled = true;
+      } else {
+        const prevDiv = fDiv.value, divs = Object.keys(DIV_SUBDIV_MAP);
+        fDiv.innerHTML = divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+        fDiv.disabled = false;
+        if (divs.includes(prevDiv)) fDiv.value = prevDiv;
+        fSub.disabled = false;
+        populateFilterSubDivisions();
+      }
+    }
+
+    function onScopeChange() { syncFilterState(); document.getElementById('fOfficeName').value = ''; renderAll(); }
+    function onDivisionChange() { populateFilterSubDivisions(); document.getElementById('fOfficeName').value = ''; renderAll(); }
+    function onSubDivisionChange() { document.getElementById('fOfficeName').value = ''; renderAll(); }
+
+    function populateFilterSubDivisions() {
+      const subs = DIV_SUBDIV_MAP[document.getElementById('fDivision').value] || [];
+      document.getElementById('fSubDivision').innerHTML = '<option value="">All Sub Divisions</option>' + subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    }
+
+    function populateOfficeFilter(baseList) {
+      const sel = document.getElementById('fOfficeName'), currentVal = sel.value;
+      const seen = new Map();
+      baseList.forEach(r => { if (r.officeId && !seen.has(r.officeId)) seen.set(r.officeId, `${r.poName} (${r.officeType})`); });
+      const sorted = [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
+      sel.innerHTML = '<option value="">All Offices (' + sorted.length + ')</option>' +
+        sorted.map(([id, label]) => `<option value="${esc(id)}">${esc(label)}</option>`).join('');
+      sel.value = seen.has(currentVal) ? currentVal : '';
+    }
+
+    function populateModalSubDivisions(selectedSub) {
+      const div = document.getElementById('recDivision').value, subs = DIV_SUBDIV_MAP[div] || [];
+      const mSub = document.getElementById('recSubDivision');
+      mSub.innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      const canon = canonicalSub(div, selectedSub);
+      if (canon && subs.includes(canon)) mSub.value = canon;
+    }
+
+    function populateWeekDropdowns() {
+      const weeks = getCurrentWeeks();
+      const fSingle = document.getElementById('fSingleWeek'), fFrom = document.getElementById('fFromWeek'), fTo = document.getElementById('fToWeek');
+      if (!weeks.length) {
+        const emptyOpt = '<option value="">No weekly records saved yet</option>';
+        fSingle.innerHTML = emptyOpt; fFrom.innerHTML = emptyOpt; fTo.innerHTML = emptyOpt;
+        fSingle.disabled = true; fFrom.disabled = true; fTo.disabled = true;
+        return;
+      }
+      const optsDesc = [...weeks].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(w.weekLabel)} (${esc(w.weekStart)} to ${esc(w.weekEnd)})</option>`).join('');
+      const optsAsc = weeks.map(w => `<option value="${esc(w.weekKey)}">${esc(w.weekLabel)}</option>`).join('');
+      const prevSingle = fSingle.value, prevFrom = fFrom.value, prevTo = fTo.value;
+      fSingle.innerHTML = optsDesc;
+      fSingle.disabled = (document.getElementById('fPeriodMode').value !== 'single');
+      if (weeks.some(w => w.weekKey === prevSingle)) fSingle.value = prevSingle;
+      fFrom.innerHTML = optsAsc; fTo.innerHTML = optsAsc;
+      fFrom.disabled = false; fTo.disabled = false;
+      fFrom.value = weeks.some(w => w.weekKey === prevFrom) ? prevFrom : weeks[0].weekKey;
+      fTo.value = weeks.some(w => w.weekKey === prevTo) ? prevTo : weeks[weeks.length - 1].weekKey;
+    }
+
+    function onPeriodModeChange() {
+      const mode = document.getElementById('fPeriodMode').value, weeks = getCurrentWeeks();
+      document.getElementById('wrapSingleWeek').classList.toggle('hidden', mode === 'range');
+      document.getElementById('wrapFromWeek').classList.toggle('hidden', mode !== 'range');
+      document.getElementById('wrapToWeek').classList.toggle('hidden', mode !== 'range');
+      document.getElementById('fSingleWeek').disabled = (mode !== 'single' || !weeks.length);
+      document.getElementById('rangeBanner').classList.toggle('hidden', mode !== 'range');
+      if (mode === 'live') { activeRecords = getCurrentLiveRecords(); updateAdminTargetLabel(); renderAll(); }
+      else if (mode === 'single') onSingleWeekChange();
+      else onRangeChange();
+    }
+
+    function onSingleWeekChange(silent) {
+      const wk = document.getElementById('fSingleWeek').value;
+      if (!wk) { activeRecords = []; renderAll(); return; }
+      if (!silent) showStatus('Loading weekly snapshot...', 'info');
+      google.script.run
+        .withSuccessHandler(res => { activeRecords = normalizeRecords(res.records); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); })
+        .withFailureHandler(err => { if (!silent) showStatus('Error: ' + err.message, 'error'); })
+        .getWeekSnapshot(wk, reportType);
+    }
+
+    function onRangeChange(silent) {
+      const fromKey = document.getElementById('fFromWeek').value, toKey = document.getElementById('fToWeek').value;
+      if (!fromKey || !toKey) { rangeWeeksData = []; renderAll(); return; }
+      if (!silent) showStatus('Loading From–To weekly comparison...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          rangeWeeksData = (res.weeksData || []).map(w => ({ ...w, records: normalizeRecords(w.records) }));
+          updateAdminTargetLabel(); renderAll(); if (!silent) showStatus('');
+        })
+        .withFailureHandler(err => { if (!silent) showStatus('Error: ' + err.message, 'error'); })
+        .getRangeSnapshots(fromKey, toKey, reportType);
+    }
+
+    function setToggle(isBO) {
+      const chk = document.getElementById('reportToggle');
+      if (chk.checked === isBO) return;
+      chk.checked = isBO;
+      onToggleChange();
+    }
+
+    function onToggleChange() {
+      const isBO = document.getElementById('reportToggle').checked;
+      reportType = isBO ? 'BO' : 'HOSO';
+      barChartMetric = 'm1';
+      lineChartMetric = 'm1';
+      officeChartMetric = 'm1';
+
+      document.body.classList.toggle('bo-theme', isBO);
+      document.getElementById('cardBtnHOSO').classList.toggle('active-po', !isBO);
+      document.getElementById('cardBtnHOSO').setAttribute('aria-selected', String(!isBO));
+      document.getElementById('cardBtnBO').classList.toggle('active-bo', isBO);
+      document.getElementById('cardBtnBO').setAttribute('aria-selected', String(isBO));
+      document.getElementById('activeReportLabel').textContent = isBO ? 'BOs (data_BO)' : 'HOs / SOs (data_PO)';
+      document.getElementById('fOfficeName').value = '';
+
+      const stage = document.getElementById('reportStage');
+      stage.classList.add('switching');
+      setTimeout(() => stage.classList.remove('switching'), 160);
+
+      renderChartFilterPills();
+      populateWeekDropdowns();
+      updateAdminTargetLabel();
+
+      const mode = document.getElementById('fPeriodMode').value;
+      if (mode === 'live') { activeRecords = getCurrentLiveRecords(); renderAll(); }
+      else if (mode === 'single') onSingleWeekChange();
+      else onRangeChange();
+      loadAllHistoryForLineChart();
+    }
+
+    function showStatus(msg, type, autoClearMs) {
+      const el = document.getElementById('statusMsg');
+      if (!msg) { el.style.display = 'none'; return; }
+      el.textContent = msg;
+      el.className = 'status-msg ' + (type || 'info');
+      if (autoClearMs) setTimeout(() => { if (el.textContent === msg) el.style.display = 'none'; }, autoClearMs);
+    }
+
+    function formatClockNow() { return new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+
+    function computeFingerprint(res) {
+      return JSON.stringify(res.poRecords || []) + '|' + JSON.stringify(res.boRecords || []) + '|' +
+             JSON.stringify((res.poWeeks || []).map(w => w.weekKey + w.savedAt)) + '|' +
+             JSON.stringify((res.boWeeks || []).map(w => w.weekKey + w.savedAt));
+    }
+
+    function manualRefresh() {
+      const btn = document.getElementById('btnRefresh');
+      if (btn) { btn.disabled = true; btn.textContent = '↻ Refreshing...'; }
+      fetchLatestFromSheet(true, () => { if (btn) { btn.disabled = false; btn.textContent = '↻ Refresh'; } });
+    }
+
+    function fetchLatestFromSheet(isManual, doneCb) {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        document.getElementById('lastUpdated').textContent = 'Preview Mode';
+        renderAll(); if (doneCb) doneCb(); return;
+      }
+      if (isPolling && !isManual) { if (doneCb) doneCb(); return; }
+      isPolling = true;
+      if (isManual) showStatus('Fetching latest data from data_PO & data_BO...', 'info');
+
+      google.script.run
+        .withSuccessHandler(res => {
+          isPolling = false;
+          const newFp = computeFingerprint(res);
+          const hasChanged = (newFp !== lastDataFingerprint);
+
+          if (hasChanged || isManual || !lastDataFingerprint) {
+            lastDataFingerprint = newFp;
+            poLiveRecords = normalizeRecords(res.poRecords);
+            boLiveRecords = normalizeRecords(res.boRecords);
+            poWeeks = res.poWeeks || [];
+            boWeeks = res.boWeeks || [];
+            poFirst100Map = res.poFirst100Map || {};
+            boFirst100Map = res.boFirst100Map || {};
+
+            document.getElementById('poCountBadge').textContent = poLiveRecords.length;
+            document.getElementById('boCountBadge').textContent = boLiveRecords.length;
+            document.getElementById('lastUpdated').textContent = hasChanged ? formatClockNow() + ' (Live)' : (res.lastUpdated || formatClockNow());
+            document.getElementById('liveSyncBadge').textContent = 'Live Synced • ' + formatClockNow();
+            document.getElementById('autoSyncStatus').textContent = res.autoSyncEnabled
+              ? '● Daily Snapshot Active (1 PM & 8 PM IST)' : '○ Daily Snapshot Not Enabled Yet';
+
+            populateWeekDropdowns();
+            updateAdminTargetLabel();
+
+            const mode = document.getElementById('fPeriodMode').value;
+            if (mode === 'live') { activeRecords = getCurrentLiveRecords(); renderAll(); }
+            else if (mode === 'single') onSingleWeekChange(!isManual);
+            else onRangeChange(!isManual);
+
+            loadAllHistoryForLineChart();
+          }
+          if (isManual) showStatus('Refreshed from data_PO & data_BO at ' + formatClockNow(), 'success', 2800);
+          if (doneCb) doneCb();
+        })
+        .withFailureHandler(err => {
+          isPolling = false;
+          if (isManual) showStatus('Refresh failed: ' + err.message, 'error');
+          if (doneCb) doneCb();
+        })
+        .getInitialData();
+    }
+
+    function startLiveAutoSync() {
+      if (livePollTimer) clearInterval(livePollTimer);
+      livePollTimer = setInterval(() => {
+        if (document.hidden) return;
+        const editingOpen = ['recordModal', 'snapshotModal', 'loginModal'].some(id => document.getElementById(id).classList.contains('open'));
+        if (editingOpen) return;
+        fetchLatestFromSheet(false);
+      }, LIVE_POLL_INTERVAL_MS);
+    }
+
+    function loadAllHistoryForLineChart() {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      const reqType = reportType;
+      google.script.run
+        .withSuccessHandler(weeks => {
+          if (reqType !== reportType) return;
+          allWeeklyHistory = (weeks || []).map(w => ({ ...w, records: normalizeRecords(w.records) }));
+          renderMainLineChart();
+        })
+        .withFailureHandler(() => {});
+    }
+
+    function filterByScope(list, applyOfficeFilter) {
+      const scope = document.getElementById('fScope').value;
+      const div = document.getElementById('fDivision').value;
+      const sub = document.getElementById('fSubDivision').value;
+      const officeId = applyOfficeFilter ? document.getElementById('fOfficeName').value : '';
+      return (list || []).filter(r => {
+        if (scope === 'division') {
+          if (div && normDiv(r.division) !== normDiv(div)) return false;
+          if (sub && normSub(r.subDivision) !== normSub(sub)) return false;
+        }
+        if (officeId && r.officeId !== officeId) return false;
+        return true;
+      });
+    }
+
+    function buildRangeMergedRecords(applyOfficeFilter) {
+      if (!rangeWeeksData.length) return [];
+      const schema = getSchema();
+      const fromList = filterByScope(rangeWeeksData[0].records, applyOfficeFilter);
+      const toList = filterByScope(rangeWeeksData[rangeWeeksData.length - 1].records, applyOfficeFilter);
+      const sameWeek = (rangeWeeksData.length === 1);
+      const fromMap = {};
+      fromList.forEach(r => fromMap[r.officeId] = r);
+
+      return toList.map(r => {
+        const f = fromMap[r.officeId] || {};
+        const merged = { ...r };
+        schema.forEach(s => {
+          const ach = r[s.key + 'Ach'] || 0;
+          const prevAch = f[s.key + 'Ach'] || 0;
+          merged[s.key + 'Gain'] = sameWeek ? ach : (ach - prevAch);
+        });
+        return merged;
+      });
+    }
+
+    function emptyBucket(schema) {
+      const b = { pos: 0, anubandh: 0 };
+      schema.forEach(s => { b[s.key + 'Tgt'] = 0; b[s.key + 'Ach'] = 0; b[s.key + 'Gain'] = 0; });
+      return b;
+    }
+
+    function sumStats(list, isRange) {
+      const schema = getSchema();
+      const acc = emptyBucket(schema);
+      (list || []).forEach(r => {
+        acc.pos++;
+        schema.forEach(s => {
+          acc[s.key + 'Tgt'] += (r[s.key + 'Tgt'] || 0);
+          acc[s.key + 'Ach'] += (r[s.key + 'Ach'] || 0);
+          if (isRange) acc[s.key + 'Gain'] += (r[s.key + 'Gain'] || 0);
+        });
+        if (isAllCategories100(r, schema)) acc.anubandh++;
+      });
+      return acc;
+    }
+
+    function renderKpiCards(s, isRange) {
+      const schema = getSchema();
+      const segCount = schema.length;
+      const offLabel = reportType === 'BO' ? 'Anubandh BOs' : 'Anubandh HOs / SOs';
+
+      let html = `
+        <div class="kpi-card" style="border-top-color:#b91c1c;" onclick="openAchieversModal('all', '${esc(offLabel)} — 100% in All ${segCount} Segments')">
+          <div>
+            <div class="kpi-label">${esc(offLabel)}</div>
+            <div class="kpi-value">${s.anubandh}${s.anubandh > 0 ? '<span class="star-100">★</span>' : ''}</div>
+            <div class="kpi-sub">Out of ${s.pos} Offices (All ${segCount} ≥100%)</div>
+            <div class="kpi-hint">Click to view Anubandh list →</div>
+          </div>
+          <div class="kpi-icon-3d" style="background:linear-gradient(145deg,#fee2e2,#fecaca);">🏛️</div>
+        </div>`;
+
+      schema.forEach(seg => {
+        const tgt = s[seg.key + 'Tgt'], ach = s[seg.key + 'Ach'], gain = s[seg.key + 'Gain'];
+        const p = pct(ach, tgt);
+        const title = isRange ? `${seg.short} Gain (Δ)` : seg.label;
+        const valHtml = isRange ? `${fmtSigned(gain)}${starIf100(p)}` : `${p.toFixed(1)}%${starIf100(p)}`;
+        const subTxt = isRange ? `End: ${p.toFixed(1)}% (${fmt(ach)})` : `Ach: ${fmt(ach)} / Tgt: ${fmt(tgt)}`;
+
+        html += `
+          <div class="kpi-card" style="border-top-color:${seg.accent};" onclick="openAchieversModal('${seg.key}', '${esc(seg.label)} — 100% Achievers')">
+            <div>
+              <div class="kpi-label">${esc(title)}</div>
+              <div class="kpi-value">${valHtml}</div>
+              <div class="kpi-sub">${subTxt}</div>
+              <div class="kpi-hint">Click to view 100% achievers →</div>
+            </div>
+            <div class="kpi-icon-3d" style="background:${seg.iconBg};">${seg.icon}</div>
+          </div>`;
+      });
+
+      document.getElementById('kpiGrid').innerHTML = html;
+      document.getElementById('footerAnubandhNote').textContent = `= ≥100% in All ${segCount} Segments`;
+    }
+
+    function renderAll() {
+      const scope = document.getElementById('fScope').value;
+      const div = document.getElementById('fDivision').value;
+      const sub = document.getElementById('fSubDivision').value;
+      const mode = document.getElementById('fPeriodMode').value;
+      const isRange = (mode === 'range');
+      const weeks = getCurrentWeeks();
+
+      const scopeData = isRange ? buildRangeMergedRecords(false) : filterByScope(activeRecords, false);
+      populateOfficeFilter(scopeData);
+
+      const selectedOfficeId = document.getElementById('fOfficeName').value;
+      const data = selectedOfficeId ? scopeData.filter(r => r.officeId === selectedOfficeId) : scopeData;
+      currentFilteredData = data;
+
+      const selectedOfficeRec = selectedOfficeId ? data[0] : null;
+      document.getElementById('activeScopeLabel').textContent = selectedOfficeRec
+        ? `${selectedOfficeRec.poName} (${selectedOfficeRec.division})`
+        : (scope === 'region' ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : `${div} (All Sub Divisions)`));
+
+      if (mode === 'live') document.getElementById('activePeriodLabel').textContent = 'Live Data';
+      else if (mode === 'single') {
+        const w = weeks.find(x => x.weekKey === document.getElementById('fSingleWeek').value);
+        document.getElementById('activePeriodLabel').textContent = w ? `Till ${w.weekLabel}` : 'Weekly Snapshot';
+      } else if (rangeWeeksData.length) {
+        const w1 = rangeWeeksData[0].weekLabel, w2 = rangeWeeksData[rangeWeeksData.length - 1].weekLabel;
+        document.getElementById('activePeriodLabel').textContent = `${w1} → ${w2}`;
+        document.getElementById('rangeBanner').textContent = `Weekly Comparison: ${w1} → ${w2} (Showing Period Gain Δ & Ending % Achievement)`;
+      }
+
+      const s = sumStats(data, isRange);
+      renderKpiCards(s, isRange);
+      render3DGauge(s.anubandh, s.pos);
+
+      const isOfficeSummary = (scope === 'division' && Boolean(sub)) || Boolean(selectedOfficeId);
+      const grouped = isOfficeSummary ? null : buildSummaryMap(data, scope, div, isRange);
+
+      renderMain3DCylinderChart(isOfficeSummary ? data : grouped, scope, isOfficeSummary);
+      renderSummary(isOfficeSummary ? data : grouped, s, scope, isRange, isOfficeSummary);
+      renderDetail(data, isRange);
+      renderMainLineChart();
+    }
+
+    function render3DGauge(anubandhCount, total) {
+      const dark = isDarkMode(), segCount = getSchema().length;
+      const p = total > 0 ? (anubandhCount / total) * 100 : 0;
+      const R = 58, C = 2 * Math.PI * R;
+      const dashOff = C - (Math.max(0, Math.min(100, p)) / 100) * C;
+      const topCol = bandColor(p);
+      const sideCol = p < 25 ? '#450a0a' : (p < 50 ? '#991b1b' : (p < 75 ? '#713f12' : '#052e16'));
+      const ringBg = dark ? '#334155' : '#eee8e0', ringSide = dark ? '#1e293b' : '#d6cfc7';
+
+      let sideLayers = '';
+      for (let d = 10; d >= 2; d -= 2) {
+        sideLayers += `<g transform="translate(0, ${d})">
+          <circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringSide}" stroke-width="16"/>
+          <circle cx="80" cy="70" r="${R}" fill="none" stroke="${sideCol}" stroke-width="16" stroke-linecap="round"
+            stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/>
+        </g>`;
+      }
+
+      document.getElementById('gauge3dContainer').innerHTML = `
+        <svg width="220" height="178" viewBox="0 0 160 168">
+          <defs>
+            <linearGradient id="g3dAnu" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="${topCol}"/><stop offset="100%" stop-color="${sideCol}"/>
+            </linearGradient>
+            <filter id="gShadow" x="-15%" y="-15%" width="130%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+          <g transform="scale(1, 0.78) translate(0, 14)" filter="url(#gShadow)">
+            ${sideLayers}
+            <circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringBg}" stroke-width="16"/>
+            <circle cx="80" cy="70" r="${R}" fill="none" stroke="url(#g3dAnu)" stroke-width="16" stroke-linecap="round"
+              stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/>
+          </g>
+          <text x="80" y="66" text-anchor="middle" font-size="22" font-weight="bold" fill="${dark ? '#f8fafc' : '#7f1d1d'}">${anubandhCount} / ${total}</text>
+          <text x="80" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="${dark ? '#4ade80' : '#15803d'}">★ Anubandh ${reportType === 'BO' ? 'BOs' : 'POs'}</text>
+          <text x="80" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="${dark ? '#cbd5e1' : '#4b5563'}">(${p.toFixed(1)}% of Offices)</text>
+          <text x="80" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#f59e0b">100% in All ${segCount} Segments • Click for list</text>
+        </svg>`;
+    }
+
+    function scrollBarChart(px) {
+      const box = document.getElementById('barChartList');
+      if (box) box.scrollBy({ left: px, behavior: 'smooth' });
+    }
+
+    function build3DCylinderChartSVG(items) {
+      if (!items.length) return '<div style="padding:26px; text-align:center; color:var(--muted);">No data available to plot.</div>';
+      const dark = isDarkMode();
+      const barSpacing = 88;
+      const W = Math.max(680, items.length * barSpacing + 90);
+      const H = 268, padL = 48, padR = 30, padT = 26, tubeH = 148, baseY = padT + tubeH, pedH = 40, rx = 18, ry = 6.5;
+      const step = (W - padL - padR) / items.length;
+
+      const defs = `
+        <defs>
+          <linearGradient id="cylWhite" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="30%" stop-color="#ffffff"/><stop offset="68%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
+          <linearGradient id="cylDarkRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#450a0a"/><stop offset="32%" stop-color="#b91c1c"/><stop offset="65%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#3b0707"/></linearGradient>
+          <linearGradient id="cylLightRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b91c1c"/><stop offset="32%" stop-color="#fca5a5"/><stop offset="65%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient>
+          <linearGradient id="cylBrownYel" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#713f12"/><stop offset="32%" stop-color="#fde047"/><stop offset="65%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+          <linearGradient id="cylLightGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#15803d"/><stop offset="32%" stop-color="#86efac"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></linearGradient>
+          <linearGradient id="cylDarkGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#052e16"/><stop offset="32%" stop-color="#4ade80"/><stop offset="65%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/></linearGradient>
+          <linearGradient id="pedTop" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4b5563"/><stop offset="100%" stop-color="#27272a"/></linearGradient>
+          <linearGradient id="pedFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#09090b"/></linearGradient>
+          <linearGradient id="backdropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${dark ? '#1e293b' : '#f8fafc'}"/><stop offset="52%" stop-color="${dark ? '#1e293b' : '#f1f5f9'}"/>
+            <stop offset="53%" stop-color="${dark ? '#0f172a' : '#e2e8f0'}"/><stop offset="100%" stop-color="${dark ? '#0f172a' : '#cbd5e1'}"/>
+          </linearGradient>
+        </defs>`;
+
+      let bgAndGrid = `<rect x="${padL - 8}" y="${padT - 12}" width="${W - padL - padR + 16}" height="${tubeH + 22}" rx="8" fill="url(#backdropGrad)" stroke="${dark ? '#334155' : '#cbd5e1'}"/>`;
+      [0, 25, 50, 75, 100].forEach(m => {
+        const y = baseY - (m / 100) * tubeH;
+        bgAndGrid += `<line x1="${padL - 4}" y1="${y.toFixed(1)}" x2="${W - padR + 4}" y2="${y.toFixed(1)}" stroke="${m === 100 ? '#f59e0b' : (dark ? '#475569' : '#ffffff')}" stroke-width="${m === 100 ? 1.5 : 1}" stroke-dasharray="${m === 100 ? '5,3' : 'none'}" opacity="0.85"/>`;
+        bgAndGrid += `<text x="${padL - 12}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="bold" fill="${dark ? '#cbd5e1' : '#475569'}">${m}%</text>`;
+      });
+
+      const pedL = padL - 12, pedR = W - padR + 12;
+      const pedSvg = `
+        <polygon points="${pedL + 10},${baseY - 8} ${pedR - 10},${baseY - 8} ${pedR},${baseY + 12} ${pedL},${baseY + 12}" fill="url(#pedTop)"/>
+        <rect x="${pedL}" y="${baseY + 12}" width="${pedR - pedL}" height="${pedH}" rx="4" fill="url(#pedFront)"/>
+        <line x1="${pedL}" y1="${baseY + 12}" x2="${pedR}" y2="${baseY + 12}" stroke="#6b7280" stroke-width="1"/>`;
+
+      function cylSlice(cx, yBot, yTop, gradId, capCol) {
+        const h = Math.max(1, yBot - yTop);
+        return `<ellipse cx="${cx.toFixed(1)}" cy="${yBot.toFixed(1)}" rx="${rx}" ry="${ry}" fill="url(#${gradId})"/>
+          <rect x="${(cx - rx).toFixed(1)}" y="${yTop.toFixed(1)}" width="${rx * 2}" height="${h.toFixed(1)}" fill="url(#${gradId})"/>
+          <ellipse cx="${cx.toFixed(1)}" cy="${yTop.toFixed(1)}" rx="${rx}" ry="${ry}" fill="${capCol}"/>`;
+      }
+
+      const bands = [
+        { lo: 0, hi: 25, grad: 'cylDarkRed', cap: '#991b1b' },
+        { lo: 25, hi: 50, grad: 'cylLightRed', cap: '#f87171' },
+        { lo: 50, hi: 75, grad: 'cylBrownYel', cap: '#eab308' },
+        { lo: 75, hi: 90, grad: 'cylLightGrn', cap: '#4ade80' },
+        { lo: 90, hi: 100, grad: 'cylDarkGrn', cap: '#16a34a' }
+      ];
+
+      let cylindersSvg = '';
+      items.forEach((it, idx) => {
+        const cx = padL + step * idx + step / 2;
+        const clampedP = Math.max(0, Math.min(100, it.val));
+        const fillTopY = baseY - (clampedP / 100) * tubeH;
+        const clickAttr = it.officeId ? `style="cursor:pointer;" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')"` : '';
+
+        let colSvg = `<ellipse cx="${cx.toFixed(1)}" cy="${(baseY + 3).toFixed(1)}" rx="${rx + 4}" ry="${ry + 1.5}" fill="rgba(0,0,0,0.45)"/>`;
+        if (clampedP < 100) colSvg += cylSlice(cx, fillTopY, padT, 'cylWhite', '#ffffff');
+        if (clampedP > 0) {
+          bands.forEach(b => {
+            if (clampedP > b.lo) colSvg += cylSlice(cx, baseY - (b.lo / 100) * tubeH, baseY - (Math.min(clampedP, b.hi) / 100) * tubeH, b.grad, b.cap);
+          });
+        } else colSvg += `<ellipse cx="${cx.toFixed(1)}" cy="${baseY.toFixed(1)}" rx="${rx}" ry="${ry}" fill="#cbd5e1"/>`;
+
+        const shortName = it.label.replace(/\s*Sub Division$/i, '').replace(/\s*Division$/i, '');
+        const dispName = shortName.length > 13 ? shortName.slice(0, 12) + '…' : shortName;
+        colSvg += `<text x="${cx.toFixed(1)}" y="${(baseY + 29).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${it.val >= 100 ? '#4ade80' : '#ffffff'}">${it.val.toFixed(1)}%${it.val >= 100 ? ' ★' : ''}</text>
+          <text x="${cx.toFixed(1)}" y="${(baseY + 45).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fde68a">${esc(dispName)}</text>`;
+        cylindersSvg += `<g ${clickAttr}><title>${esc(it.label)}: ${it.val.toFixed(1)}% (${esc(it.subText || '')})</title>${colSvg}</g>`;
+      });
+
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px; min-width:${W}px; height:${H}px; display:block;">${defs}${bgAndGrid}${pedSvg}${cylindersSvg}</svg>`;
+    }
+
+    function renderMain3DCylinderChart(source, scope, isOfficeSummary) {
+      const schema = getSchema();
+      const mObj = schema.find(m => m.key === barChartMetric) || schema[0];
+      let headingPrefix = '3D Division-wise — ';
+      if (isOfficeSummary) headingPrefix = '3D Office-wise (High → Low) — ';
+      else if (scope === 'division') headingPrefix = '3D Sub-Division — ';
+      document.getElementById('barChartHeading').textContent = headingPrefix + mObj.label + ' (%)';
+
+      let items = [];
+      if (isOfficeSummary) {
+        items = (source || []).map(r => {
+          const ach = r[mObj.key + 'Ach'] || 0;
+          return { label: r.poName, val: pct(ach, r[mObj.key + 'Tgt'] || 0), achVal: ach, subText: `Ach: ${fmt(ach)}`, officeId: r.officeId };
+        });
+        items.sort((a, b) => (b.val !== a.val ? b.val - a.val : (b.achVal !== a.achVal ? b.achVal - a.achVal : a.label.localeCompare(b.label))));
+      } else {
+        items = Object.keys(source).map(k => {
+          const m = source[k];
+          return { label: k, val: pct(m[mObj.key + 'Ach'], m[mObj.key + 'Tgt']), subText: `${m.pos} Offices` };
+        });
+      }
+
+      const container = document.getElementById('barChartList');
+      container.innerHTML = build3DCylinderChartSVG(items);
+      container.scrollLeft = 0;
+      const ctrl = document.getElementById('barScrollControls');
+      if (ctrl) ctrl.classList.toggle('hidden', items.length <= 8);
+    }
+
+    function buildMultiColorLineChartSVG(points, uid) {
+      const dark = isDarkMode();
+      const W = Math.max(720, points.length * 105 + 100);
+      const H = 225, padL = 48, padR = 34, padT = 28, padB = 52;
+      const plotW = W - padL - padR, plotH = H - padT - padB, floorY = padT + plotH;
+      const maxVal = Math.max(115, ...points.map(p => p.val));
+      const y100 = floorY - (100 / maxVal) * plotH;
+
+      const defs = `
+        <defs>
+          <linearGradient id="lg_${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${floorY.toFixed(1)}" x2="0" y2="${y100.toFixed(1)}">
+            <stop offset="0%" stop-color="#7f1d1d"/><stop offset="25%" stop-color="#991b1b"/><stop offset="26%" stop-color="#ef4444"/><stop offset="50%" stop-color="#f87171"/>
+            <stop offset="51%" stop-color="#b45309"/><stop offset="75%" stop-color="#eab308"/><stop offset="76%" stop-color="#4ade80"/><stop offset="92%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/>
+          </linearGradient>
+          <linearGradient id="ag_${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${floorY.toFixed(1)}" x2="0" y2="${y100.toFixed(1)}">
+            <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.12"/><stop offset="25%" stop-color="#ef4444" stop-opacity="0.16"/><stop offset="55%" stop-color="#eab308" stop-opacity="0.20"/>
+            <stop offset="80%" stop-color="#4ade80" stop-opacity="0.24"/><stop offset="100%" stop-color="#14532d" stop-opacity="0.30"/>
+          </linearGradient>
+          <filter id="glow_${uid}" x="-5%" y="-10%" width="110%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.22"/></filter>
+        </defs>`;
+
+      let grid = '';
+      [0, 25, 50, 75, 100].forEach(pctMark => {
+        const y = floorY - (pctMark / maxVal) * plotH, is100 = (pctMark === 100);
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${is100 ? '#f59e0b' : (dark ? '#334155' : '#e5dfd8')}" stroke-width="${is100 ? 1.8 : 1}" stroke-dasharray="${is100 ? '6,4' : '3,3'}"/>`;
+        grid += `<text x="${padL - 7}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="${is100 ? 'bold' : 'normal'}" fill="${is100 ? '#f59e0b' : (dark ? '#cbd5e1' : '#6b7280')}">${pctMark}%</text>`;
+      });
+
+      const coords = points.map((pt, i) => ({
+        ...pt,
+        x: points.length === 1 ? (padL + plotW / 2) : (padL + (plotW / (points.length - 1)) * i),
+        y: floorY - (Math.max(0, pt.val) / maxVal) * plotH
+      }));
+
+      let areaSvg = '', lineSvg = '';
+      if (coords.length > 1) {
+        const polyPts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+        areaSvg = `<polygon points="${coords[0].x.toFixed(1)},${floorY.toFixed(1)} ${polyPts} ${coords[coords.length - 1].x.toFixed(1)},${floorY.toFixed(1)}" fill="url(#ag_${uid})"/>`;
+        lineSvg = `<polyline fill="none" stroke="url(#lg_${uid})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow_${uid})" points="${polyPts}"/>`;
+      }
+
+      const nodesSvg = coords.map(c => {
+        const col = bandColor(c.val);
+        const txtCol = dark && c.val < 25 ? '#f87171' : (dark && c.val >= 90 ? '#4ade80' : col);
+        const shortLbl = c.label.length > 18 ? c.label.slice(0, 17) + '…' : c.label;
+        return `<g><title>${esc(c.label)}: ${c.val.toFixed(1)}% (Ach: ${fmt(c.ach)})</title>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" fill="${col}" stroke="#ffffff" stroke-width="2.2"/>
+          <text x="${c.x.toFixed(1)}" y="${(c.y - 10).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" fill="${txtCol}">${c.val.toFixed(1)}%${c.val >= 100 ? ' ★' : ''}</text>
+          <text x="${c.x.toFixed(1)}" y="${(floorY + 16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${dark ? '#f1f5f9' : '#374151'}">${esc(shortLbl)}</text>
+          <text x="${c.x.toFixed(1)}" y="${(floorY + 29).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="${dark ? '#fde68a' : '#7f1d1d'}">${fmt(c.ach)}</text>
+        </g>`;
+      }).join('');
+
+      return `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 600)}px; height:auto;">
+        ${defs}${grid}
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${floorY}" stroke="${dark ? '#475569' : '#cbd5e1'}"/>
+        <line x1="${padL}" y1="${floorY}" x2="${W - padR}" y2="${floorY}" stroke="${dark ? '#64748b' : '#9ca3af'}"/>
+        ${areaSvg}${lineSvg}${nodesSvg}
+      </svg>`;
+    }
+
+    function setMainLineMode(mode) {
+      mainLineMode = mode;
+      document.getElementById('btnLineWeekly').classList.toggle('active', mode === 'weekly');
+      document.getElementById('btnLineMonthly').classList.toggle('active', mode === 'monthly');
+      renderMainLineChart();
+    }
+
+    function renderMainLineChart() {
+      const schema = getSchema();
+      const mObj = schema.find(m => m.key === lineChartMetric) || schema[0];
+      const scopeTxt = document.getElementById('activeScopeLabel').textContent;
+      document.getElementById('lineChartHeading').textContent =
+        `${mainLineMode === 'weekly' ? 'Week-wise' : 'Month-wise'} Performance Line Chart — ${mObj.label} (${scopeTxt})`;
+
+      const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      let points = [];
+
+      if (allWeeklyHistory.length) {
+        if (mainLineMode === 'weekly') {
+          points = allWeeklyHistory.map(w => {
+            const s = sumStats(filterByScope(w.records, true), false);
+            return { label: w.weekLabel, val: pct(s[mObj.key + 'Ach'], s[mObj.key + 'Tgt']), ach: s[mObj.key + 'Ach'] };
+          });
+        } else {
+          const mMap = {};
+          allWeeklyHistory.forEach(w => {
+            const ym = w.weekKey.slice(0, 7), parts = ym.split('-').map(Number);
+            const s = sumStats(filterByScope(w.records, true), false);
+            mMap[ym] = { label: (monthNames[(parts[1] || 1) - 1] || '') + ' ' + parts[0], val: pct(s[mObj.key + 'Ach'], s[mObj.key + 'Tgt']), ach: s[mObj.key + 'Ach'] };
+          });
+          points = Object.keys(mMap).sort().map(k => mMap[k]);
+        }
+      }
+
+      let noteHtml = '';
+      if (!points.length) {
+        const s = sumStats(currentFilteredData, false);
+        points = [{ label: 'Current Live', val: pct(s[mObj.key + 'Ach'], s[mObj.key + 'Tgt']), ach: s[mObj.key + 'Ach'] }];
+        noteHtml = '<div style="font-size:11px; color:var(--muted); text-align:center; margin-top:4px;">Showing current Live Data point. Save Weekly Snapshots or enable Daily Auto-Sync in Admin Mode to plot multi-week trends.</div>';
+      }
+      document.getElementById('lineChartContainer').innerHTML = buildMultiColorLineChartSVG(points, 'mainLine') + noteHtml;
+    }
+
+    function buildSummaryMap(data, scope, selectedDiv, isRange) {
+      const schema = getSchema();
+      const groupBySub = (scope === 'division');
+      const map = {};
+      if (!groupBySub) Object.keys(DIV_SUBDIV_MAP).forEach(d => map[d] = emptyBucket(schema));
+      else (DIV_SUBDIV_MAP[selectedDiv] || []).forEach(s => map[s] = emptyBucket(schema));
+
+      data.forEach(r => {
+        const key = (groupBySub ? r.subDivision : r.division) || 'Unassigned';
+        if (!map[key]) map[key] = emptyBucket(schema);
+        const m = map[key];
+        m.pos++;
+        schema.forEach(s => {
+          m[s.key + 'Tgt'] += (r[s.key + 'Tgt'] || 0);
+          m[s.key + 'Ach'] += (r[s.key + 'Ach'] || 0);
+          if (isRange) m[s.key + 'Gain'] += (r[s.key + 'Gain'] || 0);
+        });
+      });
+      return map;
+    }
+
+    function renderSummary(source, t, scope, isRange, isOfficeSummary) {
+      const schema = getSchema();
+      const isSub = (scope === 'division');
+
+      const firstColHead = isOfficeSummary
+        ? 'Post Office Name <span style="font-weight:400; font-size:10px; color:#fef3c7;">(Click for line chart)</span>'
+        : ((isSub ? 'Sub-Division Name' : 'Division Name') + ' <span style="font-weight:400; font-size:10px; color:#fef3c7;">(Click for offices)</span>');
+
+      document.getElementById('summaryHead').innerHTML = `<tr class="single-head">
+        <th>${firstColHead}</th>
+        <th class="num">${isOfficeSummary ? 'Type' : 'POs'}</th>
+        ${schema.map(s => `<th class="num">${esc(isRange ? s.short + ' Gain (End %)' : s.label + ' Ach.')}</th>`).join('')}
+      </tr>`;
+
+      if (isOfficeSummary) {
+        const rows = (source || []).map(r => `<tr>
+          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+          <td class="center">${esc(r.officeType)}</td>
+          ${schema.map(s => `<td class="num">${inlineValPct(isRange ? (r[s.key + 'Gain'] || 0) : (r[s.key + 'Ach'] || 0), pct(r[s.key + 'Ach'] || 0, r[s.key + 'Tgt'] || 0), isRange)}</td>`).join('')}
+        </tr>`);
+        document.getElementById('summaryBody').innerHTML = rows.length
+          ? rows.join('')
+          : `<tr><td colspan="${schema.length + 2}" class="center" style="padding:16px; color:var(--muted);">No offices found under this Sub-Division.</td></tr>`;
+      } else {
+        document.getElementById('summaryBody').innerHTML = Object.keys(source).map(k => {
+          const m = source[k];
+          return `<tr>
+            <td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}', ${isSub})">${esc(k)}</a></td>
+            <td class="num">${m.pos}</td>
+            ${schema.map(s => `<td class="num">${m.pos ? inlineValPct(isRange ? m[s.key + 'Gain'] : m[s.key + 'Ach'], pct(m[s.key + 'Ach'], m[s.key + 'Tgt']), isRange) : '-'}</td>`).join('')}
+          </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('summaryFoot').innerHTML = `<tr>
+        <td>Total</td>
+        <td class="${isOfficeSummary ? 'center' : 'num'}">${t.pos}</td>
+        ${schema.map(s => `<td class="num">${t.pos ? inlineValPct(isRange ? t[s.key + 'Gain'] : t[s.key + 'Ach'], pct(t[s.key + 'Ach'], t[s.key + 'Tgt']), isRange) : '-'}</td>`).join('')}
+      </tr>`;
+    }
+
+    function buildDetailedTableHeader(isRange, includeAdmin) {
+      const schema = getSchema();
+      const subCols = isRange
+        ? '<th class="num">Gain (Δ)</th><th class="num">End Ach</th><th class="num">End %</th>'
+        : '<th class="num">Tgt</th><th class="num">Ach</th><th class="num">%</th>';
+
+      return `
+        <tr class="grp-row">
+          <th rowspan="2" style="vertical-align:middle;">Office ID</th>
+          <th rowspan="2" style="text-align:left; vertical-align:middle;">PO Name <span style="font-weight:400; font-size:9.5px;">(Click for chart)</span></th>
+          <th rowspan="2" style="vertical-align:middle;">Type</th>
+          <th rowspan="2" style="text-align:left; vertical-align:middle;">Division</th>
+          <th rowspan="2" style="text-align:left; vertical-align:middle;">Sub Division</th>
+          ${schema.map(s => `<th colspan="3">${esc(s.label)}</th>`).join('')}
+          ${includeAdmin ? '<th rowspan="2" class="center admin-col" style="vertical-align:middle;">Actions</th>' : ''}
+        </tr>
+        <tr class="sub-row">${schema.map(() => subCols).join('')}</tr>`;
+    }
+
+    function gainCell(val) { return `<span class="${val >= 0 ? 'delta-pos' : 'delta-neg'}">${fmtSigned(val)}</span>`; }
+
+    function buildDetailRowHtml(r, isRange, includeAdmin) {
+      const schema = getSchema();
+      const cols = schema.map(s => {
+        const tgt = r[s.key + 'Tgt'] || 0, ach = r[s.key + 'Ach'] || 0, gain = r[s.key + 'Gain'] || 0;
+        const p = pct(ach, tgt);
+        return isRange
+          ? `<td class="num">${gainCell(gain)}</td><td class="num">${fmt(ach)}${starIf100(p)}</td><td class="num">${badge(p)}</td>`
+          : `<td class="num">${fmt(tgt)}</td><td class="num">${fmt(ach)}${starIf100(p)}</td><td class="num">${badge(p)}</td>`;
+      }).join('');
+
+      const adminTd = includeAdmin
+        ? `<td class="center admin-col"><button class="btn-edit" onclick="openRecordModal('${esc(r.officeId)}')">Edit</button> <button class="btn-danger" onclick="deleteRec('${esc(r.officeId)}', '${esc(r.poName)}')">Del</button></td>`
+        : '';
+
+      return `<tr>
+        <td class="center">${esc(r.officeId)}</td>
+        <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+        <td class="center">${esc(r.officeType)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${cols}${adminTd}
+      </tr>`;
+    }
+
+    function renderDetail(data, isRange) {
+      const showActions = isAdmin && !isRange;
+      const totalCols = 5 + getSchema().length * 3 + (showActions ? 1 : 0);
+      document.getElementById('detailHead').innerHTML = buildDetailedTableHeader(isRange, showActions);
+      document.getElementById('detailBody').innerHTML = data.length
+        ? data.map(r => buildDetailRowHtml(r, isRange, showActions)).join('')
+        : `<tr><td colspan="${totalCols}" class="center" style="padding:18px; color:var(--muted);">No records found in ${getActiveSheetName()} for this selection</td></tr>`;
+    }
+
+    function openGroupDetailModal(groupName, isSubDivision) {
+      const isRange = (document.getElementById('fPeriodMode').value === 'range');
+      const offices = currentFilteredData.filter(r => isSubDivision ? normSub(r.subDivision) === normSub(groupName) : normDiv(r.division) === normDiv(groupName));
+      const totalCols = 5 + getSchema().length * 3;
+      document.getElementById('groupModalTitle').textContent = `${groupName} — Detailed Offices Report (${offices.length} Offices)`;
+      document.getElementById('groupModalSub').textContent = `Source: ${getActiveSheetName()} • Click any PO Name to view its Line Chart`;
+      document.getElementById('groupModalHead').innerHTML = buildDetailedTableHeader(isRange, false);
+      document.getElementById('groupModalBody').innerHTML = offices.length
+        ? offices.map(r => buildDetailRowHtml(r, isRange, false)).join('')
+        : `<tr><td colspan="${totalCols}" class="center" style="padding:18px; color:var(--muted);">No offices found under this selection.</td></tr>`;
+      document.getElementById('groupDetailModal').classList.add('open');
+    }
+
+    function openAchieversModal(metricKey, title) {
+      const schema = getSchema();
+      const isAll = (metricKey === 'all');
+      const fMap = getCurrentFirst100Map();
+
+      const achievers = currentFilteredData
+        .filter(r => isAll ? isAllCategories100(r, schema) : ((r[metricKey + 'Tgt'] || 0) > 0 && (r[metricKey + 'Ach'] || 0) >= (r[metricKey + 'Tgt'] || 0)))
+        .map(r => {
+          const hist = (fMap[r.officeId] && fMap[r.officeId][metricKey]) || null;
+          const sortKey = hist ? hist.weekKey : '9999-99-99';
+          const completedLabel = hist ? hist.weekLabel : 'Latest / Live (Newest)';
+          const mTgt = isAll ? (r.m1Tgt || 0) : (r[metricKey + 'Tgt'] || 0);
+          const mAch = isAll ? (r.m1Ach || 0) : (r[metricKey + 'Ach'] || 0);
+          return { ...r, sortKey, completedLabel, metricPct: pct(mAch, mTgt), metricTgt: mTgt, metricAch: mAch };
+        })
+        .sort((a, b) => {
+          const cmp = b.sortKey.localeCompare(a.sortKey);
+          if (cmp !== 0) return cmp;
+          if (b.metricPct !== a.metricPct) return b.metricPct - a.metricPct;
+          return a.poName.localeCompare(b.poName);
+        });
+
+      document.getElementById('achieversModalTitle').textContent = `${title} (${achievers.length} Offices)`;
+      document.getElementById('achieversModalSub').textContent = isAll
+        ? `Offices achieving ≥100% in ALL ${schema.length} segments (${document.getElementById('activeScopeLabel').textContent}) — Newest first on top`
+        : `Offices achieving ≥100% in this segment (${document.getElementById('activeScopeLabel').textContent}) — Newest first on top`;
+
+      if (isAll) {
+        document.getElementById('achieversHeadRow').innerHTML = `
+          <th class="center">#</th><th>PO Name</th><th class="center">Type</th><th>Division</th><th>Sub Division</th>
+          ${schema.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}
+          <th class="center">Completed All ${schema.length} In</th>`;
+        document.getElementById('achieversBody').innerHTML = achievers.length
+          ? achievers.map((r, idx) => `<tr>
+              <td class="center"><strong>${idx + 1}</strong></td>
+              <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+              <td class="center">${esc(r.officeType)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>
+              ${schema.map(s => `<td class="num">${badge(pct(r[s.key + 'Ach'] || 0, r[s.key + 'Tgt'] || 0))}</td>`).join('')}
+              <td class="center"><span class="badge ${r.sortKey === '9999-99-99' ? 'bg-gold' : 'bg-green'}">${esc(r.completedLabel)}</span></td>
+            </tr>`).join('')
+          : `<tr><td colspan="${schema.length + 6}" class="center" style="padding:20px; color:var(--muted);">No office has achieved 100% across all ${schema.length} segments yet.</td></tr>`;
+      } else {
+        document.getElementById('achieversHeadRow').innerHTML = `
+          <th class="center">#</th><th>PO Name</th><th class="center">Type</th><th>Division</th><th>Sub Division</th>
+          <th class="num">Target</th><th class="num">Achieved</th><th class="num">% Ach.</th><th class="center">Completed In (Newest Top)</th>`;
+        document.getElementById('achieversBody').innerHTML = achievers.length
+          ? achievers.map((r, idx) => `<tr>
+              <td class="center"><strong>${idx + 1}</strong></td>
+              <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+              <td class="center">${esc(r.officeType)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>
+              <td class="num">${fmt(r.metricTgt)}</td><td class="num"><strong>${fmt(r.metricAch)}</strong><span class="star-100">★</span></td>
+              <td class="num">${badge(r.metricPct)}</td>
+              <td class="center"><span class="badge ${r.sortKey === '9999-99-99' ? 'bg-gold' : 'bg-green'}">${esc(r.completedLabel)}</span></td>
+            </tr>`).join('')
+          : '<tr><td colspan="9" class="center" style="padding:20px; color:var(--muted);">No offices have achieved 100% in this segment yet.</td></tr>';
+      }
+      document.getElementById('achieversModal').classList.add('open');
+    }
+
+    function openOfficeAnalysisModal(officeId) {
+      const liveList = getCurrentLiveRecords();
+      const rec = currentFilteredData.find(r => r.officeId === officeId) || activeRecords.find(r => r.officeId === officeId) || liveList.find(r => r.officeId === officeId);
+      if (!rec) return;
+      currentOfficeRec = rec;
+      const schema = getSchema();
+      if (!schema.some(s => s.key === officeChartMetric)) officeChartMetric = schema[0].key;
+
+      document.getElementById('officeModalTitle').innerHTML = `${esc(rec.poName)} (${esc(rec.officeType)}) ${anubandhBadge(rec)}`;
+      document.getElementById('officeModalSub').textContent = `Office ID: ${rec.officeId} • ${rec.division} → ${rec.subDivision}`;
+
+      renderOfficeMetricPills();
+      document.getElementById('officeChartBox').innerHTML = '<div style="padding:28px; text-align:center; color:var(--muted);">Loading line chart...</div>';
+      document.getElementById('officeAnalysisModal').classList.add('open');
+
+      if (typeof google === 'undefined' || !google.script || !google.script.run) {
+        currentOfficeHistory = { weekly: [], monthly: [] };
+        renderOfficeLineChart(); return;
+      }
+      google.script.run
+        .withSuccessHandler(res => { currentOfficeHistory = { weekly: res.weekly || [], monthly: res.monthly || [] }; renderOfficeLineChart(); })
+        .withFailureHandler(err => { document.getElementById('officeChartBox').innerHTML = `<div style="color:#ef4444; padding:12px;">Error loading history: ${esc(err.message)}</div>`; })
+        .getOfficeHistory(officeId, reportType);
+    }
+
+    function renderOfficeMetricPills() {
+      document.getElementById('officeMetricPills').innerHTML = getSchema().map(m =>
+        `<button class="pill-chip ${officeChartMetric === m.key ? 'active' : ''}" onclick="setOfficeChartMetric('${m.key}')">${esc(m.short)}</button>`
+      ).join('');
+    }
+    function setOfficeChartMetric(key) { officeChartMetric = key; renderOfficeMetricPills(); renderOfficeLineChart(); }
+    function setOfficeChartMode(mode) {
+      officeChartMode = mode;
+      document.getElementById('btnOfficeWeekly').classList.toggle('active', mode === 'weekly');
+      document.getElementById('btnOfficeMonthly').classList.toggle('active', mode === 'monthly');
+      renderOfficeLineChart();
+    }
+
+    function renderOfficeLineChart() {
+      const schema = getSchema();
+      const mObj = schema.find(m => m.key === officeChartMetric) || schema[0];
+      let series = (officeChartMode === 'weekly' ? currentOfficeHistory.weekly : currentOfficeHistory.monthly).map(item => ({
+        label: officeChartMode === 'weekly' ? item.weekLabel : item.monthLabel,
+        ach: item[mObj.key + 'Ach'] || 0,
+        val: pct(item[mObj.key + 'Ach'] || 0, item[mObj.key + 'Tgt'] || 0)
+      }));
+      if (!series.length && currentOfficeRec) {
+        series = [{
+          label: 'Current Live',
+          ach: currentOfficeRec[mObj.key + 'Ach'] || 0,
+          val: pct(currentOfficeRec[mObj.key + 'Ach'] || 0, currentOfficeRec[mObj.key + 'Tgt'] || 0)
+        }];
+      }
+      document.getElementById('officeChartBox').innerHTML = `
+        <div style="font-size:12.5px; font-weight:700; color:${isDarkMode() ? '#fde68a' : '#7f1d1d'}; margin-bottom:8px;">
+          ${esc(mObj.label)} — ${officeChartMode === 'weekly' ? 'Week-wise' : 'Month-wise'} Line Chart (%)
+        </div>
+        ${buildMultiColorLineChartSVG(series, 'officeLine')}`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('viewSummary').classList.toggle('hidden', tab !== 'summary');
+      document.getElementById('viewDetail').classList.toggle('hidden', tab !== 'detail');
+      document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
+      document.getElementById('tabDetail').classList.toggle('active', tab === 'detail');
+    }
+
+    /* -------------------- HIDDEN ADMIN AUTH & DYNAMIC CRUD -------------------- */
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); if (!isAdmin) openLoginModal(); }
+    });
+
+    function openLoginModal() {
+      if (isAdmin) return;
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('loginModal').classList.add('open');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 50);
+    }
+
+    function submitLogin() {
+      const code = document.getElementById('passcodeInput').value;
+      if (!code) return;
+      showStatus('Verifying...', 'info');
+      google.script.run
+        .withSuccessHandler(ok => {
+          if (ok) {
+            isAdmin = true; adminPasscode = code;
+            closeModal('loginModal');
+            document.getElementById('adminBar').classList.remove('hidden');
+            updateAdminTargetLabel(); switchTab('detail'); renderAll(); showStatus('');
+          } else showStatus('Incorrect passcode.', 'error');
+        })
+        .withFailureHandler(err => showStatus('Error: ' + err.message, 'error'))
+        .verifyAdmin(code);
+    }
+
+    function logoutAdmin() { isAdmin = false; adminPasscode = ''; document.getElementById('adminBar').classList.add('hidden'); renderAll(); showStatus(''); }
+    function getActiveEditWeekKey() { return document.getElementById('fPeriodMode').value === 'single' ? (document.getElementById('fSingleWeek').value || 'LIVE') : 'LIVE'; }
+
+    function updateAdminTargetLabel() {
+      const mode = document.getElementById('fPeriodMode').value, el = document.getElementById('adminEditTarget');
+      const sheetName = getActiveSheetName(), weeks = getCurrentWeeks();
+      if (mode === 'single') {
+        const w = weeks.find(x => x.weekKey === document.getElementById('fSingleWeek').value);
+        el.textContent = w ? `Editing ${sheetName} Saved Week: ${w.weekLabel}` : `Editing: Live "${sheetName}" Sheet`;
+      } else if (mode === 'range') el.textContent = 'Switch to "Live" or "Till Selected Week" to edit rows';
+      else el.textContent = `Editing: Live "${sheetName}" Sheet`;
+    }
+
+    function enableAutoSync() {
+      if (!confirm('Enable automatic twice-daily sync (1:00 PM & 8:00 PM IST) for both data_PO and data_BO?')) return;
+      showStatus('Setting up automatic daily triggers & syncing current week...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          poWeeks = res.poWeeks || poWeeks; boWeeks = res.boWeeks || boWeeks;
+          poFirst100Map = res.poFirst100Map || poFirst100Map; boFirst100Map = res.boFirst100Map || boFirst100Map;
+          populateWeekDropdowns();
+          document.getElementById('autoSyncStatus').textContent = '● Daily Snapshot Active (1 PM & 8 PM IST)';
+          showStatus(res.message, 'success', 4500);
+          loadAllHistoryForLineChart();
+        })
+        .withFailureHandler(err => showStatus('Trigger setup failed: ' + err.message, 'error'))
+        .setupAutoTriggers(adminPasscode);
+    }
+
+    function openSnapshotModal() {
+      const today = new Date();
+      document.getElementById('snapDateInput').value =
+        today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+      updateSnapshotPreview();
+      document.getElementById('snapshotModal').classList.add('open');
+    }
+
+    function updateSnapshotPreview() {
+      const val = document.getElementById('snapDateInput').value;
+      if (!val) return;
+      const parts = val.split('-').map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+      const dow = dt.getDay();
+      const mon = new Date(dt.getTime() + (dow === 0 ? -6 : 1 - dow) * 86400000);
+      const sun = new Date(mon.getTime() + 6 * 86400000);
+      const roman = ['I', 'II', 'III', 'IV', 'V'];
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const label = `${roman[Math.min(5, Math.ceil(sun.getDate() / 7)) - 1]} week of ${months[sun.getMonth()]}, ${sun.getFullYear()}`;
+      const fmtD = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      document.getElementById('snapPreview').innerHTML = `<strong>${label}</strong><br>Mon–Sun Window: ${fmtD(mon)} to ${fmtD(sun)}`;
+    }
+
+    function submitSnapshot() {
+      const dateStr = document.getElementById('snapDateInput').value;
+      if (!dateStr) return;
+      document.getElementById('btnSaveSnap').disabled = true;
+      showStatus('Saving permanent weekly snapshots for data_PO & data_BO...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          document.getElementById('btnSaveSnap').disabled = false;
+          closeModal('snapshotModal');
+          poWeeks = res.poWeeks || poWeeks; boWeeks = res.boWeeks || boWeeks;
+          poFirst100Map = res.poFirst100Map || poFirst100Map; boFirst100Map = res.boFirst100Map || boFirst100Map;
+          document.getElementById('lastUpdated').textContent = res.lastUpdated || '-';
+          populateWeekDropdowns();
+          showStatus(`Saved "${res.weekLabel}" (data_PO: ${res.poCount}, data_BO: ${res.boCount}).`, 'success', 4000);
+          loadAllHistoryForLineChart();
+        })
+        .withFailureHandler(err => { document.getElementById('btnSaveSnap').disabled = false; showStatus('Snapshot failed: ' + err.message, 'error'); })
+        .saveWeekSnapshotByDate(adminPasscode, dateStr);
+    }
+
+    function openRecordModal(officeId) {
+      const rec = officeId ? activeRecords.find(r => r.officeId === officeId) : null;
+      const wk = getActiveEditWeekKey(), sName = getActiveSheetName(), schema = getSchema();
+
+      document.getElementById('recordModalTitle').textContent = (rec ? 'Edit Office' : 'Add Office') + (wk === 'LIVE' ? ` (${sName})` : ` (${sName} • ${wk})`);
+      document.getElementById('origOfficeId').value = rec ? rec.officeId : '';
+      document.getElementById('recOfficeId').value = rec ? rec.officeId : '';
+      document.getElementById('recPoName').value = rec ? rec.poName : '';
+      document.getElementById('recOfficeType').value = rec ? (String(rec.officeType).toUpperCase().includes('BO') ? 'BO' : (String(rec.officeType).toUpperCase().includes('HO') ? 'HO' : 'SO')) : (reportType === 'BO' ? 'BO' : 'SO');
+
+      const defaultDiv = rec ? rec.division : (document.getElementById('fScope').value === 'division' ? document.getElementById('fDivision').value : Object.keys(DIV_SUBDIV_MAP)[0]);
+      document.getElementById('recDivision').value = DIV_SUBDIV_MAP[defaultDiv] ? defaultDiv : Object.keys(DIV_SUBDIV_MAP)[0];
+      populateModalSubDivisions(rec ? rec.subDivision : '');
+
+      // Dynamically generate Target / Achieved fields for all 4 (PO) or 7 (BO) segments
+      document.getElementById('dynamicSegmentInputs').innerHTML = schema.map(s => `
+        <div class="form-section-title">${esc(s.label)}</div>
+        <div class="form-field">
+          <label>${esc(s.label)} Target</label>
+          <input type="number" step="0.01" id="rec_${s.key}_tgt" value="${rec ? (rec[s.key + 'Tgt'] || 0) : 0}">
+        </div>
+        <div class="form-field">
+          <label>${esc(s.label)} Achieved</label>
+          <input type="number" step="0.01" id="rec_${s.key}_ach" value="${rec ? (rec[s.key + 'Ach'] || 0) : 0}">
+        </div>`).join('');
+
+      document.getElementById('recordModal').classList.add('open');
+    }
+
+    function saveRecord() {
+      const wk = getActiveEditWeekKey(), schema = getSchema();
+      const payload = {
+        originalOfficeId: document.getElementById('origOfficeId').value,
+        officeId: document.getElementById('recOfficeId').value.trim(),
+        poName: document.getElementById('recPoName').value.trim(),
+        officeType: document.getElementById('recOfficeType').value,
+        division: document.getElementById('recDivision').value,
+        subDivision: document.getElementById('recSubDivision').value
+      };
+      if (!payload.officeId || !payload.poName) { alert('Office ID and PO Name are required.'); return; }
+
+      schema.forEach(s => {
+        payload[s.key + 'Tgt'] = parseFloat(document.getElementById(`rec_${s.key}_tgt`).value) || 0;
+        payload[s.key + 'Ach'] = parseFloat(document.getElementById(`rec_${s.key}_ach`).value) || 0;
+      });
+
+      document.getElementById('btnSaveRec').disabled = true;
+      showStatus('Saving to ' + getActiveSheetName() + '...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          document.getElementById('btnSaveRec').disabled = false;
+          closeModal('recordModal');
+          activeRecords = normalizeRecords(res.records);
+          if (wk === 'LIVE') {
+            if (reportType === 'BO') boLiveRecords = activeRecords;
+            else poLiveRecords = activeRecords;
+            document.getElementById('poCountBadge').textContent = poLiveRecords.length;
+            document.getElementById('boCountBadge').textContent = boLiveRecords.length;
+            lastDataFingerprint = '';
+          }
+          if (reportType === 'BO') { boWeeks = res.weeks || boWeeks; boFirst100Map = res.first100Map || boFirst100Map; }
+          else { poWeeks = res.weeks || poWeeks; poFirst100Map = res.first100Map || poFirst100Map; }
+          document.getElementById('lastUpdated').textContent = res.lastUpdated || formatClockNow();
+          renderAll();
+          showStatus('Saved to ' + getActiveSheetName() + '.', 'success', 2500);
+          if (wk !== 'LIVE') loadAllHistoryForLineChart();
+        })
+        .withFailureHandler(err => { document.getElementById('btnSaveRec').disabled = false; showStatus('Save failed: ' + err.message, 'error'); })
+        .saveRecord(adminPasscode, payload, wk, reportType);
+    }
+
+    function deleteRec(officeId, name) {
+      const wk = getActiveEditWeekKey();
+      if (!confirm(`Delete "${name}" (${officeId}) from ${wk === 'LIVE' ? getActiveSheetName() : wk}?`)) return;
+      showStatus('Deleting...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          activeRecords = normalizeRecords(res.records);
+          if (wk === 'LIVE') {
+            if (reportType === 'BO') boLiveRecords = activeRecords;
+            else poLiveRecords = activeRecords;
+            document.getElementById('poCountBadge').textContent = poLiveRecords.length;
+            document.getElementById('boCountBadge').textContent = boLiveRecords.length;
+            lastDataFingerprint = '';
+          }
+          if (reportType === 'BO') { boWeeks = res.weeks || boWeeks; boFirst100Map = res.first100Map || boFirst100Map; }
+          else { poWeeks = res.weeks || poWeeks; poFirst100Map = res.first100Map || poFirst100Map; }
+          document.getElementById('lastUpdated').textContent = res.lastUpdated || formatClockNow();
+          renderAll();
+          showStatus('Deleted from ' + getActiveSheetName() + '.', 'success', 2500);
+          if (wk !== 'LIVE') loadAllHistoryForLineChart();
+        })
+        .withFailureHandler(err => showStatus('Delete failed: ' + err.message, 'error'))
+        .deleteRecord(adminPasscode, officeId, wk, reportType);
+    }
+
+    function exportCSV() {
+      const mode = document.getElementById('fPeriodMode').value, isRange = (mode === 'range'), schema = getSchema();
+      const headers = ['Office ID','PO Name','Anubandh Status','Office Type','Division Name','Sub Division Name'];
+      schema.forEach(s => {
+        if (isRange) headers.push(s.label + ' Gain', s.label + ' End Ach', s.label + ' End %');
+        else headers.push(s.label + ' Target', s.label + ' Achieved', '% ' + s.label + ' Achieved');
+      });
+
+      const lines = [headers.join(',')];
+      currentFilteredData.forEach(r => {
+        const status = isAllCategories100(r, schema) ? `ANUBANDH (100% All ${schema.length})` : '';
+        const vals = [r.officeId, r.poName, status, r.officeType, r.division, r.subDivision];
+        schema.forEach(s => {
+          const tgt = r[s.key + 'Tgt'] || 0, ach = r[s.key + 'Ach'] || 0, gain = r[s.key + 'Gain'] || 0;
+          if (isRange) vals.push(gain, ach, pct(ach, tgt).toFixed(2));
+          else vals.push(tgt, ach, pct(ach, tgt).toFixed(2));
+        });
+        lines.push(vals.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Ajmer_Region_Anubandh_${getActiveSheetName()}_${mode}.csv`;
+      a.click();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    initDisplayPreferences();
+    initDropdowns();
+    renderAll();
+    fetchLatestFromSheet(false);
+    startLiveAutoSync();
+  </script>
+</body>
+</html>
