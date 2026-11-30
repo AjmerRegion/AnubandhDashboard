@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <style>
     :root {
@@ -68,6 +69,76 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { width: 100%; max-width: 100%; }
+
+    /* Startup Loading Screen Overlay */
+    #appLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #111c33 0%, #0b1324 70%, #080e1c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #appLoader.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-ring-wrap {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(245, 158, 11, 0.22);
+      border-top-color: #f59e0b;
+      border-left-color: #fbbf24;
+      animation: ipSpin 1s linear infinite;
+    }
+    .loader-ip-text {
+      font-family: Cambria, Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f59e0b;
+      letter-spacing: 1px;
+    }
+    .loader-brand {
+      font-family: Cambria, Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 1.4px;
+      margin-bottom: 8px;
+    }
+    .loader-title {
+      font-family: 'Bookman Old Style', Bookman, Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .loader-sub {
+      font-family: 'Bookman Old Style', Bookman, Georgia, serif;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    @keyframes ipSpin {
+      to { transform: rotate(360deg); }
+    }
+
     /* Global Font: Bookman Old Style, Size 12 */
     body {
       font-family: 'Bookman Old Style', Bookman, Georgia, serif;
@@ -76,6 +147,7 @@
       line-height: 1.4;
       padding: 12px;
       min-height: 100vh;
+      width: 100%;
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at 12% 8%, rgba(255, 153, 51, 0.10), transparent 30%),
@@ -99,21 +171,71 @@
       font-weight: 700;
     }
 
-    .container { max-width: 1380px; margin: 0 auto; transition: max-width 0.25s ease; }
+    .container { width: 100%; max-width: 1380px; margin: 0 auto; transition: max-width 0.25s ease; }
 
-    /* Mobile View Mode */
-    body.mobile-view { padding: 8px; }
-    body.mobile-view .container { max-width: 440px; }
-    body.mobile-view .hero-header { padding: 12px; gap: 10px; }
+    /* Mobile View Mode — Fits 100% Snugly on Phones & Previews Cleanly on Desktop */
+    body.mobile-view {
+      padding: 6px;
+      overflow-x: hidden;
+    }
+    body.mobile-view .container {
+      width: 100%;
+      max-width: 430px;
+      overflow-x: hidden;
+    }
+    @media (max-width: 680px) {
+      body.mobile-view { padding: 6px; }
+      body.mobile-view .container { width: 100%; max-width: 100%; }
+      body:not(.mobile-view) { overflow-x: auto; }
+      body:not(.mobile-view) .container { min-width: 1024px; }
+    }
+
+    body.mobile-view .hero-header { padding: 11px 12px; gap: 8px; }
     body.mobile-view .seal-group { display: none; }
-    body.mobile-view .filters, body.mobile-view .week-filters, body.mobile-view .analytics-grid { grid-template-columns: 1fr !important; }
+    body.mobile-view .hero-brand { width: 100%; }
+    body.mobile-view .hero-title-wrap h1 { font-size: 14px; line-height: 1.25; }
+    body.mobile-view .hero-sub-brand { font-size: 9.5px; }
+    body.mobile-view .header-actions { width: 100%; justify-content: space-between; }
+    body.mobile-view .filters,
+    body.mobile-view .week-filters,
+    body.mobile-view .analytics-grid { grid-template-columns: 1fr !important; gap: 8px; }
     body.mobile-view .kpi-grid { grid-template-columns: 1fr !important; gap: 8px; }
-    body.mobile-view .kpi-card { padding: 9px 11px; }
-    body.mobile-view .kpi-icon-3d { width: 44px; height: 44px; font-size: 22px; }
-    body.mobile-view .report-deck { flex-direction: column; align-items: stretch; }
-    body.mobile-view .report-switch-dock { width: 100%; justify-content: space-between; }
-    body.mobile-view .report-card-btn { flex: 1; padding: 8px 10px; }
-    body.mobile-view th, body.mobile-view td { padding: 4px 5px; }
+    body.mobile-view .kpi-card { padding: 10px 11px; }
+    body.mobile-view .kpi-icon-3d { width: 46px; height: 46px; font-size: 24px; }
+    body.mobile-view .report-deck { flex-direction: column; align-items: stretch; padding: 8px 9px; gap: 8px; }
+    body.mobile-view .report-switch-dock {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 6px;
+      align-items: center;
+      width: 100%;
+    }
+    body.mobile-view .report-card-btn {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 8px;
+      gap: 6px;
+      justify-content: center;
+      text-align: center;
+    }
+    body.mobile-view .rc-icon { display: none; }
+    body.mobile-view .rc-title { font-size: 12.5px; }
+    body.mobile-view .rc-sub { font-size: 10px; justify-content: center; flex-wrap: wrap; }
+    body.mobile-view .toggle-switch { width: 46px; height: 24px; }
+    body.mobile-view .slider:before { height: 16px; width: 16px; }
+    body.mobile-view input:checked + .slider:before { transform: translateX(22px); }
+    body.mobile-view .deck-right { width: 100%; justify-content: space-between; gap: 6px; }
+    body.mobile-view .view-tabs { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+    body.mobile-view .tab-btn { justify-content: center; font-size: 11px; padding: 5px 4px; text-align: center; }
+    body.mobile-view #btnRefresh { width: 100%; justify-content: center; }
+    body.mobile-view .panel { padding: 9px 10px; }
+    body.mobile-view .chart-card,
+    body.mobile-view .line-chart-card { padding: 10px; }
+    body.mobile-view .report-bar { padding: 8px 10px; }
+    body.mobile-view .report-bar-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    body.mobile-view .btn-excel,
+    body.mobile-view .btn-pdf { justify-content: center; }
+    body.mobile-view th, body.mobile-view td { padding: 4px 5px; font-size: 11px; }
 
     .tiranga-bar {
       height: 5px; border-radius: 10px 10px 0 0;
@@ -136,7 +258,7 @@
       background: repeating-linear-gradient(-25deg, rgba(251,191,36,0.11), rgba(251,191,36,0.11) 8px, transparent 8px, transparent 18px);
       pointer-events: none; border-radius: 50%;
     }
-    .hero-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+    .hero-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; min-width: 0; }
     .seal-group { display: flex; align-items: center; gap: 8px; }
     .emblem-3d {
       width: 46px; height: 46px; border-radius: 12px;
@@ -156,6 +278,7 @@
       background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.30);
       padding: 4px 8px; border-radius: 16px; backdrop-filter: blur(4px);
     }
+    .hero-title-wrap { min-width: 0; }
     .hero-title-wrap h1 { color: #ffffff; user-select: none; cursor: default; text-shadow: 0 2px 4px rgba(0,0,0,0.35); }
     .hero-sub-brand { font-size: 11px; color: #fde68a; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
@@ -170,20 +293,10 @@
 
     /* Small Compact Cards for Mobile View & Light/Dark Mode */
     .mini-toggle-card {
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: all 0.14s ease;
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 9px;
+      border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer; transition: all 0.14s ease;
     }
     .mini-toggle-card:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
 
@@ -252,7 +365,7 @@
     input:checked + .slider:before { transform: translateX(28px); }
 
     .deck-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .report-stage { transition: opacity 0.18s ease, transform 0.18s ease; }
+    .report-stage { transition: opacity 0.18s ease, transform 0.18s ease; width: 100%; max-width: 100%; }
     .report-stage.switching { opacity: 0.45; transform: translateY(3px); }
 
     .admin-bar {
@@ -271,10 +384,11 @@
     @media (max-width: 900px) { .filters { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .filters, .week-filters { grid-template-columns: 1fr; } }
 
+    .filter-group { min-width: 0; }
     .filter-group label { display: block; font-size: 11px; font-weight: 700; color: var(--ip-red-dark); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.35px; }
     body.dark-mode .filter-group label { color: #fde68a; }
     .filter-group select {
-      width: 100%; font-family: inherit; font-size: 12px; padding: 6px 9px;
+      width: 100%; max-width: 100%; font-family: inherit; font-size: 12px; padding: 6px 9px;
       border: 1.5px solid var(--border); border-radius: 6px; background: var(--input-bg); color: var(--text);
     }
     .filter-group select:focus { outline: none; border-color: var(--ip-red); box-shadow: 0 0 0 3px rgba(185,28,28,0.18); }
@@ -294,29 +408,22 @@
     /* Unified Theme KPI Cards with Larger 3D Logos */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 11px; margin-bottom: 13px; perspective: 900px; }
     .kpi-card {
-      position: relative;
-      background: var(--kpi-bg);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--kpi-accent);
-      border-radius: 11px;
-      padding: 12px 13px;
-      box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0, 0, 0, 0.12);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: relative; background: var(--kpi-bg); border: 1px solid var(--border); border-top: 4px solid var(--kpi-accent);
+      border-radius: 11px; padding: 12px 13px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0, 0, 0, 0.12);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0;
       cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
+    .kpi-card > div:first-child { min-width: 0; flex: 1; }
     .kpi-card:hover { transform: translateY(-4px) rotateX(4deg); border-color: var(--ip-gold); }
     .kpi-label { font-family: Cambria, Georgia, serif; font-size: 14px; color: var(--kpi-accent); font-weight: 700; }
     body.dark-mode .kpi-label { color: #fde68a; }
-    .kpi-value { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .kpi-value { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 3px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; word-break: break-word; }
     .kpi-hint { font-size: 11px; color: var(--kpi-accent); font-weight: 700; margin-top: 5px; }
     body.dark-mode .kpi-hint { color: #fbbf24; }
     .kpi-icon-3d {
-      width: 56px; height: 56px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 30px;
-      background: var(--kpi-icon-bg);
-      border: 1.5px solid var(--kpi-icon-border);
+      width: 56px; height: 56px; border-radius: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      font-size: 30px; background: var(--kpi-icon-bg); border: 1.5px solid var(--kpi-icon-border);
       box-shadow: inset 0 2px 3px rgba(255,255,255,0.65), 0 4px 8px rgba(0,0,0,0.18);
     }
 
@@ -334,22 +441,21 @@
     @media (max-width: 860px) { .analytics-grid { grid-template-columns: 1fr; } }
     .chart-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); min-width: 0;
+      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); min-width: 0; max-width: 100%; overflow: hidden;
     }
     .line-chart-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); margin-top: 14px;
+      padding: 13px 15px; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.09); margin-top: 14px; min-width: 0; max-width: 100%; overflow: hidden;
     }
     .chart-title {
-      color: var(--ip-red-dark);
-      border-bottom: 2px solid var(--border); padding-bottom: 7px; margin-bottom: 10px;
+      color: var(--ip-red-dark); border-bottom: 2px solid var(--border); padding-bottom: 7px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     body.dark-mode .chart-title { color: #fde68a; }
     .gauge-3d-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding-top: 6px; }
     .gauge-3d-wrap:hover svg { transform: scale(1.03); transition: transform 0.2s ease; }
 
-    .chart-3d-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scroll-behavior: smooth; }
+    .chart-3d-scroll { width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
     .chart-3d-scroll::-webkit-scrollbar { height: 9px; }
     .chart-3d-scroll::-webkit-scrollbar-track { background: var(--surface-alt); border-radius: 6px; }
     .chart-3d-scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #b91c1c, #d97706); border-radius: 6px; }
@@ -358,7 +464,7 @@
     /* Report Table Cards & Per-Report Download Bar */
     .table-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
-      overflow: hidden; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.10);
+      overflow: hidden; box-shadow: 0 4px 0 var(--shadow-edge), 0 8px 18px rgba(0,0,0,0.10); max-width: 100%;
     }
     .report-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
@@ -368,7 +474,7 @@
     body.dark-mode .report-bar-title { color: #fde68a; }
     .report-bar-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
-    .table-wrap { width: 100%; overflow-x: auto; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; color: var(--text); }
     th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
     thead tr.grp-row th {
@@ -420,13 +526,13 @@
 
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.68);
-      align-items: center; justify-content: center; z-index: 1000; padding: 12px; backdrop-filter: blur(3px);
+      align-items: center; justify-content: center; z-index: 1000; padding: 10px; backdrop-filter: blur(3px);
     }
     .modal-backdrop.open { display: flex; }
     .modal-backdrop.top-layer { z-index: 1200; }
     .modal {
       background: var(--surface); color: var(--text); border-radius: 12px; width: 100%; max-width: 600px;
-      max-height: 92vh; overflow-y: auto; padding: 16px; border-top: 5px solid var(--ip-red); box-shadow: 0 20px 45px rgba(0,0,0,0.4);
+      max-height: 92vh; overflow-y: auto; padding: 14px; border-top: 5px solid var(--ip-red); box-shadow: 0 20px 45px rgba(0,0,0,0.4);
     }
     .modal.modal-wide { max-width: 1280px; }
     .modal.modal-analytics { max-width: 980px; }
@@ -438,11 +544,12 @@
     .form-section-title { grid-column: 1 / -1; font-family: Cambria, Georgia, serif; font-size: 12.5px; font-weight: 700; color: var(--ip-red-dark); background: var(--ip-red-light); padding: 4px 8px; border-radius: 4px; margin-top: 4px; text-transform: uppercase; }
     body.dark-mode .form-section-title { color: #fde68a; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
     .form-field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
     .form-field input, .form-field select { width: 100%; font-family: inherit; font-size: 12px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--input-bg); color: var(--text); }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
     .preview-box { background: var(--ip-gold-soft); border: 1px solid #f59e0b; padding: 8px 10px; border-radius: 6px; font-size: 12px; color: var(--text); margin-top: 8px; }
-    .svg-chart-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px; overflow-x: auto; }
+    .svg-chart-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
     .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; padding: 6px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
     .status-msg { font-size: 12px; margin-bottom: 10px; padding: 7px 11px; border-radius: 6px; display: none; font-weight: 700; }
@@ -454,13 +561,24 @@
     @media print {
       @page { size: A4 landscape; margin: 6mm; }
       body { padding: 0; font-size: 10px; background: #fff !important; color: #111 !important; }
-      .no-print, .admin-col, .admin-bar, .kpi-hint, .report-bar-actions { display: none !important; }
+      #appLoader, .no-print, .admin-col, .admin-bar, .kpi-hint, .report-bar-actions { display: none !important; }
       .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       th, td { padding: 3px 4px; font-size: 9.5px; }
     }
   </style>
 </head>
 <body>
+  <!-- Startup Loading Screen -->
+  <div id="appLoader" role="status" aria-live="polite">
+    <div class="loader-ring-wrap">
+      <div class="loader-ring"></div>
+      <span class="loader-ip-text">IP</span>
+    </div>
+    <div class="loader-brand">INDIA POST</div>
+    <div class="loader-title">Loading Anubandh Dashboard – Ajmer Region...</div>
+    <div class="loader-sub">Fetching live operational data from Google Sheets</div>
+  </div>
+
   <div class="container">
     <div class="tiranga-bar"></div>
 
@@ -523,8 +641,8 @@
         <button id="cardBtnHOSO" class="report-card-btn active-po" onclick="setToggle(false)" role="tab" aria-selected="true">
           <span class="rc-icon" aria-hidden="true">🏛️</span>
           <span>
-            <div class="rc-title">HOs / SOs Report</div>
-            <div class="rc-sub">Head &amp; Sub Post Offices <span class="rc-count" id="poCountBadge">0</span></div>
+            <div class="rc-title">HOs / SOs</div>
+            <div class="rc-sub">Post Offices <span class="rc-count" id="poCountBadge">0</span></div>
           </span>
         </button>
 
@@ -537,16 +655,16 @@
           <span class="rc-icon" aria-hidden="true">🏘️</span>
           <span>
             <div class="rc-title">BOs Report</div>
-            <div class="rc-sub">Branch Post Offices <span class="rc-count" id="boCountBadge">0</span></div>
+            <div class="rc-sub">Branch Offices <span class="rc-count" id="boCountBadge">0</span></div>
           </span>
         </button>
       </div>
 
       <div class="deck-right">
         <div class="view-tabs">
-          <button id="tabSummary" class="tab-btn active" onclick="switchTab('summary')">Summary Report</button>
+          <button id="tabSummary" class="tab-btn active" onclick="switchTab('summary')">Summary</button>
           <button id="tabCount" class="tab-btn" onclick="switchTab('count')">Offices Achieved</button>
-          <button id="tabDetail" class="tab-btn" onclick="switchTab('detail')">Detailed Report</button>
+          <button id="tabDetail" class="tab-btn" onclick="switchTab('detail')">Detailed</button>
         </div>
         <button id="btnRefresh" onclick="manualRefresh()" title="Force reload latest data from data_PO and data_BO">↻ Refresh</button>
       </div>
@@ -961,6 +1079,14 @@
     let isPolling = false;
     let livePollTimer = null;
 
+    function hideLoader() {
+      const el = document.getElementById('appLoader');
+      if (el && !el.classList.contains('fade-out')) {
+        el.classList.add('fade-out');
+        setTimeout(() => { if (el) el.style.display = 'none'; }, 420);
+      }
+    }
+
     function getSchema() { return reportType === 'BO' ? BO_SCHEMA : PO_SCHEMA; }
     function getCurrentLiveRecords() { return reportType === 'BO' ? boLiveRecords : poLiveRecords; }
     function getCurrentWeeks() { return reportType === 'BO' ? boWeeks : poWeeks; }
@@ -1042,6 +1168,7 @@
       document.body.classList.toggle('mobile-view');
       try { localStorage.setItem('ajmer_dash_view', document.body.classList.contains('mobile-view') ? 'mobile' : 'desktop'); } catch (e) {}
       updatePreferenceButtons();
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }
     function toggleThemeMode() {
       document.body.classList.toggle('dark-mode');
@@ -1232,7 +1359,7 @@
 
     function fetchLatestFromSheet(isManual, doneCb) {
       if (typeof google === 'undefined' || !google.script || !google.script.run) {
-        renderAll(); if (doneCb) doneCb(); return;
+        renderAll(); hideLoader(); if (doneCb) doneCb(); return;
       }
       if (isPolling && !isManual) { if (doneCb) doneCb(); return; }
       isPolling = true;
@@ -1268,11 +1395,13 @@
 
             loadAllHistoryForLineChart();
           }
+          hideLoader();
           if (isManual) showStatus('Refreshed from data_PO & data_BO at ' + formatClockNow(), 'success', 2800);
           if (doneCb) doneCb();
         })
         .withFailureHandler(err => {
           isPolling = false;
+          hideLoader();
           if (isManual) showStatus('Refresh failed: ' + err.message, 'error');
           if (doneCb) doneCb();
         })
@@ -1359,7 +1488,6 @@
       return acc;
     }
 
-    /* -------------------- UNIFIED THEME KPI CARDS WITH LARGER LOGOS -------------------- */
     function renderKpiCards(s, isRange) {
       const schema = getSchema();
       const segCount = schema.length;
@@ -1467,7 +1595,7 @@
       }
 
       document.getElementById('gauge3dContainer').innerHTML = `
-        <svg width="220" height="178" viewBox="0 0 160 168">
+        <svg width="220" height="178" viewBox="0 0 160 168" style="max-width:100%; height:auto;">
           <defs>
             <linearGradient id="g3dAnu" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="${topCol}"/><stop offset="100%" stop-color="${sideCol}"/>
@@ -1653,7 +1781,7 @@
         </g>`;
       }).join('');
 
-      return `<svg width="100%" viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 600)}px; height:auto;">
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px; min-width:${W}px; height:${H}px; display:block;">
         ${defs}${grid}
         <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${floorY}" stroke="${dark ? '#475569' : '#cbd5e1'}"/>
         <line x1="${padL}" y1="${floorY}" x2="${W - padR}" y2="${floorY}" stroke="${dark ? '#64748b' : '#9ca3af'}"/>
@@ -1885,9 +2013,7 @@
       const tableId = tabType === 'summary' ? 'tableSummary' : (tabType === 'count' ? 'tableCount' : 'tableDetail');
       const orig = document.getElementById(tableId);
       const clone = orig.cloneNode(true);
-      // Remove Admin Actions column from exports if present
       clone.querySelectorAll('.admin-col').forEach(el => el.remove());
-      // Remove "(Click for ...)" helper hints from headers
       clone.querySelectorAll('th span').forEach(sp => {
         if (sp.textContent.toLowerCase().includes('click')) sp.remove();
       });
@@ -2299,6 +2425,9 @@
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // Safety fallback so loading screen never stays stuck if network is offline
+    setTimeout(hideLoader, 9000);
 
     initDisplayPreferences();
     initDropdowns();
