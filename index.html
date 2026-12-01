@@ -4,13 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
       --ip-red:#b91c1c; --ip-red-dark:#7f1d1d; --ip-red-light:#fef2f2;
       --ip-gold:#f59e0b; --ip-gold-bright:#fbbf24; --ip-gold-soft:#fffbeb;
       --ip-navy:#1e3a8a; --saffron:#ff9933; --india-green:#138808;
-      --bg:#f4f1ee; --surface:rgba(255,255,255,0.96); --surface-alt:rgba(250,248,245,0.92);
+      --bg:#f4f1ee; --surface:rgba(255,255,255,0.95); --surface-alt:rgba(250,248,245,0.9);
       --input-bg:#ffffff; --border:#e5dfd8; --shadow-edge:#ddd4ca; --text:#111827; --muted:#4b5563;
       --green:#15803d; --green-bg:#dcfce7; --amber:#b45309; --amber-bg:#fef3c7; --red:#b91c1c; --red-bg:#fee2e2;
       --control-bg:linear-gradient(135deg,#fffbeb 0%,#fef2f2 100%);
@@ -23,7 +22,7 @@
       --kpi-icon-bg:linear-gradient(145deg,#dbeafe 0%,#bfdbfe 100%); --kpi-icon-border:#93c5fd;
     }
     body.dark-mode {
-      --bg:#0f172a; --surface:rgba(30,41,59,0.96); --surface-alt:rgba(15,23,42,0.78);
+      --bg:#0f172a; --surface:rgba(30,41,59,0.96); --surface-alt:rgba(15,23,42,0.72);
       --input-bg:#0f172a; --border:#334155; --shadow-edge:#020617; --text:#f8fafc; --muted:#cbd5e1;
       --ip-red-light:#3b1111; --ip-gold-soft:#2e2008;
       --control-bg:linear-gradient(135deg,#1e293b 0%,#2b1414 100%);
@@ -118,8 +117,7 @@
     body.mobile-view .hero-title-wrap h1 { font-size:14px; line-height:1.25; }
     body.mobile-view .hero-sub-brand { font-size:9.5px; }
     body.mobile-view .header-actions { width:100%; justify-content:space-between; }
-    body.mobile-view .filters, body.mobile-view .week-filters, body.mobile-view .analytics-grid,
-    body.mobile-view .pc-controls-grid, body.mobile-view .pc-two-col, body.mobile-view .pc-three-col, body.mobile-view .pc-subdiv-grid { grid-template-columns:1fr !important; gap:8px; }
+    body.mobile-view .filters, body.mobile-view .week-filters, body.mobile-view .analytics-grid { grid-template-columns:1fr !important; gap:8px; }
     body.mobile-view .kpi-grid { grid-template-columns:1fr !important; gap:8px; }
     body.mobile-view .kpi-card { padding:10px 11px; }
     body.mobile-view .kpi-icon-3d { width:46px; height:46px; font-size:24px; }
@@ -136,7 +134,8 @@
     body.mobile-view .view-tabs { width:100%; display:flex; flex-wrap:wrap; }
     body.mobile-view .tab-btn { flex:1 1 auto; justify-content:center; font-size:11px; padding:5px 6px; text-align:center; }
     body.mobile-view #btnRefresh { width:100%; justify-content:center; }
-    body.mobile-view .panel, body.mobile-view .chart-card, body.mobile-view .line-chart-card { padding:10px; }
+    body.mobile-view .panel { padding:9px 10px; }
+    body.mobile-view .chart-card, body.mobile-view .line-chart-card { padding:10px; }
     body.mobile-view .report-bar { padding:8px 10px; }
     body.mobile-view .report-bar-actions { width:100%; display:grid; grid-template-columns:1fr 1fr; }
     body.mobile-view .btn-excel, body.mobile-view .btn-pdf { justify-content:center; }
@@ -169,7 +168,6 @@
     .btn-primary { background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%); color:#fff; border-color:#7f1d1d; box-shadow:0 2px 0 #450a0a; }
     .btn-navy { background:linear-gradient(180deg,#2563eb 0%,#1e3a8a 100%); color:#fff; border-color:#172554; box-shadow:0 2px 0 #0f172a; }
     .btn-excel { background:linear-gradient(180deg,#16a34a 0%,#15803d 100%); color:#fff; border-color:#14532d; box-shadow:0 2px 0 #052e16; font-size:11.5px; padding:4px 10px; }
-    .btn-whatsapp { background:linear-gradient(180deg,#25D366 0%,#128C7E 100%); color:#fff; border-color:#075E54; box-shadow:0 2px 0 #05443c; font-size:11.5px; padding:5px 11px; }
     .btn-pdf { background:linear-gradient(180deg,#dc2626 0%,#991b1b 100%); color:#fff; border-color:#7f1d1d; box-shadow:0 2px 0 #450a0a; font-size:11.5px; padding:4px 10px; }
     .btn-edit { background:#1d4ed8; color:#fff; border-color:#1e40af; padding:2px 7px; font-size:11px; box-shadow:0 2px 0 #1e3a8a; }
     .btn-danger { background:#b91c1c; color:#fff; border-color:#991b1b; padding:2px 7px; font-size:11px; box-shadow:0 2px 0 #7f1d1d; }
@@ -224,9 +222,6 @@
     .tab-btn { border:none; background:transparent; box-shadow:none; padding:5px 11px; border-radius:6px; color:var(--text); }
     .tab-btn.active { background:linear-gradient(180deg,#dc2626,#991b1b); color:#fff; box-shadow:0 2px 0 #450a0a; }
     body.bo-theme .tab-btn.active { background:linear-gradient(180deg,#2563eb,#1e3a8a); box-shadow:0 2px 0 #0f172a; }
-    .tab-btn-card { border:1px dashed #d97706 !important; color:#b45309 !important; }
-    body.dark-mode .tab-btn-card { color:#fde68a !important; }
-    .tab-btn-card.active { border:none !important; background:linear-gradient(135deg,#b45309,#d97706,#991b1b) !important; color:#fff !important; box-shadow:0 2px 0 #451a03 !important; }
 
     .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:11px; margin-bottom:13px; perspective:900px; }
     .kpi-card { position:relative; background:var(--kpi-bg); border:1px solid var(--border); border-top:4px solid var(--kpi-accent); border-radius:11px; padding:12px 13px; box-shadow:0 4px 0 var(--shadow-edge),0 8px 18px rgba(0,0,0,0.12); display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; cursor:pointer; transition:transform 0.2s ease,box-shadow 0.2s ease,border-color 0.2s ease; }
@@ -302,122 +297,10 @@
     .bg-byel { background:#fef3c7; color:#a16207; } .bg-green { background:#dcfce7; color:#15803d; }
     .bg-gold { background:#fef3c7; color:#92400e; border:1px solid #f59e0b; }
     .delta-pos { color:#16a34a; font-weight:700; } .delta-neg { color:#ef4444; font-weight:700; }
+
     .star-100 { display:inline-block; color:#f59e0b; font-size:13px; line-height:1; margin-left:2px; text-shadow:0 1px 2px rgba(180,83,9,0.45); vertical-align:middle; }
     .anubandh-seal { display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:1px 7px; border-radius:12px; font-size:10px; font-weight:700; letter-spacing:0.4px; color:#fff; background:linear-gradient(135deg,#b91c1c 0%,#d97706 55%,#b45309 100%); border:1px solid #fde68a; box-shadow:0 2px 5px rgba(180,83,9,0.35),inset 0 1px 1px rgba(255,255,255,0.45); vertical-align:middle; white-space:nowrap; }
 
-    /* ==================== PERFORMANCE CARD / REPORT CARD (ZERO TABLES) ==================== */
-    .pc-controls-panel {
-      background:var(--surface); border:1.5px solid #f59e0b; border-radius:12px; padding:12px 14px; margin-bottom:13px;
-      box-shadow:0 5px 15px rgba(0,0,0,0.08);
-    }
-    .pc-controls-grid { display:grid; grid-template-columns:1fr 1fr 1.2fr auto; gap:10px; align-items:end; }
-    @media (max-width:980px) { .pc-controls-grid { grid-template-columns:1fr 1fr; } }
-    .pc-share-btns { display:flex; gap:7px; flex-wrap:wrap; }
-
-    #perfCardCapture {
-      background:var(--bg); border-radius:16px; border:2px solid #d97706;
-      box-shadow:0 14px 36px rgba(15,23,42,0.18); overflow:hidden; padding-bottom:14px;
-    }
-    .pc-banner {
-      background:linear-gradient(135deg,#450a0a 0%,#991b1b 45%,#1e3a8a 100%);
-      color:#fff; padding:16px 20px; border-bottom:4px solid #fbbf24;
-      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;
-    }
-    .pc-banner-left { min-width:0; }
-    .pc-tag { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.15); border:1px solid rgba(251,191,36,0.6); color:#fde68a; padding:2px 10px; border-radius:20px; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:5px; }
-    .pc-entity-title { font-family:Cambria,Georgia,serif; font-size:21px; font-weight:700; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,0.35); line-height:1.2; }
-    .pc-entity-sub { font-size:11.5px; color:#e2e8f0; margin-top:4px; }
-    .pc-count-pills { display:flex; gap:10px; flex-wrap:wrap; }
-    .pc-count-box {
-      background:rgba(255,255,255,0.14); border:1.5px solid rgba(253,230,138,0.55); border-radius:12px;
-      padding:8px 14px; text-align:center; min-width:80px; backdrop-filter:blur(4px);
-    }
-    .pc-count-num { font-family:Cambria,Georgia,serif; font-size:20px; font-weight:700; color:#fde047; line-height:1.1; }
-    .pc-count-lbl { font-size:10px; font-weight:700; text-transform:uppercase; color:#f8fafc; letter-spacing:0.4px; margin-top:2px; }
-
-    .pc-body { padding:14px 16px 4px; display:flex; flex-direction:column; gap:14px; }
-    .pc-two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
-    .pc-three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
-    @media (max-width:960px) { .pc-two-col, .pc-three-col { grid-template-columns:1fr; } }
-
-    .pc-section {
-      background:var(--surface); border:1px solid var(--border); border-radius:13px; padding:13px 15px;
-      box-shadow:0 4px 12px rgba(0,0,0,0.06);
-    }
-    .pc-sec-head {
-      font-family:Cambria,Georgia,serif; font-size:14px; font-weight:700; color:var(--ip-red-dark);
-      display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
-      border-bottom:2px solid var(--border); padding-bottom:7px; margin-bottom:11px;
-    }
-    body.dark-mode .pc-sec-head { color:#fde68a; }
-
-    /* Anubandh Ring Status Cards */
-    .pc-ring-card {
-      display:flex; align-items:center; gap:14px; background:var(--surface-alt);
-      border:1px solid var(--border); border-radius:12px; padding:11px 14px;
-    }
-    .pc-ring-meta { flex:1; min-width:0; }
-    .pc-ring-title { font-family:Cambria,Georgia,serif; font-size:14px; font-weight:700; color:var(--text); }
-    .pc-ring-stats { display:flex; gap:8px; flex-wrap:wrap; margin-top:7px; }
-    .pc-stat-pill { padding:3px 9px; border-radius:8px; font-size:11px; font-weight:700; }
-    .pc-stat-done { background:#dcfce7; color:#15803d; border:1px solid #86efac; }
-    .pc-stat-rem  { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
-    .pc-stat-tot  { background:#e0f2fe; color:#075985; border:1px solid #7dd3fc; }
-
-    /* Category Progress Meter Bars (No Tables) */
-    .pc-meter-list { display:flex; flex-direction:column; gap:9px; }
-    .pc-meter-item { background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:8px 11px; }
-    .pc-meter-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; }
-    .pc-meter-name { font-weight:700; color:var(--text); display:flex; align-items:center; gap:6px; font-size:12px; }
-    .pc-meter-track { height:9px; border-radius:9px; background:rgba(148,163,184,0.28); overflow:hidden; }
-    .pc-meter-fill { height:100%; border-radius:9px; transition:width 0.35s ease; }
-    .pc-meter-sub { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px; flex-wrap:wrap; gap:4px; }
-
-    /* Sub-Division BOs Anubandh Tile Grid */
-    .pc-subdiv-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
-    .pc-subdiv-tile {
-      background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid #1e3a8a;
-      border-radius:10px; padding:9px 11px; cursor:pointer; transition:transform 0.15s ease,border-color 0.15s ease;
-    }
-    .pc-subdiv-tile:hover { transform:translateY(-2px); border-color:#f59e0b; }
-    .pc-subdiv-name { font-weight:700; font-size:12px; color:var(--text); margin-bottom:4px; }
-    .pc-subdiv-row { display:flex; justify-content:space-between; align-items:center; font-size:11px; margin-bottom:5px; }
-
-    /* Spotlight Cards (Top 3, Recent 3, Lowest 5) */
-    .pc-spot-list { display:flex; flex-direction:column; gap:7px; }
-    .pc-spot-item {
-      display:flex; align-items:center; gap:9px; background:var(--surface-alt);
-      border:1px solid var(--border); border-radius:10px; padding:7px 10px; cursor:pointer;
-      transition:transform 0.14s ease,border-color 0.14s ease;
-    }
-    .pc-spot-item:hover { transform:translateX(2px); border-color:#f59e0b; }
-    .pc-rank-badge {
-      width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-      font-weight:700; font-size:11.5px; flex-shrink:0; color:#fff;
-    }
-    .rank-1 { background:linear-gradient(135deg,#f59e0b,#b45309); }
-    .rank-2 { background:linear-gradient(135deg,#94a3b8,#475569); }
-    .rank-3 { background:linear-gradient(135deg,#d97706,#92400e); }
-    .rank-rec { background:linear-gradient(135deg,#16a34a,#15803d); }
-    .rank-low { background:linear-gradient(135deg,#dc2626,#7f1d1d); }
-    .pc-spot-info { flex:1; min-width:0; }
-    .pc-spot-name { font-weight:700; font-size:12px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .pc-spot-meta { font-size:10.5px; color:var(--muted); }
-    .pc-type-chip { font-size:9.5px; font-weight:700; padding:1px 5px; border-radius:6px; background:#e2e8f0; color:#1e293b; margin-left:4px; }
-    body.dark-mode .pc-type-chip { background:#334155; color:#f8fafc; }
-
-    /* Individual Office Scorecard Grid */
-    .pc-office-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:11px; }
-    .pc-office-metric-card {
-      background:var(--surface-alt); border:1px solid var(--border); border-top:4px solid #b91c1c;
-      border-radius:11px; padding:11px 13px;
-    }
-    .pc-card-footer {
-      text-align:center; font-size:10.5px; color:var(--muted); padding:10px 14px 0;
-      border-top:1px dashed var(--border); margin:6px 16px 0;
-    }
-
-    /* Modals */
     .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(2,6,23,0.68); align-items:center; justify-content:center; z-index:1000; padding:10px; backdrop-filter:blur(3px); }
     .modal-backdrop.open { display:flex; }
     .modal-backdrop.top-layer { z-index:1200; }
@@ -448,8 +331,8 @@
     @media print {
       @page { size:A4 landscape; margin:6mm; }
       body { padding:0; font-size:10px; background:#fff !important; color:#111 !important; }
-      #appLoader, #entryPortal, .no-print, .admin-col, .admin-bar, .kpi-hint, .report-bar-actions, .pc-controls-panel { display:none !important; }
-      .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg, .pc-banner, .pc-meter-fill { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      #appLoader, #entryPortal, .no-print, .admin-col, .admin-bar, .kpi-hint, .report-bar-actions { display:none !important; }
+      .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       th, td { padding:3px 4px; font-size:9.5px; }
     }
   </style>
@@ -463,7 +346,7 @@
     <div class="loader-sub">Fetching live operational data from Google Sheets</div>
   </div>
 
-  <!-- Interactive 3D Pre-Entry Report Portal -->
+  <!-- Interactive 3D Pre-Entry Report Portal (Shown on Page Open / Browser Reload Only) -->
   <div id="entryPortal" role="dialog" aria-modal="true" aria-labelledby="portalMainTitle">
     <div class="portal-tiranga"></div>
     <div class="portal-inner">
@@ -477,6 +360,7 @@
       </div>
 
       <div class="portal-grid">
+        <!-- 3D CARD 1: HOs/SOs Post Offices — DBU Performance -->
         <div class="portal-card-3d portal-card-dbu" tabindex="0" role="button" onclick="enterDashboard('HOSO')" onkeydown="if(event.key==='Enter'||event.key===' ') enterDashboard('HOSO')">
           <div class="portal-perf-pill">🏛️ DBU Performance</div>
           <div class="portal-3d-stage" aria-hidden="true">
@@ -520,6 +404,7 @@
           <div class="portal-enter-btn">Open HOs / SOs (DBU) Dashboard →</div>
         </div>
 
+        <!-- 3D CARD 2: BOs Branch Offices — SDBU Performance -->
         <div class="portal-card-3d portal-card-sdbu" tabindex="0" role="button" onclick="enterDashboard('BO')" onkeydown="if(event.key==='Enter'||event.key===' ') enterDashboard('BO')">
           <div class="portal-perf-pill">🏘️ SDBU Performance</div>
           <div class="portal-3d-stage" aria-hidden="true">
@@ -615,7 +500,6 @@
           <button id="tabCount" class="tab-btn" onclick="switchTab('count')">Offices Achieved</button>
           <button id="tabConn" class="tab-btn hidden" onclick="switchTab('conn')">Connections Slab</button>
           <button id="tabDetail" class="tab-btn" onclick="switchTab('detail')">Detailed</button>
-          <button id="tabPerfCard" class="tab-btn tab-btn-card" onclick="switchTab('perfcard')">📋 Performance Card</button>
         </div>
         <button id="btnRefresh" onclick="manualRefresh()" title="Force reload latest data from data_PO and data_BO">↻ Refresh</button>
       </div>
@@ -638,8 +522,8 @@
 
     <div id="statusMsg" class="status-msg no-print"></div>
 
-    <!-- Main Filter Panel (Hidden when on Performance Card tab) -->
-    <div id="mainFilterPanel" class="panel no-print">
+    <!-- Main Filter Panel -->
+    <div class="panel no-print">
       <div class="filters">
         <div class="filter-group"><label>1. Region / Division</label><select id="fScope" onchange="onScopeChange()"><option value="region" selected>Ajmer Region</option><option value="division">Division</option></select></div>
         <div class="filter-group"><label>2. Division Name</label><select id="fDivision" onchange="onDivisionChange()" disabled></select></div>
@@ -656,7 +540,6 @@
 
     <div id="rangeBanner" class="range-banner hidden"></div>
 
-    <!-- STANDARD DASHBOARD STAGE -->
     <div id="reportStage" class="report-stage">
       <div id="kpiGrid" class="kpi-grid"></div>
 
@@ -742,37 +625,6 @@
         </div>
         <div id="lineChartContainer" class="chart-3d-scroll"></div>
       </div>
-    </div>
-
-    <!-- TAB 5: INTERACTIVE PERFORMANCE CARD / REPORT CARD (COMBINED HOs/SOs + BOs, ZERO TABLES) -->
-    <div id="viewPerfCard" class="hidden">
-      <div class="pc-controls-panel no-print">
-        <div class="pc-controls-grid">
-          <div class="filter-group">
-            <label>1. Select Division</label>
-            <select id="pcDivision" onchange="onPcDivisionChange()"></select>
-          </div>
-          <div class="filter-group">
-            <label>2. Select Sub-Division (Optional)</label>
-            <select id="pcSubDivision" onchange="onPcSubDivisionChange()">
-              <option value="">All Sub-Divisions (Division Card)</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label>3. Select Specific Office — HO / SO / BO (Optional)</label>
-            <select id="pcOffice" onchange="onPcOfficeChange()">
-              <option value="">All Offices (Group Performance Card)</option>
-            </select>
-          </div>
-          <div class="pc-share-btns">
-            <button class="btn-navy" id="btnPcPng" onclick="capturePerfCard(false)">📸 Save Screenshot (PNG)</button>
-            <button class="btn-whatsapp" id="btnPcWa" onclick="capturePerfCard(true)">📲 Share via WhatsApp</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Screenshot Capture Wrapper -->
-      <div id="perfCardCapture"></div>
     </div>
 
     <div class="footer-note">
@@ -862,65 +714,72 @@
     ];
 
     let poLiveRecords=[], boLiveRecords=[], poWeeks=[], boWeeks=[], poFirst100Map={}, boFirst100Map={};
-    let poWeeklyHistory=[], boWeeklyHistory=[];
     let activeRecords=[], currentFilteredData=[], currentScopeText='Ajmer Region', currentPeriodText='Live Data';
     let allWeeklyHistory=[], rangeWeeksData=[], isAdmin=false, adminPasscode='', activeTab='summary', reportType='HOSO';
     let barChartMetric='m1', lineChartMetric='m1', mainLineMode='weekly';
     let officeChartMode='weekly', officeChartMetric='m1', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
-    let pcSpotFilter='ALL', pcChartType='HOSO', pcChartMetric='m1', pcOfficeHistCache={};
     const LIVE_POLL_INTERVAL_MS=10000;
     let lastDataFingerprint='', isPolling=false, livePollTimer=null;
 
-    function getBoSegmentConnections(r, seg) { const tgt = r[seg.key+'Tgt']||0, ach = r[seg.key+'Ach']||0; return (tgt > 0 && ach > 0) ? (ach / tgt) * (seg.connections || 0) : 0; }
+    function getBoSegmentConnections(r, seg) {
+      const tgt = r[seg.key + 'Tgt'] || 0, ach = r[seg.key + 'Ach'] || 0;
+      return (tgt > 0 && ach > 0) ? (ach / tgt) * (seg.connections || 0) : 0;
+    }
     function getBoTotalConnections(r) { return BO_SCHEMA.reduce((sum, seg) => sum + getBoSegmentConnections(r, seg), 0); }
 
     function initPortal3DTilt() {
       document.querySelectorAll('.portal-card-3d').forEach(card => {
         card.addEventListener('mousemove', e => {
           const rect = card.getBoundingClientRect(), x = (e.clientX - rect.left)/rect.width, y = (e.clientY - rect.top)/rect.height;
-          card.style.setProperty('--rx', ((0.5 - y)*14).toFixed(2)+'deg'); card.style.setProperty('--ry', ((x - 0.5)*16).toFixed(2)+'deg');
-          card.style.setProperty('--mx', (x*100).toFixed(1)+'%'); card.style.setProperty('--my', (y*100).toFixed(1)+'%');
+          card.style.setProperty('--rx', ((0.5 - y) * 14).toFixed(2) + 'deg');
+          card.style.setProperty('--ry', ((x - 0.5) * 16).toFixed(2) + 'deg');
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
         });
         card.addEventListener('mouseleave', () => { card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); });
       });
     }
+
     function enterDashboard(selectedType) {
       document.getElementById('reportToggle').checked = (selectedType === 'BO');
       onToggleChange();
       const portal = document.getElementById('entryPortal');
       if (portal) { portal.classList.add('portal-hidden'); setTimeout(() => { if (portal) portal.style.display = 'none'; }, 460); }
-      document.body.classList.remove('portal-open'); window.scrollTo({ top:0, left:0 });
+      document.body.classList.remove('portal-open');
+      window.scrollTo({ top:0, left:0 });
     }
+
     function hideLoader() {
       const el = document.getElementById('appLoader');
       if (el && !el.classList.contains('fade-out')) { el.classList.add('fade-out'); setTimeout(() => { if (el) el.style.display = 'none'; }, 420); }
     }
 
-    function getSchema(typeOverride) { return (typeOverride || reportType) === 'BO' ? BO_SCHEMA : PO_SCHEMA; }
+    function getSchema() { return reportType === 'BO' ? BO_SCHEMA : PO_SCHEMA; }
     function getCurrentLiveRecords() { return reportType === 'BO' ? boLiveRecords : poLiveRecords; }
     function getCurrentWeeks() { return reportType === 'BO' ? boWeeks : poWeeks; }
     function getCurrentFirst100Map() { return reportType === 'BO' ? boFirst100Map : poFirst100Map; }
     function getActiveSheetName() { return reportType === 'BO' ? 'data_BO' : 'data_PO'; }
 
     function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-    function normDiv(s) { return String(s||'').toLowerCase().replace(/\bdivision\b/g,'').replace(/\s+/g,' ').trim(); }
-    function normSub(s) { const c = String(s||'').toLowerCase().replace(/\bsub[\s-]*division\b/g,'').replace(/\s+/g,' ').trim(); return c === 'ajmer north' ? 'ajmer' : c; }
-    function canonicalDiv(s) { const n = normDiv(s); return Object.keys(DIV_SUBDIV_MAP).find(k => normDiv(k) === n) || String(s||'').trim(); }
-    function canonicalSub(div, s) { const cDiv = canonicalDiv(div), n = normSub(s); if (n === 'ajmer' && cDiv === 'Ajmer Division') return 'Ajmer Sub Division'; return (DIV_SUBDIV_MAP[cDiv]||[]).find(k => normSub(k) === n) || String(s||'').trim(); }
-    function normalizeRecords(list) { return (list||[]).map(r => ({ ...r, division:canonicalDiv(r.division), subDivision:canonicalSub(r.division, r.subDivision) })); }
+    function normDiv(s) { return String(s || '').toLowerCase().replace(/\bdivision\b/g,'').replace(/\s+/g,' ').trim(); }
+    function normSub(s) { const c = String(s || '').toLowerCase().replace(/\bsub[\s-]*division\b/g,'').replace(/\s+/g,' ').trim(); return c === 'ajmer north' ? 'ajmer' : c; }
+    function canonicalDiv(s) { const n = normDiv(s); return Object.keys(DIV_SUBDIV_MAP).find(k => normDiv(k) === n) || String(s || '').trim(); }
+    function canonicalSub(div, s) { const cDiv = canonicalDiv(div), n = normSub(s); if (n === 'ajmer' && cDiv === 'Ajmer Division') return 'Ajmer Sub Division'; return (DIV_SUBDIV_MAP[cDiv] || []).find(k => normSub(k) === n) || String(s || '').trim(); }
+    function normalizeRecords(list) { return (list || []).map(r => ({ ...r, division:canonicalDiv(r.division), subDivision:canonicalSub(r.division, r.subDivision) })); }
     function pct(ach, tgt) { return tgt > 0 ? (ach / tgt) * 100 : 0; }
-    function fmt(n) { return Number(n||0).toLocaleString('en-IN', { maximumFractionDigits:2 }); }
+    function fmt(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits:2 }); }
     function fmtSigned(n) { return (n >= 0 ? '+' : '') + fmt(n); }
     function isDarkMode() { return document.body.classList.contains('dark-mode'); }
 
     function bandColor(p) { return p < 25 ? '#7f1d1d' : (p < 50 ? '#ef4444' : (p < 75 ? '#b45309' : (p < 90 ? '#4ade80' : (p < 100 ? '#16a34a' : '#14532d')))); }
     function badgeClass(p) { return p < 25 ? 'bg-dred' : (p < 50 ? 'bg-lred' : (p < 75 ? 'bg-byel' : 'bg-green')); }
     function starIf100(p) { return p >= 100 ? '<span class="star-100" title="100% Target Achieved">★</span>' : ''; }
-    function isSegmentAchieved(r, segKey) { const tgt = r[segKey+'Tgt']||0, ach = r[segKey+'Ach']||0; return tgt > 0 && ach >= tgt; }
+    function isSegmentAchieved(r, segKey) { const tgt = r[segKey + 'Tgt'] || 0, ach = r[segKey + 'Ach'] || 0; return tgt > 0 && ach >= tgt; }
     function isAllCategories100(r, schemaOverride) { const schema = schemaOverride || getSchema(); return schema.every(s => isSegmentAchieved(r, s.key)); }
-    function anubandhBadge(r, schemaOverride) {
-      const schema = schemaOverride || getSchema(), n = schema.length;
-      return isAllCategories100(r, schema) ? `<span class="anubandh-seal" title="Anubandh Office: ≥100% in All ${n} Categories">★ ANUBANDH</span>` : '';
+    function anubandhBadge(r) {
+      const n = getSchema().length;
+      const t = reportType === 'BO' ? `Anubandh BO: ${BO_TOTAL_TARGET_CONNECTIONS} Connections (All ${n} Categories ≥100%)` : `Anubandh Office: ≥100% in All ${n} Segments`;
+      return isAllCategories100(r) ? `<span class="anubandh-seal" title="${t}">★ ANUBANDH</span>` : '';
     }
     function badge(p) { return `<span class="badge ${badgeClass(p)}">${p.toFixed(1)}%${p >= 100 ? ' ★' : ''}</span>`; }
     function inlineValPct(val, p, signed) {
@@ -950,23 +809,19 @@
       document.body.classList.toggle('dark-mode');
       try { localStorage.setItem('ajmer_dash_theme', isDarkMode() ? 'dark' : 'light'); } catch (e) {}
       updatePreferenceButtons(); renderAll();
-      if (activeTab === 'perfcard') renderPerfCard();
       if (document.getElementById('officeAnalysisModal').classList.contains('open')) renderOfficeLineChart();
     }
 
     function initDropdowns() {
-      const divs = Object.keys(DIV_SUBDIV_MAP);
-      document.getElementById('recDivision').innerHTML = divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-      document.getElementById('pcDivision').innerHTML = divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      document.getElementById('recDivision').innerHTML = Object.keys(DIV_SUBDIV_MAP).map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
       populateModalSubDivisions(); syncFilterState(); renderChartFilterPills();
-      onPcDivisionChange(true);
     }
     function renderChartFilterPills() {
       const schema = getSchema();
       if (!schema.some(s => s.key === barChartMetric)) barChartMetric = schema[0].key;
       if (!schema.some(s => s.key === lineChartMetric)) lineChartMetric = schema[0].key;
-      document.getElementById('barChartPills').innerHTML = schema.map(m => `<button class="pill-chip ${barChartMetric===m.key?'active':''}" onclick="setBarMetric('${m.key}')">${esc(m.short)}</button>`).join('');
-      document.getElementById('lineChartMetricPills').innerHTML = schema.map(m => `<button class="pill-chip ${lineChartMetric===m.key?'active':''}" onclick="setLineMetric('${m.key}')">${esc(m.short)}</button>`).join('');
+      document.getElementById('barChartPills').innerHTML = schema.map(m => `<button class="pill-chip ${barChartMetric === m.key ? 'active' : ''}" onclick="setBarMetric('${m.key}')">${esc(m.short)}</button>`).join('');
+      document.getElementById('lineChartMetricPills').innerHTML = schema.map(m => `<button class="pill-chip ${lineChartMetric === m.key ? 'active' : ''}" onclick="setLineMetric('${m.key}')">${esc(m.short)}</button>`).join('');
     }
     function setBarMetric(key) { barChartMetric = key; renderChartFilterPills(); renderAll(); }
     function setLineMetric(key) { lineChartMetric = key; renderChartFilterPills(); renderMainLineChart(); }
@@ -1000,12 +855,17 @@
     function populateModalSubDivisions(selectedSub) {
       const div = document.getElementById('recDivision').value, subs = DIV_SUBDIV_MAP[div] || [], mSub = document.getElementById('recSubDivision');
       mSub.innerHTML = subs.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-      const canon = canonicalSub(div, selectedSub); if (canon && subs.includes(canon)) mSub.value = canon;
+      const canon = canonicalSub(div, selectedSub);
+      if (canon && subs.includes(canon)) mSub.value = canon;
     }
 
     function populateWeekDropdowns() {
       const weeks = getCurrentWeeks(), fSingle = document.getElementById('fSingleWeek'), fFrom = document.getElementById('fFromWeek'), fTo = document.getElementById('fToWeek');
-      if (!weeks.length) { fSingle.innerHTML = fFrom.innerHTML = fTo.innerHTML = '<option value="">No weekly records saved yet</option>'; fSingle.disabled = fFrom.disabled = fTo.disabled = true; return; }
+      if (!weeks.length) {
+        const empty = '<option value="">No weekly records saved yet</option>';
+        fSingle.innerHTML = fFrom.innerHTML = fTo.innerHTML = empty;
+        fSingle.disabled = fFrom.disabled = fTo.disabled = true; return;
+      }
       const optsDesc = [...weeks].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(w.weekLabel)} (${esc(w.weekStart)} to ${esc(w.weekEnd)})</option>`).join('');
       const optsAsc = weeks.map(w => `<option value="${esc(w.weekKey)}">${esc(w.weekLabel)}</option>`).join('');
       const pS = fSingle.value, pF = fFrom.value, pT = fTo.value;
@@ -1015,26 +875,29 @@
       fFrom.value = weeks.some(w => w.weekKey === pF) ? pF : weeks[0].weekKey;
       fTo.value = weeks.some(w => w.weekKey === pT) ? pT : weeks[weeks.length - 1].weekKey;
     }
+
     function onPeriodModeChange() {
       const mode = document.getElementById('fPeriodMode').value, weeks = getCurrentWeeks();
       document.getElementById('wrapSingleWeek').classList.toggle('hidden', mode === 'range');
       document.getElementById('wrapFromWeek').classList.toggle('hidden', mode !== 'range');
       document.getElementById('wrapToWeek').classList.toggle('hidden', mode !== 'range');
       document.getElementById('fSingleWeek').disabled = (mode !== 'single' || !weeks.length);
-      document.getElementById('rangeBanner').classList.toggle('hidden', mode !== 'range' || activeTab === 'perfcard');
+      document.getElementById('rangeBanner').classList.toggle('hidden', mode !== 'range');
       if (mode === 'live') { activeRecords = getCurrentLiveRecords(); updateAdminTargetLabel(); renderAll(); }
       else if (mode === 'single') onSingleWeekChange(); else onRangeChange();
     }
     function onSingleWeekChange(silent) {
-      const wk = document.getElementById('fSingleWeek').value; if (!wk) { activeRecords = []; renderAll(); return; }
+      const wk = document.getElementById('fSingleWeek').value;
+      if (!wk) { activeRecords = []; renderAll(); return; }
       if (!silent) showStatus('Loading weekly snapshot...', 'info');
       google.script.run.withSuccessHandler(res => { activeRecords = normalizeRecords(res.records); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); })
         .withFailureHandler(err => { if (!silent) showStatus('Error: ' + err.message, 'error'); }).getWeekSnapshot(wk, reportType);
     }
     function onRangeChange(silent) {
-      const fromKey = document.getElementById('fFromWeek').value, toKey = document.getElementById('fToWeek').value; if (!fromKey || !toKey) { rangeWeeksData = []; renderAll(); return; }
+      const fromKey = document.getElementById('fFromWeek').value, toKey = document.getElementById('fToWeek').value;
+      if (!fromKey || !toKey) { rangeWeeksData = []; renderAll(); return; }
       if (!silent) showStatus('Loading From–To weekly comparison...', 'info');
-      google.script.run.withSuccessHandler(res => { rangeWeeksData = (res.weeksData||[]).map(w => ({ ...w, records:normalizeRecords(w.records) })); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); })
+      google.script.run.withSuccessHandler(res => { rangeWeeksData = (res.weeksData || []).map(w => ({ ...w, records:normalizeRecords(w.records) })); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); })
         .withFailureHandler(err => { if (!silent) showStatus('Error: ' + err.message, 'error'); }).getRangeSnapshots(fromKey, toKey, reportType);
     }
 
@@ -1059,12 +922,13 @@
     }
 
     function showStatus(msg, type, autoClearMs) {
-      const el = document.getElementById('statusMsg'); if (!msg) { el.style.display = 'none'; return; }
+      const el = document.getElementById('statusMsg');
+      if (!msg) { el.style.display = 'none'; return; }
       el.textContent = msg; el.className = 'status-msg ' + (type || 'info');
       if (autoClearMs) setTimeout(() => { if (el.textContent === msg) el.style.display = 'none'; }, autoClearMs);
     }
     function formatClockNow() { return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' }); }
-    function computeFingerprint(res) { return JSON.stringify(res.poRecords||[]) + '|' + JSON.stringify(res.boRecords||[]) + '|' + JSON.stringify((res.poWeeks||[]).map(w => w.weekKey+w.savedAt)) + '|' + JSON.stringify((res.boWeeks||[]).map(w => w.weekKey+w.savedAt)); }
+    function computeFingerprint(res) { return JSON.stringify(res.poRecords || []) + '|' + JSON.stringify(res.boRecords || []) + '|' + JSON.stringify((res.poWeeks || []).map(w => w.weekKey + w.savedAt)) + '|' + JSON.stringify((res.boWeeks || []).map(w => w.weekKey + w.savedAt)); }
 
     function manualRefresh() {
       const btn = document.getElementById('btnRefresh');
@@ -1093,10 +957,7 @@
           populateWeekDropdowns(); updateAdminTargetLabel();
           const mode = document.getElementById('fPeriodMode').value;
           if (mode === 'live') { activeRecords = getCurrentLiveRecords(); renderAll(); } else if (mode === 'single') onSingleWeekChange(!isManual); else onRangeChange(!isManual);
-          populatePcOffices();
-          if (activeTab === 'perfcard') renderPerfCard();
           loadAllHistoryForLineChart();
-          loadBothHistoriesForPerfCard();
         }
         hideLoader();
         if (isManual) showStatus('Refreshed from data_PO & data_BO at ' + formatClockNow(), 'success', 2800);
@@ -1119,23 +980,12 @@
     function loadAllHistoryForLineChart() {
       if (typeof google === 'undefined' || !google.script || !google.script.run) return;
       const reqType = reportType;
-      google.script.run.withSuccessHandler(weeks => {
-        const norm = (weeks||[]).map(w => ({ ...w, records:normalizeRecords(w.records) }));
-        if (reqType === 'BO') boWeeklyHistory = norm; else poWeeklyHistory = norm;
-        if (reqType !== reportType) return;
-        allWeeklyHistory = norm; renderMainLineChart();
-        if (activeTab === 'perfcard') renderPerfCard();
-      }).withFailureHandler(() => {}).getAllHistory(reqType);
-    }
-    function loadBothHistoriesForPerfCard() {
-      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
-      google.script.run.withSuccessHandler(w => { poWeeklyHistory = (w||[]).map(x => ({ ...x, records:normalizeRecords(x.records) })); if (activeTab==='perfcard') renderPerfCard(); }).withFailureHandler(() => {}).getAllHistory('HOSO');
-      google.script.run.withSuccessHandler(w => { boWeeklyHistory = (w||[]).map(x => ({ ...x, records:normalizeRecords(x.records) })); if (activeTab==='perfcard') renderPerfCard(); }).withFailureHandler(() => {}).getAllHistory('BO');
+      google.script.run.withSuccessHandler(weeks => { if (reqType !== reportType) return; allWeeklyHistory = (weeks || []).map(w => ({ ...w, records:normalizeRecords(w.records) })); renderMainLineChart(); }).withFailureHandler(() => {}).getAllHistory(reqType);
     }
 
     function filterByScope(list, applyOfficeFilter) {
       const scope = document.getElementById('fScope').value, div = document.getElementById('fDivision').value, sub = document.getElementById('fSubDivision').value, officeId = applyOfficeFilter ? document.getElementById('fOfficeName').value : '';
-      return (list||[]).filter(r => {
+      return (list || []).filter(r => {
         if (scope === 'division') { if (div && normDiv(r.division) !== normDiv(div)) return false; if (sub && normSub(r.subDivision) !== normSub(sub)) return false; }
         if (officeId && r.officeId !== officeId) return false;
         return true;
@@ -1143,22 +993,22 @@
     }
     function buildRangeMergedRecords(applyOfficeFilter) {
       if (!rangeWeeksData.length) return [];
-      const schema = getSchema(), fromList = filterByScope(rangeWeeksData[0].records, applyOfficeFilter), toList = filterByScope(rangeWeeksData[rangeWeeksData.length-1].records, applyOfficeFilter), sameWeek = (rangeWeeksData.length===1), fromMap = {};
+      const schema = getSchema(), fromList = filterByScope(rangeWeeksData[0].records, applyOfficeFilter), toList = filterByScope(rangeWeeksData[rangeWeeksData.length - 1].records, applyOfficeFilter), sameWeek = (rangeWeeksData.length === 1), fromMap = {};
       fromList.forEach(r => fromMap[r.officeId] = r);
       return toList.map(r => {
-        const f = fromMap[r.officeId]||{}, merged = { ...r };
-        schema.forEach(s => { const ach = r[s.key+'Ach']||0, prev = f[s.key+'Ach']||0; merged[s.key+'Gain'] = sameWeek ? ach : (ach - prev); });
+        const f = fromMap[r.officeId] || {}, merged = { ...r };
+        schema.forEach(s => { const ach = r[s.key + 'Ach'] || 0, prev = f[s.key + 'Ach'] || 0; merged[s.key + 'Gain'] = sameWeek ? ach : (ach - prev); });
         return merged;
       });
     }
     function emptyBucket(schema) { const b = { pos:0, anubandh:0 }; schema.forEach(s => { b[s.key+'Tgt']=0; b[s.key+'Ach']=0; b[s.key+'Gain']=0; b[s.key+'Cnt']=0; }); return b; }
-    function sumStats(list, isRange, schemaOverride) {
-      const schema = schemaOverride || getSchema(), acc = emptyBucket(schema);
-      (list||[]).forEach(r => {
+    function sumStats(list, isRange) {
+      const schema = getSchema(), acc = emptyBucket(schema);
+      (list || []).forEach(r => {
         acc.pos++;
         schema.forEach(s => {
-          acc[s.key+'Tgt'] += (r[s.key+'Tgt']||0); acc[s.key+'Ach'] += (r[s.key+'Ach']||0);
-          if (isRange) acc[s.key+'Gain'] += (r[s.key+'Gain']||0);
+          acc[s.key+'Tgt'] += (r[s.key+'Tgt'] || 0); acc[s.key+'Ach'] += (r[s.key+'Ach'] || 0);
+          if (isRange) acc[s.key+'Gain'] += (r[s.key+'Gain'] || 0);
           if (isSegmentAchieved(r, s.key)) acc[s.key+'Cnt']++;
         });
         if (isAllCategories100(r, schema)) acc.anubandh++;
@@ -1172,7 +1022,8 @@
       const offConnTag = isBO ? `<span class="kpi-conn-tag">${BO_TOTAL_TARGET_CONNECTIONS} connections</span>` : '';
       const modalTitleAll = isBO ? `Anubandh BOs (${BO_TOTAL_TARGET_CONNECTIONS} Connections — All ${segCount} Categories)` : `Anubandh HOs / SOs — 100% in All ${segCount} Segments`;
 
-      let html = `<div class="kpi-card" onclick="openAchieversModal('all', '${esc(modalTitleAll)}')"><div><div class="kpi-label">${esc(offLabel)} ${offConnTag}</div><div class="kpi-value">${s.anubandh}${s.anubandh>0?'<span class="star-100">★</span>':''}</div><div class="kpi-sub">Out of ${s.pos} Offices</div><div class="kpi-hint">Click to view Anubandh list →</div></div><div class="kpi-icon-3d">🏛️</div></div>`;
+      let html = `<div class="kpi-card" onclick="openAchieversModal('all', '${esc(modalTitleAll)}')"><div><div class="kpi-label">${esc(offLabel)} ${offConnTag}</div><div class="kpi-value">${s.anubandh}${s.anubandh > 0 ? '<span class="star-100">★</span>' : ''}</div><div class="kpi-sub">Out of ${s.pos} Offices</div><div class="kpi-hint">Click to view Anubandh list →</div></div><div class="kpi-icon-3d">🏛️</div></div>`;
+
       schema.forEach(seg => {
         const tgt = s[seg.key+'Tgt'], ach = s[seg.key+'Ach'], gain = s[seg.key+'Gain'], p = pct(ach, tgt);
         const title = isRange ? `${seg.short} Gain (Δ)` : seg.label;
@@ -1182,12 +1033,13 @@
         const segModalTitle = (isBO && seg.connections) ? `${seg.label} (${seg.connections} Connections) — 100% Achievers` : `${seg.label} — 100% Achievers`;
         html += `<div class="kpi-card" onclick="openAchieversModal('${seg.key}', '${esc(segModalTitle)}')"><div><div class="kpi-label">${esc(title)} ${connTag}</div><div class="kpi-value">${valHtml}</div><div class="kpi-sub">${subTxt}</div><div class="kpi-hint">Click to view 100% achievers →</div></div><div class="kpi-icon-3d">${seg.icon}</div></div>`;
       });
+
       document.getElementById('kpiGrid').innerHTML = html;
       document.getElementById('footerAnubandhNote').textContent = isBO ? `= ${BO_TOTAL_TARGET_CONNECTIONS} Connections (≥100% in All ${segCount} Categories)` : `= ≥100% in All ${segCount} Segments`;
     }
 
     function renderAll() {
-      const scope = document.getElementById('fScope').value, div = document.getElementById('fDivision').value, sub = document.getElementById('fSubDivision').value, mode = document.getElementById('fPeriodMode').value, isRange = (mode==='range'), weeks = getCurrentWeeks();
+      const scope = document.getElementById('fScope').value, div = document.getElementById('fDivision').value, sub = document.getElementById('fSubDivision').value, mode = document.getElementById('fPeriodMode').value, isRange = (mode === 'range'), weeks = getCurrentWeeks();
       const scopeData = isRange ? buildRangeMergedRecords(false) : filterByScope(activeRecords, false);
       populateOfficeFilter(scopeData);
       const selectedOfficeId = document.getElementById('fOfficeName').value;
@@ -1195,11 +1047,11 @@
       currentFilteredData = data;
 
       const selRec = selectedOfficeId ? data[0] : null;
-      currentScopeText = selRec ? `${selRec.poName} (${selRec.division})` : (scope==='region' ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : `${div} (All Sub Divisions)`));
+      currentScopeText = selRec ? `${selRec.poName} (${selRec.division})` : (scope === 'region' ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : `${div} (All Sub Divisions)`));
       if (mode === 'live') currentPeriodText = 'Live Data';
       else if (mode === 'single') { const w = weeks.find(x => x.weekKey === document.getElementById('fSingleWeek').value); currentPeriodText = w ? `Till ${w.weekLabel}` : 'Weekly Snapshot'; }
       else if (rangeWeeksData.length) {
-        const w1 = rangeWeeksData[0].weekLabel, w2 = rangeWeeksData[rangeWeeksData.length-1].weekLabel;
+        const w1 = rangeWeeksData[0].weekLabel, w2 = rangeWeeksData[rangeWeeksData.length - 1].weekLabel;
         currentPeriodText = `${w1} → ${w2}`;
         document.getElementById('rangeBanner').textContent = `Weekly Comparison: ${w1} → ${w2} (Showing Period Gain Δ & Ending % Achievement)`;
       }
@@ -1211,62 +1063,67 @@
       document.getElementById('detailReportTitle').textContent = `Detailed Report — ${repLbl} (${currentScopeText})`;
 
       const s = sumStats(data, isRange);
-      renderKpiCards(s, isRange); render3DGauge(s.anubandh, s.pos);
-      const isOfficeSummary = (scope==='division' && Boolean(sub)) || Boolean(selectedOfficeId);
+      renderKpiCards(s, isRange);
+      render3DGauge(s.anubandh, s.pos);
+      const isOfficeSummary = (scope === 'division' && Boolean(sub)) || Boolean(selectedOfficeId);
       const grouped = isOfficeSummary ? null : buildSummaryMap(data, scope, div, isRange);
+
       renderMain3DCylinderChart(isOfficeSummary ? data : grouped, scope, isOfficeSummary);
       renderSummary(isOfficeSummary ? data : grouped, s, scope, isRange, isOfficeSummary);
       renderCountReport(data, s, scope, div, sub);
       if (reportType === 'BO') renderConnSlabReport(data, scope, div, sub);
-      renderDetail(data, isRange); renderMainLineChart();
+      renderDetail(data, isRange);
+      renderMainLineChart();
     }
 
     function render3DGauge(anubandhCount, total) {
-      const dark = isDarkMode(), segCount = getSchema().length, isBO = (reportType==='BO'), p = total > 0 ? (anubandhCount/total)*100 : 0;
-      const R = 58, C = 2*Math.PI*R, dashOff = C - (Math.max(0,Math.min(100,p))/100)*C;
-      const topCol = bandColor(p), sideCol = p<25?'#450a0a':(p<50?'#991b1b':(p<75?'#713f12':'#052e16')), ringBg = dark?'#334155':'#eee8e0', ringSide = dark?'#1e293b':'#d6cfc7';
+      const dark = isDarkMode(), segCount = getSchema().length, isBO = (reportType === 'BO'), p = total > 0 ? (anubandhCount / total) * 100 : 0;
+      const R = 58, C = 2 * Math.PI * R, dashOff = C - (Math.max(0, Math.min(100, p)) / 100) * C;
+      const topCol = bandColor(p), sideCol = p < 25 ? '#450a0a' : (p < 50 ? '#991b1b' : (p < 75 ? '#713f12' : '#052e16')), ringBg = dark ? '#334155' : '#eee8e0', ringSide = dark ? '#1e293b' : '#d6cfc7';
       let sideLayers = '';
-      for (let d=10; d>=2; d-=2) sideLayers += `<g transform="translate(0,${d})"><circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringSide}" stroke-width="16"/><circle cx="80" cy="70" r="${R}" fill="none" stroke="${sideCol}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/></g>`;
-      document.getElementById('gauge3dContainer').innerHTML = `<svg width="220" height="178" viewBox="0 0 160 168" style="max-width:100%;height:auto;"><defs><linearGradient id="g3dAnu" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="${topCol}"/><stop offset="100%" stop-color="${sideCol}"/></linearGradient><filter id="gShadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000" flood-opacity="0.28"/></filter></defs><g transform="scale(1,0.78) translate(0,14)" filter="url(#gShadow)">${sideLayers}<circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringBg}" stroke-width="16"/><circle cx="80" cy="70" r="${R}" fill="none" stroke="url(#g3dAnu)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/></g><text x="80" y="66" text-anchor="middle" font-size="22" font-weight="bold" fill="${dark?'#f8fafc':'#7f1d1d'}">${anubandhCount} / ${total}</text><text x="80" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="${dark?'#4ade80':'#15803d'}">★ Anubandh ${isBO?'BOs':'POs'}</text><text x="80" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="${dark?'#cbd5e1':'#4b5563'}">(${p.toFixed(1)}% of Offices)</text><text x="80" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#f59e0b">${isBO?'500 Connections (All 7)':'100% in All '+segCount+' Segments'} • Click</text></svg>`;
+      for (let d = 10; d >= 2; d -= 2) sideLayers += `<g transform="translate(0,${d})"><circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringSide}" stroke-width="16"/><circle cx="80" cy="70" r="${R}" fill="none" stroke="${sideCol}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/></g>`;
+      document.getElementById('gauge3dContainer').innerHTML = `<svg width="220" height="178" viewBox="0 0 160 168" style="max-width:100%;height:auto;"><defs><linearGradient id="g3dAnu" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="${topCol}"/><stop offset="100%" stop-color="${sideCol}"/></linearGradient><filter id="gShadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000" flood-opacity="0.28"/></filter></defs><g transform="scale(1,0.78) translate(0,14)" filter="url(#gShadow)">${sideLayers}<circle cx="80" cy="70" r="${R}" fill="none" stroke="${ringBg}" stroke-width="16"/><circle cx="80" cy="70" r="${R}" fill="none" stroke="url(#g3dAnu)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${dashOff.toFixed(2)}" transform="rotate(-90 80 70)"/></g><text x="80" y="66" text-anchor="middle" font-size="22" font-weight="bold" fill="${dark ? '#f8fafc' : '#7f1d1d'}">${anubandhCount} / ${total}</text><text x="80" y="83" text-anchor="middle" font-size="11" font-weight="bold" fill="${dark ? '#4ade80' : '#15803d'}">★ Anubandh ${isBO ? 'BOs' : 'POs'}</text><text x="80" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="${dark ? '#cbd5e1' : '#4b5563'}">(${p.toFixed(1)}% of Offices)</text><text x="80" y="156" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#f59e0b">${isBO ? '500 Connections (All 7)' : '100% in All ' + segCount + ' Segments'} • Click</text></svg>`;
     }
 
     function scrollBarChart(px) { const box = document.getElementById('barChartList'); if (box) box.scrollBy({ left:px, behavior:'smooth' }); }
+
     function build3DCylinderChartSVG(items) {
       if (!items.length) return '<div style="padding:26px;text-align:center;color:var(--muted);">No data available to plot.</div>';
-      const dark = isDarkMode(), W = Math.max(680, items.length*88 + 90), H = 268, padL = 48, padR = 30, padT = 26, tubeH = 148, baseY = padT + tubeH, pedH = 40, rx = 18, ry = 6.5, step = (W - padL - padR)/items.length;
-      const defs = `<defs><linearGradient id="cylWhite" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="30%" stop-color="#fff"/><stop offset="68%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient><linearGradient id="cylDarkRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#450a0a"/><stop offset="32%" stop-color="#b91c1c"/><stop offset="65%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#3b0707"/></linearGradient><linearGradient id="cylLightRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b91c1c"/><stop offset="32%" stop-color="#fca5a5"/><stop offset="65%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient><linearGradient id="cylBrownYel" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#713f12"/><stop offset="32%" stop-color="#fde047"/><stop offset="65%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#78350f"/></linearGradient><linearGradient id="cylLightGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#15803d"/><stop offset="32%" stop-color="#86efac"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></linearGradient><linearGradient id="cylDarkGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#052e16"/><stop offset="32%" stop-color="#4ade80"/><stop offset="65%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/></linearGradient><linearGradient id="pedTop" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4b5563"/><stop offset="100%" stop-color="#27272a"/></linearGradient><linearGradient id="pedFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#09090b"/></linearGradient><linearGradient id="backdropGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${dark?'#1e293b':'#f8fafc'}"/><stop offset="52%" stop-color="${dark?'#1e293b':'#f1f5f9'}"/><stop offset="53%" stop-color="${dark?'#0f172a':'#e2e8f0'}"/><stop offset="100%" stop-color="${dark?'#0f172a':'#cbd5e1'}"/></linearGradient></defs>`;
-      let bgAndGrid = `<rect x="${padL-8}" y="${padT-12}" width="${W-padL-padR+16}" height="${tubeH+22}" rx="8" fill="url(#backdropGrad)" stroke="${dark?'#334155':'#cbd5e1'}"/>`;
+      const dark = isDarkMode(), W = Math.max(680, items.length * 88 + 90), H = 268, padL = 48, padR = 30, padT = 26, tubeH = 148, baseY = padT + tubeH, pedH = 40, rx = 18, ry = 6.5, step = (W - padL - padR) / items.length;
+      const defs = `<defs><linearGradient id="cylWhite" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="30%" stop-color="#fff"/><stop offset="68%" stop-color="#f1f5f9"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient><linearGradient id="cylDarkRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#450a0a"/><stop offset="32%" stop-color="#b91c1c"/><stop offset="65%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#3b0707"/></linearGradient><linearGradient id="cylLightRed" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b91c1c"/><stop offset="32%" stop-color="#fca5a5"/><stop offset="65%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient><linearGradient id="cylBrownYel" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#713f12"/><stop offset="32%" stop-color="#fde047"/><stop offset="65%" stop-color="#ca8a04"/><stop offset="100%" stop-color="#78350f"/></linearGradient><linearGradient id="cylLightGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#15803d"/><stop offset="32%" stop-color="#86efac"/><stop offset="65%" stop-color="#22c55e"/><stop offset="100%" stop-color="#14532d"/></linearGradient><linearGradient id="cylDarkGrn" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#052e16"/><stop offset="32%" stop-color="#4ade80"/><stop offset="65%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/></linearGradient><linearGradient id="pedTop" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4b5563"/><stop offset="100%" stop-color="#27272a"/></linearGradient><linearGradient id="pedFront" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#09090b"/></linearGradient><linearGradient id="backdropGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${dark ? '#1e293b' : '#f8fafc'}"/><stop offset="52%" stop-color="${dark ? '#1e293b' : '#f1f5f9'}"/><stop offset="53%" stop-color="${dark ? '#0f172a' : '#e2e8f0'}"/><stop offset="100%" stop-color="${dark ? '#0f172a' : '#cbd5e1'}"/></linearGradient></defs>`;
+      let bgAndGrid = `<rect x="${padL-8}" y="${padT-12}" width="${W-padL-padR+16}" height="${tubeH+22}" rx="8" fill="url(#backdropGrad)" stroke="${dark ? '#334155' : '#cbd5e1'}"/>`;
       [0,25,50,75,100].forEach(m => { const y = baseY - (m/100)*tubeH; bgAndGrid += `<line x1="${padL-4}" y1="${y.toFixed(1)}" x2="${W-padR+4}" y2="${y.toFixed(1)}" stroke="${m===100?'#f59e0b':(dark?'#475569':'#fff')}" stroke-width="${m===100?1.5:1}" stroke-dasharray="${m===100?'5,3':'none'}" opacity="0.85"/><text x="${padL-12}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="bold" fill="${dark?'#cbd5e1':'#475569'}">${m}%</text>`; });
-      const pedL = padL-12, pedR = W-padR+12;
+      const pedL = padL - 12, pedR = W - padR + 12;
       const pedSvg = `<polygon points="${pedL+10},${baseY-8} ${pedR-10},${baseY-8} ${pedR},${baseY+12} ${pedL},${baseY+12}" fill="url(#pedTop)"/><rect x="${pedL}" y="${baseY+12}" width="${pedR-pedL}" height="${pedH}" rx="4" fill="url(#pedFront)"/><line x1="${pedL}" y1="${baseY+12}" x2="${pedR}" y2="${baseY+12}" stroke="#6b7280" stroke-width="1"/>`;
-      function cylSlice(cx, yBot, yTop, g, cap) { const h = Math.max(1, yBot-yTop); return `<ellipse cx="${cx.toFixed(1)}" cy="${yBot.toFixed(1)}" rx="${rx}" ry="${ry}" fill="url(#${g})"/><rect x="${(cx-rx).toFixed(1)}" y="${yTop.toFixed(1)}" width="${rx*2}" height="${h.toFixed(1)}" fill="url(#${g})"/><ellipse cx="${cx.toFixed(1)}" cy="${yTop.toFixed(1)}" rx="${rx}" ry="${ry}" fill="${cap}"/>`; }
+      function cylSlice(cx, yBot, yTop, g, cap) { const h = Math.max(1, yBot - yTop); return `<ellipse cx="${cx.toFixed(1)}" cy="${yBot.toFixed(1)}" rx="${rx}" ry="${ry}" fill="url(#${g})"/><rect x="${(cx-rx).toFixed(1)}" y="${yTop.toFixed(1)}" width="${rx*2}" height="${h.toFixed(1)}" fill="url(#${g})"/><ellipse cx="${cx.toFixed(1)}" cy="${yTop.toFixed(1)}" rx="${rx}" ry="${ry}" fill="${cap}"/>`; }
       const bands = [{lo:0,hi:25,g:'cylDarkRed',c:'#991b1b'},{lo:25,hi:50,g:'cylLightRed',c:'#f87171'},{lo:50,hi:75,g:'cylBrownYel',c:'#eab308'},{lo:75,hi:90,g:'cylLightGrn',c:'#4ade80'},{lo:90,hi:100,g:'cylDarkGrn',c:'#16a34a'}];
       let cyls = '';
       items.forEach((it, idx) => {
-        const cx = padL + step*idx + step/2, cp = Math.max(0,Math.min(100,it.val)), fy = baseY - (cp/100)*tubeH;
+        const cx = padL + step*idx + step/2, cp = Math.max(0, Math.min(100, it.val)), fy = baseY - (cp/100)*tubeH;
         const click = it.officeId ? `style="cursor:pointer;" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')"` : '';
         let col = `<ellipse cx="${cx.toFixed(1)}" cy="${(baseY+3).toFixed(1)}" rx="${rx+4}" ry="${ry+1.5}" fill="rgba(0,0,0,0.45)"/>`;
         if (cp < 100) col += cylSlice(cx, fy, padT, 'cylWhite', '#fff');
         if (cp > 0) bands.forEach(b => { if (cp > b.lo) col += cylSlice(cx, baseY - (b.lo/100)*tubeH, baseY - (Math.min(cp,b.hi)/100)*tubeH, b.g, b.c); });
         else col += `<ellipse cx="${cx.toFixed(1)}" cy="${baseY.toFixed(1)}" rx="${rx}" ry="${ry}" fill="#cbd5e1"/>`;
-        const sn = it.label.replace(/\s*Sub Division$/i,'').replace(/\s*Division$/i,''), dn = sn.length > 13 ? sn.slice(0,12)+'…' : sn;
+        const sn = it.label.replace(/\s*Sub Division$/i,'').replace(/\s*Division$/i,''), dn = sn.length > 13 ? sn.slice(0,12) + '…' : sn;
         col += `<text x="${cx.toFixed(1)}" y="${(baseY+29).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${it.val>=100?'#4ade80':'#fff'}">${it.val.toFixed(1)}%${it.val>=100?' ★':''}</text><text x="${cx.toFixed(1)}" y="${(baseY+45).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fde68a">${esc(dn)}</text>`;
         cyls += `<g ${click}><title>${esc(it.label)}: ${it.val.toFixed(1)}% (${esc(it.subText||'')})</title>${col}</g>`;
       });
       return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:${W}px;height:${H}px;display:block;">${defs}${bgAndGrid}${pedSvg}${cyls}</svg>`;
     }
+
     function renderMain3DCylinderChart(source, scope, isOfficeSummary) {
       const schema = getSchema(), mObj = schema.find(m => m.key === barChartMetric) || schema[0];
-      document.getElementById('barChartHeading').textContent = (isOfficeSummary ? '3D Office-wise (High → Low) — ' : (scope==='division' ? '3D Sub-Division — ' : '3D Division-wise — ')) + mObj.label + ' (%)';
+      document.getElementById('barChartHeading').textContent = (isOfficeSummary ? '3D Office-wise (High → Low) — ' : (scope === 'division' ? '3D Sub-Division — ' : '3D Division-wise — ')) + mObj.label + ' (%)';
       let items = isOfficeSummary
-        ? (source||[]).map(r => ({ label:r.poName, val:pct(r[mObj.key+'Ach']||0, r[mObj.key+'Tgt']||0), achVal:r[mObj.key+'Ach']||0, subText:`Ach: ${fmt(r[mObj.key+'Ach']||0)}`, officeId:r.officeId })).sort((a,b) => (b.val!==a.val ? b.val-a.val : (b.achVal!==a.achVal ? b.achVal-a.achVal : a.label.localeCompare(b.label))))
+        ? (source || []).map(r => ({ label:r.poName, val:pct(r[mObj.key+'Ach']||0, r[mObj.key+'Tgt']||0), achVal:r[mObj.key+'Ach']||0, subText:`Ach: ${fmt(r[mObj.key+'Ach']||0)}`, officeId:r.officeId })).sort((a,b) => (b.val!==a.val ? b.val-a.val : (b.achVal!==a.achVal ? b.achVal-a.achVal : a.label.localeCompare(b.label))))
         : Object.keys(source).map(k => ({ label:k, val:pct(source[k][mObj.key+'Ach'], source[k][mObj.key+'Tgt']), subText:`${source[k].pos} Offices` }));
       const box = document.getElementById('barChartList'); box.innerHTML = build3DCylinderChartSVG(items); box.scrollLeft = 0;
       const ctrl = document.getElementById('barScrollControls'); if (ctrl) ctrl.classList.toggle('hidden', items.length <= 8);
     }
 
-    function buildMultiColorLineChartSVG(points, uid, forcedWidth) {
-      const dark = isDarkMode(), W = forcedWidth || Math.max(720, points.length*105 + 100), H = 220, padL = 48, padR = 34, padT = 26, padB = 50, plotW = W - padL - padR, plotH = H - padT - padB, floorY = padT + plotH, maxVal = Math.max(115, ...points.map(p => p.val)), y100 = floorY - (100/maxVal)*plotH;
+    function buildMultiColorLineChartSVG(points, uid) {
+      const dark = isDarkMode(), W = Math.max(720, points.length*105 + 100), H = 225, padL = 48, padR = 34, padT = 28, padB = 52, plotW = W - padL - padR, plotH = H - padT - padB, floorY = padT + plotH, maxVal = Math.max(115, ...points.map(p => p.val)), y100 = floorY - (100/maxVal)*plotH;
       const defs = `<defs><linearGradient id="lg_${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${floorY.toFixed(1)}" x2="0" y2="${y100.toFixed(1)}"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="25%" stop-color="#991b1b"/><stop offset="26%" stop-color="#ef4444"/><stop offset="50%" stop-color="#f87171"/><stop offset="51%" stop-color="#b45309"/><stop offset="75%" stop-color="#eab308"/><stop offset="76%" stop-color="#4ade80"/><stop offset="92%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></linearGradient><linearGradient id="ag_${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${floorY.toFixed(1)}" x2="0" y2="${y100.toFixed(1)}"><stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.12"/><stop offset="25%" stop-color="#ef4444" stop-opacity="0.16"/><stop offset="55%" stop-color="#eab308" stop-opacity="0.20"/><stop offset="80%" stop-color="#4ade80" stop-opacity="0.24"/><stop offset="100%" stop-color="#14532d" stop-opacity="0.30"/></linearGradient><filter id="glow_${uid}" x="-5%" y="-10%" width="110%" height="125%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.22"/></filter></defs>`;
       let grid = '';
       [0,25,50,75,100].forEach(m => { const y = floorY - (m/maxVal)*plotH, i100 = (m===100); grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${i100?'#f59e0b':(dark?'#334155':'#e5dfd8')}" stroke-width="${i100?1.8:1}" stroke-dasharray="${i100?'6,4':'3,3'}"/><text x="${padL-7}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="${i100?'bold':'normal'}" fill="${i100?'#f59e0b':(dark?'#cbd5e1':'#6b7280')}">${m}%</text>`; });
@@ -1281,7 +1138,7 @@
         const col = bandColor(c.val), tc = dark && c.val < 25 ? '#f87171' : (dark && c.val >= 90 ? '#4ade80' : col), sl = c.label.length > 18 ? c.label.slice(0,17)+'…' : c.label;
         return `<g><title>${esc(c.label)}: ${c.val.toFixed(1)}% (Ach: ${fmt(c.ach)})</title><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="6" fill="${col}" stroke="#fff" stroke-width="2.2"/><text x="${c.x.toFixed(1)}" y="${(c.y-10).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="bold" fill="${tc}">${c.val.toFixed(1)}%${c.val>=100?' ★':''}</text><text x="${c.x.toFixed(1)}" y="${(floorY+16).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="bold" fill="${dark?'#f1f5f9':'#374151'}">${esc(sl)}</text><text x="${c.x.toFixed(1)}" y="${(floorY+29).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="${dark?'#fde68a':'#7f1d1d'}">${fmt(c.ach)}</text></g>`;
       }).join('');
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;min-width:${Math.min(W,520)}px;height:auto;display:block;">${defs}${grid}<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${floorY}" stroke="${dark?'#475569':'#cbd5e1'}"/><line x1="${padL}" y1="${floorY}" x2="${W-padR}" y2="${floorY}" stroke="${dark?'#64748b':'#9ca3af'}"/>${area}${line}${nodes}</svg>`;
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:${W}px;height:${H}px;display:block;">${defs}${grid}<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${floorY}" stroke="${dark?'#475569':'#cbd5e1'}"/><line x1="${padL}" y1="${floorY}" x2="${W-padR}" y2="${floorY}" stroke="${dark?'#64748b':'#9ca3af'}"/>${area}${line}${nodes}</svg>`;
     }
 
     function setMainLineMode(mode) { mainLineMode = mode; document.getElementById('btnLineWeekly').classList.toggle('active', mode==='weekly'); document.getElementById('btnLineMonthly').classList.toggle('active', mode==='monthly'); renderMainLineChart(); }
@@ -1299,7 +1156,7 @@
         }
       }
       let note = '';
-      if (!points.length) { const s = sumStats(currentFilteredData, false); points = [{ label:'Current Live', val:pct(s[mObj.key+'Ach'], s[mObj.key+'Tgt']), ach:s[mObj.key+'Ach'] }]; note = '<div style="font-size:11px;color:var(--muted);text-align:center;margin-top:4px;">Showing current Live Data point. Save Weekly Snapshots in Admin Mode to plot multi-week trends.</div>'; }
+      if (!points.length) { const s = sumStats(currentFilteredData, false); points = [{ label:'Current Live', val:pct(s[mObj.key+'Ach'], s[mObj.key+'Tgt']), ach:s[mObj.key+'Ach'] }]; note = '<div style="font-size:11px;color:var(--muted);text-align:center;margin-top:4px;">Showing current Live Data point. Save Weekly Snapshots or enable Daily Auto-Sync in Admin Mode to plot multi-week trends.</div>'; }
       document.getElementById('lineChartContainer').innerHTML = buildMultiColorLineChartSVG(points, 'mainLine') + note;
     }
 
@@ -1323,7 +1180,7 @@
       const firstHead = isOfficeSummary ? 'Post Office Name <span style="font-weight:400;font-size:10.5px;color:#fef3c7;">(Click for line chart)</span>' : ((isSub ? 'Sub-Division Name' : 'Division Name') + ' <span style="font-weight:400;font-size:10.5px;color:#fef3c7;">(Click for offices)</span>');
       document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${firstHead}</th><th class="num">${isOfficeSummary ? 'Type' : offUnit}</th>${schema.map(s => `<th class="num">${esc(isRange ? s.short+' Gain (End %)' : s.label+' Ach.')}</th>`).join('')}</tr>`;
       if (isOfficeSummary) {
-        const rows = (source||[]).map(r => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${esc(r.officeType)}</td>${schema.map(s => `<td class="num">${inlineValPct(isRange ? (r[s.key+'Gain']||0) : (r[s.key+'Ach']||0), pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0), isRange)}</td>`).join('')}</tr>`);
+        const rows = (source || []).map(r => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${esc(r.officeType)}</td>${schema.map(s => `<td class="num">${inlineValPct(isRange ? (r[s.key+'Gain']||0) : (r[s.key+'Ach']||0), pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0), isRange)}</td>`).join('')}</tr>`);
         document.getElementById('summaryBody').innerHTML = rows.length ? rows.join('') : `<tr><td colspan="${schema.length+2}" class="center" style="padding:16px;color:var(--muted);">No offices found.</td></tr>`;
       } else {
         document.getElementById('summaryBody').innerHTML = Object.keys(source).map(k => { const m = source[k]; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}', ${isSub})">${esc(k)}</a></td><td class="num">${m.pos}</td>${schema.map(s => `<td class="num">${m.pos ? inlineValPct(isRange ? m[s.key+'Gain'] : m[s.key+'Ach'], pct(m[s.key+'Ach'], m[s.key+'Tgt']), isRange) : '-'}</td>`).join('')}</tr>`; }).join('');
@@ -1361,43 +1218,57 @@
         if (!map[key]) map[key] = emptySlabBucket();
         const m = map[key], totalConn = getBoTotalConnections(r);
         m.total++; totals.total++;
-        for (let i = 0; i < CONN_SLABS.length; i++) { if (CONN_SLABS[i].test(totalConn)) { m[CONN_SLABS[i].key]++; totals[CONN_SLABS[i].key]++; break; } }
+        for (let i = 0; i < CONN_SLABS.length; i++) {
+          if (CONN_SLABS[i].test(totalConn)) { m[CONN_SLABS[i].key]++; totals[CONN_SLABS[i].key]++; break; }
+        }
         if (isAllCategories100(r, BO_SCHEMA)) { m.anubandh++; totals.anubandh++; }
       });
+
       document.getElementById('connHead').innerHTML = `<tr class="single-head"><th>${isSub ? 'Sub-Division Name' : 'Division Name'} <span style="font-weight:400;font-size:10.5px;color:#fef3c7;">(Click count to view BOs)</span></th><th class="num">Total BOs</th>${CONN_SLABS.map(sl => `<th class="num ${sl.key==='s5'?'slab-top-head':''}">${esc(sl.label)} Conn.</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh BOs (500 Conn.)</th></tr>`;
+
       function slabCell(cnt, total, gKey, sKey, isSubF, cls) {
         if (!total) return `<td class="num ${cls}">-</td>`;
         if (cnt === 0) return `<td class="num ${cls}" style="color:var(--muted);">0 (0.0%)</td>`;
-        const bCls = sKey==='s5'?'bg-green':(sKey==='s0'?'bg-dred':(sKey==='s1'?'bg-lred':'bg-byel'));
+        const bCls = sKey === 's5' ? 'bg-green' : (sKey === 's0' ? 'bg-dred' : (sKey === 's1' ? 'bg-lred' : 'bg-byel'));
         return `<td class="num ${cls}"><a href="javascript:void(0)" class="slab-link" onclick="openSlabDetailModal('${esc(gKey)}', ${isSubF}, '${sKey}')" title="Click to view BOs">${cnt}</a> <span class="badge ${bCls}">(${pct(cnt, total).toFixed(1)}%)</span></td>`;
       }
-      document.getElementById('connBody').innerHTML = Object.keys(map).map(k => { const m = map[k]; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}', ${isSub})">${esc(k)}</a></td><td class="num"><strong>${m.total}</strong></td>${CONN_SLABS.map(sl => slabCell(m[sl.key], m.total, k, sl.key, isSub, sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${m.total ? inlineCountPct(m.anubandh, m.total) : '-'}</td></tr>`; }).join('');
+
+      document.getElementById('connBody').innerHTML = Object.keys(map).map(k => {
+        const m = map[k];
+        return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}', ${isSub})">${esc(k)}</a></td><td class="num"><strong>${m.total}</strong></td>${CONN_SLABS.map(sl => slabCell(m[sl.key], m.total, k, sl.key, isSub, sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${m.total ? inlineCountPct(m.anubandh, m.total) : '-'}</td></tr>`;
+      }).join('');
       document.getElementById('connFoot').innerHTML = `<tr><td>Total</td><td class="num">${totals.total}</td>${CONN_SLABS.map(sl => slabCell(totals[sl.key], totals.total, '__ALL__', sl.key, isSub, sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${totals.total ? inlineCountPct(totals.anubandh, totals.total) : '-'}</td></tr>`;
     }
+
     function openSlabDetailModal(groupName, isSubDivision, slabKey) {
-      const slab = CONN_SLABS.find(sl => sl.key === slabKey); if (!slab) return;
+      const slab = CONN_SLABS.find(sl => sl.key === slabKey);
+      if (!slab) return;
       const list = currentFilteredData.filter(r => {
-        if (groupName !== '__ALL__') { if (isSubDivision && normSub(r.subDivision) !== normSub(groupName)) return false; if (!isSubDivision && normDiv(r.division) !== normDiv(groupName)) return false; }
+        if (groupName !== '__ALL__') {
+          if (isSubDivision && normSub(r.subDivision) !== normSub(groupName)) return false;
+          if (!isSubDivision && normDiv(r.division) !== normDiv(groupName)) return false;
+        }
         return slab.test(getBoTotalConnections(r));
       }).map(r => ({ ...r, totalConn:getBoTotalConnections(r) })).sort((a,b) => b.totalConn - a.totalConn || a.poName.localeCompare(b.poName));
-      document.getElementById('achieversModalTitle').textContent = `${groupName==='__ALL__'?currentScopeText:groupName} — ${slab.label} Connections (${list.length} BOs)`;
+
+      document.getElementById('achieversModalTitle').textContent = `${groupName === '__ALL__' ? currentScopeText : groupName} — ${slab.label} Connections (${list.length} BOs)`;
       document.getElementById('achieversModalSub').textContent = 'Ordered highest connections first • Click any BO Name to view its Line Chart';
       document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.connections})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th>`;
       document.getElementById('achieversBody').innerHTML = list.length
-        ? list.map((r,idx) => `<tr><td class="center"><strong>${idx+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${BO_SCHEMA.map(s => { const c = getBoSegmentConnections(r,s); return `<td class="num">${c.toFixed(1)}${c>=s.connections?'<span class="star-100">★</span>':''}</td>`; }).join('')}<td class="num anubandh-col-cell">${r.totalConn.toFixed(1)}${r.totalConn>=BO_TOTAL_TARGET_CONNECTIONS?' ★':''}</td></tr>`).join('')
+        ? list.map((r, idx) => `<tr><td class="center"><strong>${idx+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${BO_SCHEMA.map(s => { const c = getBoSegmentConnections(r, s); return `<td class="num">${c.toFixed(1)}${c >= s.connections ? '<span class="star-100">★</span>' : ''}</td>`; }).join('')}<td class="num anubandh-col-cell">${r.totalConn.toFixed(1)}${r.totalConn >= BO_TOTAL_TARGET_CONNECTIONS ? ' ★' : ''}</td></tr>`).join('')
         : `<tr><td colspan="${BO_SCHEMA.length+5}" class="center" style="padding:20px;color:var(--muted);">No BOs found in this slab.</td></tr>`;
       document.getElementById('achieversModal').classList.add('open');
     }
 
-    /* TAB 4: DETAILED REPORT */
+    /* TAB 4: DETAILED REPORT (Office ID & Office Type Hidden) */
     function buildDetailedTableHeader(isRange, includeAdmin) {
-      const schema = getSchema(), isBO = (reportType==='BO');
+      const schema = getSchema(), isBO = (reportType === 'BO');
       const subCols = isRange ? '<th class="num">Gain (Δ)</th><th class="num">End Ach</th><th class="num">End %</th>' : '<th class="num">Tgt</th><th class="num">Ach</th><th class="num">%</th>';
       return `<tr class="grp-row"><th rowspan="2" style="text-align:left;vertical-align:middle;">PO Name <span style="font-weight:400;font-size:10px;">(Click for chart)</span></th><th rowspan="2" style="text-align:left;vertical-align:middle;">Division</th><th rowspan="2" style="text-align:left;vertical-align:middle;">Sub Division</th>${schema.map(s => `<th colspan="3">${esc(s.label)}</th>`).join('')}${isBO ? '<th rowspan="2" class="num anubandh-col-head" style="vertical-align:middle;">Total Conn.</th>' : ''}${includeAdmin ? '<th rowspan="2" class="center admin-col" style="vertical-align:middle;">Actions</th>' : ''}</tr><tr class="sub-row">${schema.map(() => subCols).join('')}</tr>`;
     }
-    function gainCell(val) { return `<span class="${val>=0?'delta-pos':'delta-neg'}">${fmtSigned(val)}</span>`; }
+    function gainCell(val) { return `<span class="${val >= 0 ? 'delta-pos' : 'delta-neg'}">${fmtSigned(val)}</span>`; }
     function buildDetailRowHtml(r, isRange, includeAdmin) {
-      const schema = getSchema(), isBO = (reportType==='BO');
+      const schema = getSchema(), isBO = (reportType === 'BO');
       const cols = schema.map(s => {
         const tgt = r[s.key+'Tgt']||0, ach = r[s.key+'Ach']||0, gain = r[s.key+'Gain']||0, p = pct(ach, tgt);
         return isRange ? `<td class="num">${gainCell(gain)}</td><td class="num">${fmt(ach)}${starIf100(p)}</td><td class="num">${badge(p)}</td>` : `<td class="num">${fmt(tgt)}</td><td class="num">${fmt(ach)}${starIf100(p)}</td><td class="num">${badge(p)}</td>`;
@@ -1407,15 +1278,198 @@
       return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${cols}${connTd}${adminTd}</tr>`;
     }
     function renderDetail(data, isRange) {
-      const showActions = isAdmin && !isRange, totalCols = 3 + getSchema().length*3 + (reportType==='BO'?1:0) + (showActions?1:0);
+      const showActions = isAdmin && !isRange, totalCols = 3 + getSchema().length * 3 + (reportType === 'BO' ? 1 : 0) + (showActions ? 1 : 0);
       document.getElementById('detailHead').innerHTML = buildDetailedTableHeader(isRange, showActions);
       document.getElementById('detailBody').innerHTML = data.length ? data.map(r => buildDetailRowHtml(r, isRange, showActions)).join('') : `<tr><td colspan="${totalCols}" class="center" style="padding:18px;color:var(--muted);">No records found in ${getActiveSheetName()}</td></tr>`;
     }
     function openGroupDetailModal(groupName, isSubDivision) {
-      const isRange = (document.getElementById('fPeriodMode').value==='range');
-      const offices = currentFilteredData.filter(r => isSubDivision ? normSub(r.subDivision)===normSub(groupName) : normDiv(r.division)===normDiv(groupName));
-      const totalCols = 3 + getSchema().length*3 + (reportType==='BO'?1:0);
+      const isRange = (document.getElementById('fPeriodMode').value === 'range');
+      const offices = currentFilteredData.filter(r => isSubDivision ? normSub(r.subDivision) === normSub(groupName) : normDiv(r.division) === normDiv(groupName));
+      const totalCols = 3 + getSchema().length * 3 + (reportType === 'BO' ? 1 : 0);
       document.getElementById('groupModalTitle').textContent = `${groupName} — Detailed Offices Report (${offices.length} Offices)`;
       document.getElementById('groupModalSub').textContent = `Source: ${getActiveSheetName()} • Click any Office Name to view its Line Chart`;
       document.getElementById('groupModalHead').innerHTML = buildDetailedTableHeader(isRange, false);
-      document.getElementById('groupModalBody').innerHTML = offices.length ? offices.map(
+      document.getElementById('groupModalBody').innerHTML = offices.length ? offices.map(r => buildDetailRowHtml(r, isRange, false)).join('') : `<tr><td colspan="${totalCols}" class="center" style="padding:18px;color:var(--muted);">No offices found.</td></tr>`;
+      document.getElementById('groupDetailModal').classList.add('open');
+    }
+
+    /* PER-REPORT EXCEL (.xls) & PDF DOWNLOADS */
+    function getExportableTableClone(tabType) {
+      const id = tabType === 'summary' ? 'tableSummary' : (tabType === 'count' ? 'tableCount' : (tabType === 'conn' ? 'tableConn' : 'tableDetail'));
+      const clone = document.getElementById(id).cloneNode(true);
+      clone.querySelectorAll('.admin-col').forEach(el => el.remove());
+      clone.querySelectorAll('th span').forEach(sp => { if (sp.textContent.toLowerCase().includes('click')) sp.remove(); });
+      return clone;
+    }
+    function getReportMeta(tabType) {
+      const repName = tabType === 'summary' ? 'Summary Report' : (tabType === 'count' ? 'Offices Target Achieved & Anubandh Report' : (tabType === 'conn' ? 'BOs Connections Progress Report (Slab-wise)' : 'Detailed Report'));
+      const grpName = reportType === 'BO' ? 'BOs — SDBU Performance' : 'HOs & SOs — DBU Performance';
+      return { title:`Ajmer Region — ${repName} (${grpName})`, subtitle:`Scope: ${currentScopeText} | Period: ${currentPeriodText} | Generated: ${new Date().toLocaleString('en-IN')}`, fileSlug:`${tabType}_${getActiveSheetName()}`.replace(/[^a-zA-Z0-9_-]/g,'_') };
+    }
+    function downloadReportExcel(tabType) {
+      const meta = getReportMeta(tabType), tbl = getExportableTableClone(tabType);
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>body{font-family:'Bookman Old Style',Georgia,serif;font-size:12pt;}h2{font-family:Cambria,serif;font-size:14pt;color:#7f1d1d;margin:0 0 4px;}p{font-size:10pt;color:#4b5563;margin:0 0 10px;}table{border-collapse:collapse;width:100%;}th{background:#7f1d1d;color:#fff;font-family:Cambria,serif;font-size:11pt;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;font-family:'Bookman Old Style',serif;font-size:10.5pt;}tfoot td{background:#fef2f2;font-weight:bold;}a{color:#111827;text-decoration:none;}</style></head><body><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p>${tbl.outerHTML}</body></html>`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `Ajmer_Region_${meta.fileSlug}.xls`; a.click();
+    }
+    function downloadReportPDF(tabType) {
+      const meta = getReportMeta(tabType), tbl = getExportableTableClone(tabType), win = window.open('', '_blank');
+      if (!win) { alert('Please allow pop-ups in your browser to generate the PDF report.'); return; }
+      win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(meta.title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Bookman,Georgia,serif;font-size:11px;color:#111827;margin:0;}h2{font-family:Cambria,Georgia,serif;font-size:14px;color:#7f1d1d;margin:0 0 3px;}.sub{font-size:10.5px;color:#4b5563;margin-bottom:10px;}table{width:100%;border-collapse:collapse;font-size:10.5px;}th,td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left;}thead th{background:#7f1d1d;color:#fff;font-family:Cambria,Georgia,serif;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}th.anubandh-col-head{background:#92400e;color:#fef3c7;}th.slab-top-head{background:#15803d;color:#dcfce7;}td.num,th.num{text-align:right;white-space:nowrap;}td.center,th.center{text-align:center;}tbody tr:nth-child(even){background:#f8fafc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}tfoot td{background:#fef2f2;color:#7f1d1d;font-weight:bold;border-top:2px solid #7f1d1d;-webkit-print-color-adjust:exact;print-color-adjust:exact;}a{color:#111827;text-decoration:none;}.badge{display:inline-block;padding:1px 5px;border-radius:8px;font-size:9.5px;font-weight:bold;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.bg-dred{background:#fee2e2;color:#7f1d1d;}.bg-lred{background:#ffedd5;color:#dc2626;}.bg-byel{background:#fef3c7;color:#a16207;}.bg-green{background:#dcfce7;color:#15803d;}.anubandh-seal{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:8px;font-size:8.5px;font-weight:bold;color:#fff;background:#b45309;-webkit-print-color-adjust:exact;print-color-adjust:exact;}.star-100{color:#d97706;}</style></head><body><h2>${esc(meta.title)}</h2><div class="sub">${esc(meta.subtitle)}</div>${tbl.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      win.document.close();
+    }
+
+    /* ACHIEVERS & OFFICE LINE CHART MODALS */
+    function openAchieversModal(metricKey, title) {
+      const schema = getSchema(), isAll = (metricKey === 'all'), fMap = getCurrentFirst100Map();
+      const achievers = currentFilteredData.filter(r => isAll ? isAllCategories100(r, schema) : isSegmentAchieved(r, metricKey)).map(r => {
+        const hist = (fMap[r.officeId] && fMap[r.officeId][metricKey]) || null;
+        const mTgt = isAll ? (r.m1Tgt||0) : (r[metricKey+'Tgt']||0), mAch = isAll ? (r.m1Ach||0) : (r[metricKey+'Ach']||0);
+        return { ...r, sortKey:hist ? hist.weekKey : '9999-99-99', completedLabel:hist ? hist.weekLabel : 'Latest / Live (Newest)', metricPct:pct(mAch, mTgt), metricTgt:mTgt, metricAch:mAch };
+      }).sort((a,b) => b.sortKey.localeCompare(a.sortKey) || b.metricPct - a.metricPct || a.poName.localeCompare(b.poName));
+
+      document.getElementById('achieversModalTitle').textContent = `${title} (${achievers.length} Offices)`;
+      document.getElementById('achieversModalSub').textContent = `Scope: ${currentScopeText} — Newest first on top • Click any Office Name for Line Chart`;
+      if (isAll) {
+        document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>PO Name</th><th>Division</th><th>Sub Division</th>${schema.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}<th class="center">Completed In</th>`;
+        document.getElementById('achieversBody').innerHTML = achievers.length
+          ? achievers.map((r,idx) => `<tr><td class="center"><strong>${idx+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${schema.map(s => `<td class="num">${badge(pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0))}</td>`).join('')}<td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.completedLabel)}</span></td></tr>`).join('')
+          : `<tr><td colspan="${schema.length+5}" class="center" style="padding:20px;color:var(--muted);">No office has achieved 100% across all ${schema.length} segments yet.</td></tr>`;
+      } else {
+        document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>PO Name</th><th>Division</th><th>Sub Division</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">% Ach.</th><th class="center">Completed In</th>`;
+        document.getElementById('achieversBody').innerHTML = achievers.length
+          ? achievers.map((r,idx) => `<tr><td class="center"><strong>${idx+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td class="num">${fmt(r.metricTgt)}</td><td class="num"><strong>${fmt(r.metricAch)}</strong><span class="star-100">★</span></td><td class="num">${badge(r.metricPct)}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.completedLabel)}</span></td></tr>`).join('')
+          : '<tr><td colspan="8" class="center" style="padding:20px;color:var(--muted);">No offices have achieved 100% in this segment yet.</td></tr>';
+      }
+      document.getElementById('achieversModal').classList.add('open');
+    }
+
+    function openOfficeAnalysisModal(officeId) {
+      const rec = currentFilteredData.find(r => r.officeId === officeId) || activeRecords.find(r => r.officeId === officeId) || getCurrentLiveRecords().find(r => r.officeId === officeId);
+      if (!rec) return;
+      currentOfficeRec = rec;
+      const schema = getSchema();
+      if (!schema.some(s => s.key === officeChartMetric)) officeChartMetric = schema[0].key;
+      document.getElementById('officeModalTitle').innerHTML = `${esc(rec.poName)} ${anubandhBadge(rec)}`;
+      document.getElementById('officeModalSub').textContent = `${rec.division} → ${rec.subDivision}` + (reportType === 'BO' ? ` • Total Connections: ${getBoTotalConnections(rec).toFixed(1)}` : '');
+      renderOfficeMetricPills();
+      document.getElementById('officeChartBox').innerHTML = '<div style="padding:28px;text-align:center;color:var(--muted);">Loading line chart...</div>';
+      document.getElementById('officeAnalysisModal').classList.add('open');
+      if (typeof google === 'undefined' || !google.script || !google.script.run) { currentOfficeHistory = { weekly:[], monthly:[] }; renderOfficeLineChart(); return; }
+      google.script.run.withSuccessHandler(res => { currentOfficeHistory = { weekly:res.weekly||[], monthly:res.monthly||[] }; renderOfficeLineChart(); })
+        .withFailureHandler(err => { document.getElementById('officeChartBox').innerHTML = `<div style="color:#ef4444;padding:12px;">Error: ${esc(err.message)}</div>`; }).getOfficeHistory(officeId, reportType);
+    }
+    function renderOfficeMetricPills() { document.getElementById('officeMetricPills').innerHTML = getSchema().map(m => `<button class="pill-chip ${officeChartMetric===m.key?'active':''}" onclick="setOfficeChartMetric('${m.key}')">${esc(m.short)}</button>`).join(''); }
+    function setOfficeChartMetric(key) { officeChartMetric = key; renderOfficeMetricPills(); renderOfficeLineChart(); }
+    function setOfficeChartMode(mode) { officeChartMode = mode; document.getElementById('btnOfficeWeekly').classList.toggle('active', mode==='weekly'); document.getElementById('btnOfficeMonthly').classList.toggle('active', mode==='monthly'); renderOfficeLineChart(); }
+    function renderOfficeLineChart() {
+      const schema = getSchema(), mObj = schema.find(m => m.key === officeChartMetric) || schema[0];
+      let series = (officeChartMode === 'weekly' ? currentOfficeHistory.weekly : currentOfficeHistory.monthly).map(item => ({ label:officeChartMode==='weekly'?item.weekLabel:item.monthLabel, ach:item[mObj.key+'Ach']||0, val:pct(item[mObj.key+'Ach']||0, item[mObj.key+'Tgt']||0) }));
+      if (!series.length && currentOfficeRec) series = [{ label:'Current Live', ach:currentOfficeRec[mObj.key+'Ach']||0, val:pct(currentOfficeRec[mObj.key+'Ach']||0, currentOfficeRec[mObj.key+'Tgt']||0) }];
+      document.getElementById('officeChartBox').innerHTML = `<div style="font-family:Cambria,serif;font-size:14px;font-weight:700;color:${isDarkMode()?'#fde68a':'#7f1d1d'};margin-bottom:8px;">${esc(mObj.label)} — ${officeChartMode==='weekly'?'Week-wise':'Month-wise'} Line Chart (%)</div>${buildMultiColorLineChartSVG(series, 'officeLine')}`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('viewSummary').classList.toggle('hidden', tab !== 'summary');
+      document.getElementById('viewCount').classList.toggle('hidden', tab !== 'count');
+      document.getElementById('viewConn').classList.toggle('hidden', tab !== 'conn');
+      document.getElementById('viewDetail').classList.toggle('hidden', tab !== 'detail');
+      document.getElementById('tabSummary').classList.toggle('active', tab === 'summary');
+      document.getElementById('tabCount').classList.toggle('active', tab === 'count');
+      document.getElementById('tabConn').classList.toggle('active', tab === 'conn');
+      document.getElementById('tabDetail').classList.toggle('active', tab === 'detail');
+    }
+
+    /* HIDDEN ADMIN AUTH & CRUD */
+    document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); if (!isAdmin) openLoginModal(); } });
+    function openLoginModal() { if (isAdmin) return; document.getElementById('passcodeInput').value = ''; document.getElementById('loginModal').classList.add('open'); setTimeout(() => document.getElementById('passcodeInput').focus(), 50); }
+    function submitLogin() {
+      const code = document.getElementById('passcodeInput').value; if (!code) return;
+      showStatus('Verifying...', 'info');
+      google.script.run.withSuccessHandler(ok => {
+        if (ok) { isAdmin = true; adminPasscode = code; closeModal('loginModal'); document.getElementById('adminBar').classList.remove('hidden'); updateAdminTargetLabel(); switchTab('detail'); renderAll(); showStatus(''); }
+        else showStatus('Incorrect passcode.', 'error');
+      }).withFailureHandler(err => showStatus('Error: ' + err.message, 'error')).verifyAdmin(code);
+    }
+    function logoutAdmin() { isAdmin = false; adminPasscode = ''; document.getElementById('adminBar').classList.add('hidden'); renderAll(); showStatus(''); }
+    function getActiveEditWeekKey() { return document.getElementById('fPeriodMode').value === 'single' ? (document.getElementById('fSingleWeek').value || 'LIVE') : 'LIVE'; }
+    function updateAdminTargetLabel() {
+      const mode = document.getElementById('fPeriodMode').value, el = document.getElementById('adminEditTarget'), sName = getActiveSheetName(), weeks = getCurrentWeeks();
+      if (mode === 'single') { const w = weeks.find(x => x.weekKey === document.getElementById('fSingleWeek').value); el.textContent = w ? `Editing ${sName} Saved Week: ${w.weekLabel}` : `Editing: Live "${sName}" Sheet`; }
+      else if (mode === 'range') el.textContent = 'Switch to "Live" or "Till Selected Week" to edit rows';
+      else el.textContent = `Editing: Live "${sName}" Sheet`;
+    }
+    function enableAutoSync() {
+      if (!confirm('Enable automatic twice-daily sync (1:00 PM & 8:00 PM IST) for both data_PO and data_BO?')) return;
+      showStatus('Setting up automatic daily triggers & syncing current week...', 'info');
+      google.script.run.withSuccessHandler(res => {
+        poWeeks = res.poWeeks || poWeeks; boWeeks = res.boWeeks || boWeeks; poFirst100Map = res.poFirst100Map || poFirst100Map; boFirst100Map = res.boFirst100Map || boFirst100Map;
+        populateWeekDropdowns(); document.getElementById('autoSyncStatus').textContent = '● Daily Snapshot Active (1 PM & 8 PM IST)'; showStatus(res.message, 'success', 4500); loadAllHistoryForLineChart();
+      }).withFailureHandler(err => showStatus('Trigger setup failed: ' + err.message, 'error')).setupAutoTriggers(adminPasscode);
+    }
+    function openSnapshotModal() {
+      const d = new Date();
+      document.getElementById('snapDateInput').value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      updateSnapshotPreview(); document.getElementById('snapshotModal').classList.add('open');
+    }
+    function updateSnapshotPreview() {
+      const val = document.getElementById('snapDateInput').value; if (!val) return;
+      const p = val.split('-').map(Number), dt = new Date(p[0], p[1]-1, p[2], 12), dow = dt.getDay(), mon = new Date(dt.getTime() + (dow===0?-6:1-dow)*86400000), sun = new Date(mon.getTime() + 6*86400000);
+      const roman = ['I','II','III','IV','V'], months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const fmtD = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      document.getElementById('snapPreview').innerHTML = `<strong>${roman[Math.min(5,Math.ceil(sun.getDate()/7))-1]} week of ${months[sun.getMonth()]}, ${sun.getFullYear()}</strong><br>Mon–Sun Window: ${fmtD(mon)} to ${fmtD(sun)}`;
+    }
+    function submitSnapshot() {
+      const dateStr = document.getElementById('snapDateInput').value; if (!dateStr) return;
+      document.getElementById('btnSaveSnap').disabled = true; showStatus('Saving permanent weekly snapshots...', 'info');
+      google.script.run.withSuccessHandler(res => {
+        document.getElementById('btnSaveSnap').disabled = false; closeModal('snapshotModal');
+        poWeeks = res.poWeeks || poWeeks; boWeeks = res.boWeeks || boWeeks; poFirst100Map = res.poFirst100Map || poFirst100Map; boFirst100Map = res.boFirst100Map || boFirst100Map;
+        populateWeekDropdowns(); showStatus(`Saved "${res.weekLabel}" (data_PO: ${res.poCount}, data_BO: ${res.boCount}).`, 'success', 4000); loadAllHistoryForLineChart();
+      }).withFailureHandler(err => { document.getElementById('btnSaveSnap').disabled = false; showStatus('Snapshot failed: ' + err.message, 'error'); }).saveWeekSnapshotByDate(adminPasscode, dateStr);
+    }
+    function openRecordModal(officeId) {
+      const rec = officeId ? activeRecords.find(r => r.officeId === officeId) : null, wk = getActiveEditWeekKey(), sName = getActiveSheetName(), schema = getSchema();
+      document.getElementById('recordModalTitle').textContent = (rec ? 'Edit Office' : 'Add Office') + (wk === 'LIVE' ? ` (${sName})` : ` (${sName} • ${wk})`);
+      document.getElementById('origOfficeId').value = rec ? rec.officeId : '';
+      document.getElementById('recOfficeId').value = rec ? rec.officeId : '';
+      document.getElementById('recPoName').value = rec ? rec.poName : '';
+      document.getElementById('recOfficeType').value = rec ? (String(rec.officeType).toUpperCase().includes('BO')?'BO':(String(rec.officeType).toUpperCase().includes('HO')?'HO':'SO')) : (reportType==='BO'?'BO':'SO');
+      const defaultDiv = rec ? rec.division : (document.getElementById('fScope').value==='division' ? document.getElementById('fDivision').value : Object.keys(DIV_SUBDIV_MAP)[0]);
+      document.getElementById('recDivision').value = DIV_SUBDIV_MAP[defaultDiv] ? defaultDiv : Object.keys(DIV_SUBDIV_MAP)[0];
+      populateModalSubDivisions(rec ? rec.subDivision : '');
+      document.getElementById('dynamicSegmentInputs').innerHTML = schema.map(s => `<div class="form-section-title">${esc(s.label)}</div><div class="form-field"><label>${esc(s.label)} Target</label><input type="number" step="0.01" id="rec_${s.key}_tgt" value="${rec ? (rec[s.key+'Tgt']||0) : 0}"></div><div class="form-field"><label>${esc(s.label)} Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${rec ? (rec[s.key+'Ach']||0) : 0}"></div>`).join('');
+      document.getElementById('recordModal').classList.add('open');
+    }
+    function saveRecord() {
+      const wk = getActiveEditWeekKey(), schema = getSchema();
+      const payload = { originalOfficeId:document.getElementById('origOfficeId').value, officeId:document.getElementById('recOfficeId').value.trim(), poName:document.getElementById('recPoName').value.trim(), officeType:document.getElementById('recOfficeType').value, division:document.getElementById('recDivision').value, subDivision:document.getElementById('recSubDivision').value };
+      if (!payload.officeId || !payload.poName) { alert('Office ID and PO Name are required.'); return; }
+      schema.forEach(s => { payload[s.key+'Tgt'] = parseFloat(document.getElementById(`rec_${s.key}_tgt`).value)||0; payload[s.key+'Ach'] = parseFloat(document.getElementById(`rec_${s.key}_ach`).value)||0; });
+      document.getElementById('btnSaveRec').disabled = true; showStatus('Saving to ' + getActiveSheetName() + '...', 'info');
+      google.script.run.withSuccessHandler(res => {
+        document.getElementById('btnSaveRec').disabled = false; closeModal('recordModal');
+        activeRecords = normalizeRecords(res.records);
+        if (wk === 'LIVE') { if (reportType==='BO') boLiveRecords = activeRecords; else poLiveRecords = activeRecords; document.getElementById('poCountBadge').textContent = poLiveRecords.length; document.getElementById('boCountBadge').textContent = boLiveRecords.length; lastDataFingerprint = ''; }
+        if (reportType==='BO') { boWeeks = res.weeks || boWeeks; boFirst100Map = res.first100Map || boFirst100Map; } else { poWeeks = res.weeks || poWeeks; poFirst100Map = res.first100Map || poFirst100Map; }
+        renderAll(); showStatus('Saved to ' + getActiveSheetName() + '.', 'success', 2500); if (wk !== 'LIVE') loadAllHistoryForLineChart();
+      }).withFailureHandler(err => { document.getElementById('btnSaveRec').disabled = false; showStatus('Save failed: ' + err.message, 'error'); }).saveRecord(adminPasscode, payload, wk, reportType);
+    }
+    function deleteRec(officeId, name) {
+      const wk = getActiveEditWeekKey();
+      if (!confirm(`Delete "${name}" (${officeId}) from ${wk === 'LIVE' ? getActiveSheetName() : wk}?`)) return;
+      showStatus('Deleting...', 'info');
+      google.script.run.withSuccessHandler(res => {
+        activeRecords = normalizeRecords(res.records);
+        if (wk === 'LIVE') { if (reportType==='BO') boLiveRecords = activeRecords; else poLiveRecords = activeRecords; document.getElementById('poCountBadge').textContent = poLiveRecords.length; document.getElementById('boCountBadge').textContent = boLiveRecords.length; lastDataFingerprint = ''; }
+        if (reportType==='BO') { boWeeks = res.weeks || boWeeks; boFirst100Map = res.first100Map || boFirst100Map; } else { poWeeks = res.weeks || poWeeks; poFirst100Map = res.first100Map || poFirst100Map; }
+        renderAll(); showStatus('Deleted from ' + getActiveSheetName() + '.', 'success', 2500); if (wk !== 'LIVE') loadAllHistoryForLineChart();
+      }).withFailureHandler(err => showStatus('Delete failed: ' + err.message, 'error')).deleteRecord(adminPasscode, officeId, wk, reportType);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    setTimeout(hideLoader, 9000);
+    initPortal3DTilt(); initDisplayPreferences(); initDropdowns(); renderAll(); fetchLatestFromSheet(false); startLiveAutoSync();
+  </script>
+</body>
+</html>
