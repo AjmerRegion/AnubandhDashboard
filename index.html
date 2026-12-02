@@ -696,10 +696,10 @@
 
     const PO_SCHEMA = [
       { key:'m1', label:'Total Revenue', short:'Total Revenue', icon:'📈', isRupee:true, unit:'revenue', logic:'Total from Domestic Mails, Parcel and International Mails.' },
-      { key:'m2', label:'Domestic Mails Revenue', short:'Domestic Mails Rev.', icon:'✉️', isRupee:true, unit:'revenue', logic:'Revenue from domestic mail products (Speed Post, Gyan Post, Blind Literature etc.).' },
-      { key:'m3', label:'Parcel Revenue', short:'Parcel Rev.', icon:'📦', isRupee:true, unit:'revenue', logic:'Revenue generated from Indiapost Parcel Retail & Contractual, Speed Post Parcel Domestic .' },
-      { key:'m4', label:'International Mails', short:'International Mails Rev.', icon:'🌐', isRupee:true, unit:'revenue', logic:'Revenue from International Speed Post (EMS), Air Parcel, Speed Post Document & Merchandise, etc.' },
-      { key:'m5', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', isRupee:false, unit:'accounts', logic:'Net addition in Post Office Savings Bank (POSB) accounts (New opened minus closed).' }
+      { key:'m2', label:'Domestic Mails Revenue', short:'Domestic Mails Revenue', icon:'✉️', isRupee:true, unit:'revenue', logic:'Revenue from domestic mail products (Speed Post, Gyan Post, Blind Literature etc.).' },
+      { key:'m3', label:'Parcel Revenue', short:'Parcel Revenue', icon:'📦', isRupee:true, unit:'revenue', logic:'Revenue generated from Indiapost Parcel Retail & Contractual, Speed Post Parcel Domestic .' },
+      { key:'m4', label:'International Mails', short:'International Mails Revenue', icon:'🌐', isRupee:true, unit:'revenue', logic:'Revenue from International Speed Post (EMS), Air Parcel, Speed Post Document & Merchandise, etc.' },
+      { key:'m5', label:'POSB Net Addition', short:'POSB Net Addition', icon:'🏦', isRupee:false, unit:'accounts', logic:'Net addition in Post Office Savings Bank (POSB) accounts (New opened minus closed).' }
     ];
 
     const BO_SCHEMA = [
@@ -728,14 +728,14 @@
     let tabRenderState = { summary:false, count:false, conn:false, bomonitor:false, detail:false };
     let slabCollapsedState = { s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
 
-    const toBoConn = (v, s) => (v > 0 && s && s.perConn > 0) ? (v / s.perConn) : 0;
+    const toBoConn = (v, s) => (v > 0 && s && s.perConn > 0) ? Math.round(v / s.perConn) : 0;
     const getBoSegmentConnections = (r, s) => toBoConn(r[s.key+'Ach']||0, s);
     const getBoTotalConnections = r => BO_SCHEMA.reduce((a, s) => a + getBoSegmentConnections(r, s), 0);
     const fmt = n => Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits:2 });
     const fmtSigned = n => (n >= 0 ? '+' : '') + fmt(n);
     const fmtVal = (n, s) => (s && s.isRupee ? '₹' : '') + fmt(n);
     const fmtUnitVal = (n, s) => s && s.isRupee ? `Rs. ${fmt(n)} ${s.unit || ''}`.trim() : `${fmt(n)} ${s && s.unit ? s.unit : ''}`.trim();
-    const fmtConn = c => Number(c || 0).toLocaleString('en-IN', { maximumFractionDigits:1 });
+    const fmtConn = c => Math.round(Number(c || 0)).toLocaleString('en-IN', { maximumFractionDigits:0 });
     const pct = (a, t) => t > 0 ? (a / t) * 100 : 0;
     const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const isDarkMode = () => document.body.classList.contains('dark-mode');
