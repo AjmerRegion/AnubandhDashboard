@@ -9,9 +9,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
-    :root { --ip-red:#b91c1c; --ip-red-dark:#7f1d1d; --ip-red-light:#fef2f2; --ip-gold:#f59e0b; --ip-gold-bright:#fbbf24; --ip-gold-soft:#fffbeb; --ip-navy:#1e3a8a; --saffron:#ff9933; --india-green:#138808; --bg:#f4f1ee; --surface:rgba(255,255,255,0.96); --surface-alt:rgba(250,248,245,0.92); --input-bg:#fff; --border:#e5dfd8; --shadow-edge:#ddd4ca; --text:#111827; --muted:#4b5563; --red:#b91c1c; --red-bg:#fee2e2; --control-bg:linear-gradient(135deg,#fffbeb,#fef2f2); --tfoot-bg:#fef2f2; --hover-row:#fffbeb; --glow-hover:0 0 0 2px rgba(245,158,11,0.52),0 10px 24px rgba(185,28,28,0.20); --text-glow:0 0 10px rgba(245,158,11,0.45); }
+    :root { --ip-red:#b91c1c; --ip-red-dark:#7f1d1d; --ip-red-light:#fef2f2; --ip-gold:#f59e0b; --ip-gold-bright:#fbbf24; --ip-gold-soft:#fffbeb; --ip-navy:#1e3a8a; --saffron:#ff9933; --india-green:#138808; --bg:#f4f1ee; --surface:rgba(255,255,255,0.96); --surface-alt:rgba(250,248,245,0.94); --input-bg:#fff; --border:#e5dfd8; --shadow-edge:#ddd4ca; --text:#111827; --muted:#4b5563; --red:#b91c1c; --red-bg:#fee2e2; --control-bg:linear-gradient(135deg,#fffbeb,#fef2f2); --tfoot-bg:#fef2f2; --hover-row:#fffbeb; --glow-hover:0 0 0 2px rgba(245,158,11,0.52),0 10px 24px rgba(185,28,28,0.20); --text-glow:0 0 10px rgba(245,158,11,0.45); }
     body.bo-theme { --glow-hover:0 0 0 2px rgba(56,189,248,0.55),0 10px 24px rgba(30,58,138,0.24); --text-glow:0 0 10px rgba(56,189,248,0.45); }
-    body.dark-mode { --bg:#0f172a; --surface:rgba(30,41,59,0.96); --surface-alt:rgba(15,23,42,0.75); --input-bg:#0f172a; --border:#334155; --shadow-edge:#020617; --text:#f8fafc; --muted:#cbd5e1; --ip-red-light:#3b1111; --ip-gold-soft:#2e2008; --control-bg:linear-gradient(135deg,#1e293b,#2b1414); --tfoot-bg:#2b1414; --hover-row:#273549; --glow-hover:0 0 0 2px rgba(251,191,36,0.58),0 12px 28px rgba(0,0,0,0.50); }
+    body.dark-mode { --bg:#0f172a; --surface:rgba(30,41,59,0.96); --surface-alt:rgba(15,23,42,0.82); --input-bg:#0f172a; --border:#334155; --shadow-edge:#020617; --text:#f8fafc; --muted:#cbd5e1; --ip-red-light:#3b1111; --ip-gold-soft:#2e2008; --control-bg:linear-gradient(135deg,#1e293b,#2b1414); --tfoot-bg:#2b1414; --hover-row:#273549; --glow-hover:0 0 0 2px rgba(251,191,36,0.58),0 12px 28px rgba(0,0,0,0.50); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body.portal-open { overflow:hidden; }
     body { font-family:'Bookman Old Style',Bookman,Georgia,serif; color:var(--text); font-size:14.5px; line-height:1.45; padding:12px; min-height:100vh; background-color:var(--bg); background-image:radial-gradient(circle at 12% 8%,rgba(255,153,51,0.10),transparent 30%),radial-gradient(circle at 88% 92%,rgba(19,136,8,0.08),transparent 30%); transition:background-color 0.2s,color 0.2s; }
@@ -71,22 +71,25 @@
     body.mobile-view .lb-row { grid-template-columns:34px 1fr; }
     body.mobile-view .lb-bar-cell { grid-column:1 / -1; }
 
-    /* Shining Horizontal Bars (Disabled inside tables for zero lag) */
-    .shine-track { position:relative; height:12px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,0.24); box-shadow:inset 0 1px 3px rgba(0,0,0,0.18); }
-    .shine-track.sm { height:7px; } .shine-track.lg { height:15px; }
-    .shine-fill { position:relative; height:100%; border-radius:999px; overflow:hidden; transition:width 0.4s ease; }
-    .shine-fill::before { content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,0.24) 0px,rgba(255,255,255,0.24) 8px,transparent 8px,transparent 16px); background-size:24px 24px; animation:barStripeMove 1.6s linear infinite; }
-    .shine-fill::after { content:""; position:absolute; top:0; bottom:0; left:-75%; width:55%; background:linear-gradient(100deg,transparent,rgba(255,255,255,0.58) 50%,transparent); animation:barGlossSweep 2.6s ease-in-out infinite; }
-    table .shine-fill::before, table .shine-fill::after { animation:none !important; display:none !important; }
-    @keyframes barStripeMove { 0% { background-position:0 0; } 100% { background-position:24px 0; } }
-    @keyframes barGlossSweep { 0% { left:-75%; } 100% { left:135%; } }
+    /* Simple Steady Single-Color Glowing Horizontal Progress Bars (No Running Animation) */
+    .glow-track { position:relative; height:11px; border-radius:999px; overflow:hidden; background:rgba(148,163,184,0.22); box-shadow:inset 0 1px 2px rgba(0,0,0,0.16); }
+    .glow-track.sm { height:7px; } .glow-track.lg { height:13px; }
+    .glow-fill { height:100%; border-radius:999px; transition:width 0.35s ease; }
+    .glow-green { background:#22c55e; box-shadow:0 0 10px rgba(34,197,94,0.65), inset 0 1px 0 rgba(255,255,255,0.45); }
+    .glow-red { background:#ef4444; box-shadow:0 0 10px rgba(239,68,68,0.62), inset 0 1px 0 rgba(255,255,255,0.38); }
+
+    /* Collapsible Section Headers */
+    .sec-toggle-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 11px; margin-bottom:7px; border-radius:8px; background:var(--surface); border:1px solid var(--border); cursor:pointer; user-select:none; transition:box-shadow 0.16s, border-color 0.16s; }
+    .sec-toggle-bar:hover { border-color:var(--ip-gold); box-shadow:0 2px 10px rgba(245,158,11,0.22); }
+    .sec-toggle-btn { font-size:12px; font-weight:700; padding:2px 9px; border-radius:12px; background:var(--surface-alt); border:1px solid var(--border); color:var(--text); }
 
     /* Hover Light-Up & Zoom Animations */
     .kpi-card, .mini-stat-card, .chart-card, .line-chart-card, .table-card, .panel, .lb-row, .slab-sum-card, .pc-metric-tile, .pc-ring-card, .pc-spot-box, .pc-rank-item, .report-card-btn, .pill-chip, .gauge-stat-pill, .pc-count-box { transition:transform 0.18s ease,box-shadow 0.18s ease,border-color 0.18s ease; }
     .kpi-value, .ms-val, .badge, .report-bar-title, .chart-title > span, .hero-title-wrap h1, .slab-sum-num, .gauge-stat-num { transition:transform 0.16s ease,text-shadow 0.16s ease; }
     .kpi-card:hover { transform:translateY(-4px) scale(1.03); box-shadow:var(--glow-hover); z-index:4; }
     .kpi-card:hover .kpi-value, .mini-stat-card:hover .ms-val { transform:scale(1.05); text-shadow:var(--text-glow); transform-origin:left center; }
-    .mini-stat-card:hover { transform:translateY(-3px) scale(1.028); box-shadow:var(--glow-hover); z-index:4; }
+    .mini-stat-card { cursor:pointer; }
+    .mini-stat-card:hover { transform:translateY(-3px) scale(1.03); box-shadow:var(--glow-hover); z-index:4; }
     .chart-card:hover, .line-chart-card:hover, .panel:hover { box-shadow:0 0 0 1.5px rgba(245,158,11,0.40),0 10px 24px rgba(0,0,0,0.11); }
     .report-card-btn:hover, .pc-metric-tile:hover, .pc-ring-card:hover, .pc-rank-item:hover, .gauge-stat-pill:hover, .pc-count-box:hover { transform:translateY(-2px) scale(1.025); box-shadow:var(--glow-hover); border-color:var(--ip-gold); }
     .pill-chip:hover { transform:translateY(-2px) scale(1.05); border-color:var(--ip-gold); box-shadow:0 3px 10px rgba(245,158,11,0.32); }
@@ -175,25 +178,23 @@
     .kpi-card.kpi-achieved { background:linear-gradient(155deg,#f0fdf4,#dcfce7); border:1.5px solid #86efac; border-top:3.5px solid #16a34a; }
     body.dark-mode .kpi-card.kpi-achieved { background:linear-gradient(155deg,#0f2e1d,#144528); border-color:#15803d; }
     .kpi-top { display:flex; align-items:center; justify-content:space-between; gap:4px; }
-    .kpi-label { font-family:Cambria,serif; font-size:13.5px; font-weight:700; color:#991b1b; }
+    .kpi-title-row { display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; min-width:0; }
+    .kpi-label { font-family:Cambria,serif; font-size:13px; font-weight:700; color:#991b1b; line-height:1.15; }
     .kpi-card.kpi-achieved .kpi-label { color:#15803d; }
     body.dark-mode .kpi-label { color:#fca5a5; } body.dark-mode .kpi-card.kpi-achieved .kpi-label { color:#86efac; }
-    .kpi-icon-mini { width:25px; height:25px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:15px; background:rgba(255,255,255,0.72); border:1px solid rgba(220,38,38,0.28); }
-    .kpi-conn-mini { font-size:10px; font-weight:700; padding:1px 5px; border-radius:8px; background:rgba(245,158,11,0.18); color:#92400e; border:1px solid rgba(245,158,11,0.42); width:fit-content; }
-    body.dark-mode .kpi-conn-mini { color:#fde68a; }
-    .kpi-value { font-size:18px; font-weight:700; color:#7f1d1d; display:flex; align-items:center; gap:3px; }
+    .kpi-pct-sm { font-size:11px; font-weight:700; padding:1px 5px; border-radius:8px; background:rgba(185,28,28,0.12); color:#991b1b; white-space:nowrap; }
+    .kpi-card.kpi-achieved .kpi-pct-sm { background:rgba(22,163,74,0.18); color:#15803d; }
+    body.dark-mode .kpi-pct-sm { background:rgba(248,113,113,0.20); color:#fecaca; } body.dark-mode .kpi-card.kpi-achieved .kpi-pct-sm { background:rgba(74,222,128,0.22); color:#bbf7d0; }
+    .kpi-icon-mini { width:24px; height:24px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; background:rgba(255,255,255,0.72); border:1px solid rgba(220,38,38,0.28); }
+    .kpi-value { font-size:17px; font-weight:700; color:#7f1d1d; display:flex; align-items:center; gap:3px; line-height:1.2; margin-top:2px; }
     .kpi-card.kpi-achieved .kpi-value { color:#14532d; }
     body.dark-mode .kpi-value { color:#fee2e2; } body.dark-mode .kpi-card.kpi-achieved .kpi-value { color:#dcfce7; }
-    .kpi-dual { font-size:11px; color:var(--text); line-height:1.3; margin-top:3px; border-top:1px dashed rgba(0,0,0,0.14); padding-top:4px; display:flex; flex-direction:column; gap:4px; }
+    .kpi-dual { font-size:10.5px; color:var(--text); line-height:1.25; margin-top:2px; border-top:1px dashed rgba(0,0,0,0.14); padding-top:3px; display:flex; flex-direction:column; gap:2px; }
     body.dark-mode .kpi-dual { border-top-color:rgba(255,255,255,0.16); }
-    .kpi-dual-row { display:flex; flex-direction:column; line-height:1.2; }
-    .kpi-dual-lbl { font-size:10px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.3px; }
-    .kpi-dual-val { font-size:11.5px; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .kpi-dual-conn { font-size:10.5px; font-weight:700; color:#b45309; }
-    body.dark-mode .kpi-dual-conn { color:#fde68a; }
+    .kpi-dual-line { display:flex; justify-content:space-between; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .kpi-dual-lbl { font-weight:700; color:var(--muted); }
     .kpi-sub { font-size:11px; color:var(--muted); }
 
-    .seg-strip-header { margin-bottom:5px; }
     .seg-strip-title { font-family:Cambria,serif; font-size:14.5px; font-weight:700; }
     .seg-strip-title.done-t { color:#0f766e; } .seg-strip-title.pend-t { color:#c2410c; }
     body.dark-mode .seg-strip-title.done-t { color:#5eead4; } body.dark-mode .seg-strip-title.pend-t { color:#fdba74; }
@@ -267,8 +268,8 @@
     .lb-meta { font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .lb-score-cell { text-align:right; }
 
-    /* BO Slab Monitoring Report */
-    .slab-cards-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:9px; margin-bottom:14px; }
+    /* BO Slab Monitoring Report (Expand/Collapse + 10-Row Scroll) */
+    .slab-cards-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:9px; margin-bottom:12px; }
     @media (max-width:1180px) { .slab-cards-grid { grid-template-columns:repeat(4,1fr); } }
     @media (max-width:700px) { .slab-cards-grid { grid-template-columns:repeat(2,1fr); } }
     .slab-sum-card { border-radius:11px; padding:10px; cursor:pointer; text-align:center; background:var(--surface); border:1.5px solid var(--border); border-top:4px solid #64748b; display:flex; flex-direction:column; align-items:center; gap:3px; }
@@ -291,23 +292,27 @@
     .slab-sum-lbl { font-family:Cambria,serif; font-size:13px; font-weight:700; }
     .slab-sum-num { font-family:Cambria,serif; font-size:23px; font-weight:700; line-height:1.1; }
     .slab-sum-sub { font-size:11.5px; font-weight:700; color:var(--muted); }
-    .slab-group-block { background:var(--surface); border:1.5px solid var(--border); border-radius:11px; overflow:hidden; margin-bottom:14px; }
-    .slab-group-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 14px; color:#fff; font-family:Cambria,serif; font-size:15.5px; font-weight:700; }
+    .slab-group-block { background:var(--surface); border:1.5px solid var(--border); border-radius:11px; overflow:hidden; margin-bottom:12px; }
+    .slab-group-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 14px; color:#fff; font-family:Cambria,serif; font-size:15.5px; font-weight:700; cursor:pointer; user-select:none; }
+    .slab-group-head:hover { filter:brightness(1.06); }
+    .slab-chevron { display:inline-block; padding:2px 8px; border-radius:12px; background:rgba(0,0,0,0.22); font-size:12px; margin-left:8px; }
     .sg-s0 { background:linear-gradient(90deg,#7f1d1d,#b91c1c); } .sg-s1 { background:linear-gradient(90deg,#c2410c,#ea580c); }
     .sg-s2 { background:linear-gradient(90deg,#b45309,#d97706); } .sg-s3 { background:linear-gradient(90deg,#a16207,#ca8a04); }
     .sg-s4 { background:linear-gradient(90deg,#15803d,#22c55e); } .sg-s5 { background:linear-gradient(90deg,#047857,#10b981); }
 
-    /* Tables & Unique Interactive Pill Links (Zero Dotted Underlines) */
+    /* Tables — 10-Row Scrollable Viewport with Sticky Headers */
     .table-card { background:var(--surface); border:1px solid var(--border); border-radius:11px; overflow:hidden; box-shadow:0 4px 0 var(--shadow-edge),0 8px 18px rgba(0,0,0,0.10); }
     .report-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:var(--surface-alt); border-bottom:1.5px solid var(--border); }
     .report-bar-title { color:var(--ip-red-dark); }
     body.dark-mode .report-bar-title { color:#fde68a; }
     .report-bar-actions { display:flex; gap:7px; flex-wrap:wrap; }
-    .table-wrap { width:100%; overflow-x:auto; contain:content; }
-    table { width:100%; border-collapse:collapse; font-size:14px; color:var(--text); }
-    th, td { border:1px solid var(--border); padding:7px 9px; text-align:left; }
+    .table-wrap { width:100%; overflow:auto; max-height:420px; contain:content; }
+    table { width:100%; border-collapse:separate; border-spacing:0; font-size:14px; color:var(--text); }
+    th, td { border-right:1px solid var(--border); border-bottom:1px solid var(--border); padding:7px 9px; text-align:left; }
     tbody tr { content-visibility:auto; contain-intrinsic-size:38px; }
+    thead th { position:sticky; top:0; z-index:2; }
     thead tr.grp-row th { background:linear-gradient(180deg,#6b1111,#7f1d1d); color:#fef3c7; text-align:center; font-family:Cambria,serif; font-size:14.5px; }
+    thead tr.sub-row th { top:33px; }
     thead tr.sub-row th, thead tr.single-head th { background:linear-gradient(180deg,#991b1b,#7f1d1d); color:#fff; font-weight:700; white-space:nowrap; border-bottom:3px solid var(--ip-gold-bright); font-family:Cambria,serif; font-size:14.5px; }
     body.bo-theme thead tr.grp-row th { background:linear-gradient(180deg,#172554,#1e3a8a); }
     body.bo-theme thead tr.sub-row th, body.bo-theme thead tr.single-head th { background:linear-gradient(180deg,#1d4ed8,#1e3a8a); }
@@ -319,25 +324,25 @@
     td.center, th.center { text-align:center; white-space:nowrap; }
     tbody tr:nth-child(even) { background:var(--surface-alt); }
     tbody tr:hover { background:var(--hover-row); box-shadow:inset 4px 0 0 #f59e0b; }
-    tfoot td { background:var(--tfoot-bg); color:var(--ip-red-dark); font-weight:700; border-top:2px solid var(--ip-red); }
+    tfoot td { position:sticky; bottom:0; z-index:2; background:var(--tfoot-bg); color:var(--ip-red-dark); font-weight:700; border-top:2px solid var(--ip-red); }
     body.dark-mode tfoot td { color:#fde68a; }
 
-    .drill-link { display:inline-flex; align-items:center; gap:5px; text-decoration:none; border-bottom:none; padding:3px 9px; border-radius:7px; font-weight:700; cursor:pointer; color:#7f1d1d; background:rgba(185,28,28,0.08); border:1px solid rgba(185,28,28,0.22); transition:all 0.16s; }
+    /* Interactive Pill Links (Zero Dotted Underlines) */
+    .drill-link { display:inline-flex; align-items:center; gap:5px; text-decoration:none; padding:3px 9px; border-radius:7px; font-weight:700; cursor:pointer; color:#7f1d1d; background:rgba(185,28,28,0.08); border:1px solid rgba(185,28,28,0.22); transition:all 0.16s; }
     .drill-link::after { content:"▸"; font-size:11px; opacity:0.75; }
-    .drill-link:hover { transform:translateY(-1px) scale(1.04); background:#991b1b; color:#fff; border-color:#f59e0b; box-shadow:0 3px 10px rgba(185,28,28,0.32); }
+    .drill-link:hover { transform:translateY(-1px) scale(1.04); background:#991b1b; color:#fff; border-color:#f59e0b; }
     body.dark-mode .drill-link { color:#fde68a; background:rgba(251,191,36,0.12); border-color:rgba(251,191,36,0.32); }
     body.dark-mode .drill-link:hover { background:#f59e0b; color:#451a03; }
 
-    .po-link { display:inline-flex; align-items:center; gap:5px; text-decoration:none; border-bottom:none; padding:3px 9px; border-radius:7px; font-weight:700; cursor:pointer; color:#1e3a8a; background:rgba(37,99,235,0.09); border:1px solid rgba(37,99,235,0.25); transition:all 0.16s; }
+    .po-link { display:inline-flex; align-items:center; gap:5px; text-decoration:none; padding:3px 9px; border-radius:7px; font-weight:700; cursor:pointer; color:#1e3a8a; background:rgba(37,99,235,0.09); border:1px solid rgba(37,99,235,0.25); transition:all 0.16s; }
     .po-link::after { content:"↗"; font-size:11px; opacity:0.75; }
-    .po-link:hover { transform:translateY(-1px) scale(1.04); background:#1d4ed8; color:#fff; border-color:#38bdf8; box-shadow:0 3px 10px rgba(37,99,235,0.35); }
+    .po-link:hover { transform:translateY(-1px) scale(1.04); background:#1d4ed8; color:#fff; border-color:#38bdf8; }
     body.dark-mode .po-link { color:#93c5fd; background:rgba(59,130,246,0.15); border-color:rgba(96,165,250,0.35); }
     body.dark-mode .po-link:hover { background:#3b82f6; color:#fff; }
 
-    .slab-link { display:inline-flex; align-items:center; justify-content:center; min-width:28px; text-decoration:none; border-bottom:none; padding:2px 8px; border-radius:999px; font-weight:700; cursor:pointer; color:#92400e; background:linear-gradient(180deg,#fef3c7,#fde68a); border:1px solid #f59e0b; transition:all 0.16s; }
-    .slab-link:hover { transform:scale(1.14); background:linear-gradient(180deg,#f59e0b,#d97706); color:#fff; box-shadow:0 0 12px rgba(245,158,11,0.55); }
+    .slab-link { display:inline-flex; align-items:center; justify-content:center; min-width:28px; text-decoration:none; padding:2px 8px; border-radius:999px; font-weight:700; cursor:pointer; color:#92400e; background:linear-gradient(180deg,#fef3c7,#fde68a); border:1px solid #f59e0b; transition:all 0.16s; }
+    .slab-link:hover { transform:scale(1.14); background:linear-gradient(180deg,#f59e0b,#d97706); color:#fff; }
     body.dark-mode .slab-link { color:#fef08a; background:rgba(245,158,11,0.22); border-color:#fbbf24; }
-    body.dark-mode .slab-link:hover { background:#fbbf24; color:#451a03; }
 
     .badge { display:inline-block; padding:2px 7px; border-radius:10px; font-size:13px; font-weight:700; white-space:nowrap; }
     .bg-dred { background:#fee2e2; color:#7f1d1d; } .bg-lred { background:#ffedd5; color:#dc2626; }
@@ -346,6 +351,17 @@
     .delta-pos { color:#16a34a; font-weight:700; } .delta-neg { color:#ef4444; font-weight:700; }
     .star-100 { color:#f59e0b; font-size:15px; margin-left:2px; vertical-align:middle; }
     .anubandh-seal { display:inline-flex; align-items:center; gap:3px; margin-left:6px; padding:2px 8px; border-radius:12px; font-size:11.5px; font-weight:700; color:#fff; background:linear-gradient(135deg,#b91c1c,#d97706 55%,#b45309); border:1px solid #fde68a; vertical-align:middle; }
+
+    /* Segment Logic Modal Boxes */
+    .logic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+    @media (max-width:560px) { .logic-grid { grid-template-columns:1fr; } }
+    .logic-box { border-radius:10px; padding:10px 12px; background:var(--surface-alt); border:1.5px solid var(--border); }
+    .logic-box.lb-tgt { border-top:4px solid #1e3a8a; } .logic-box.lb-ach { border-top:4px solid #16a34a; } .logic-box.lb-pend { border-top:4px solid #dc2626; }
+    .logic-lbl { font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+    .logic-big { font-family:Cambria,serif; font-size:18px; font-weight:700; color:var(--text); }
+    .logic-sub { font-size:12.5px; font-weight:700; color:#b45309; margin-top:2px; }
+    body.dark-mode .logic-sub { color:#fde68a; }
+    .logic-formula { background:var(--ip-gold-soft); border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:9px; padding:11px 13px; font-size:13.5px; line-height:1.55; }
 
     /* Performance Card */
     .pc-controls-panel { background:var(--surface); border:1.5px solid #f59e0b; border-radius:12px; padding:12px 15px; margin-bottom:14px; }
@@ -391,7 +407,7 @@
     /* Modals & Footer */
     .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(2,6,23,0.68); align-items:center; justify-content:center; z-index:1000; padding:10px; backdrop-filter:blur(3px); }
     .modal-backdrop.open { display:flex; } .modal-backdrop.top-layer { z-index:1200; }
-    .modal { background:var(--surface); color:var(--text); border-radius:12px; width:100%; max-width:620px; max-height:92vh; overflow-y:auto; padding:16px; border-top:5px solid var(--ip-red); box-shadow:0 20px 45px rgba(0,0,0,0.4); }
+    .modal { background:var(--surface); color:var(--text); border-radius:12px; width:100%; max-width:650px; max-height:92vh; overflow-y:auto; padding:16px; border-top:5px solid var(--ip-red); box-shadow:0 20px 45px rgba(0,0,0,0.4); }
     .modal.modal-wide { max-width:1300px; } .modal.modal-analytics { max-width:1020px; }
     .modal-head { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1.5px solid var(--border); padding-bottom:9px; margin-bottom:12px; }
     .modal-head h2 { color:var(--ip-red-dark); } body.dark-mode .modal-head h2 { color:#fde68a; }
@@ -406,7 +422,7 @@
     .footer-note { text-align:center; font-size:13.5px; color:var(--muted); margin-top:14px; padding:7px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
     .status-msg { font-size:14px; margin-bottom:10px; padding:8px 12px; border-radius:6px; display:none; font-weight:700; }
     .status-msg.error { display:block; background:var(--red-bg); color:var(--red); } .status-msg.info { display:block; background:#e0f2fe; color:#075985; } .status-msg.success { display:block; background:#dcfce7; color:#166534; }
-    @media print { @page { size:A4 landscape; margin:6mm; } body { padding:0; font-size:11px; background:#fff !important; color:#111 !important; } #appLoader, #entryPortal, .no-print, .admin-col, .admin-bar, .report-bar-actions, .pc-controls-panel { display:none !important; } .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg, .pc-banner, .shine-fill, .gauge-hero-inner, .kpi-card, .mini-stat-card, .slab-sum-card, .slab-group-head { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+    @media print { @page { size:A4 landscape; margin:6mm; } body { padding:0; font-size:11px; background:#fff !important; color:#111 !important; } #appLoader, #entryPortal, .no-print, .admin-col, .admin-bar, .report-bar-actions, .pc-controls-panel { display:none !important; } .table-wrap { max-height:none !important; overflow:visible !important; } .tiranga-bar, .hero-header, thead th, tfoot td, .badge, .anubandh-seal, svg, .pc-banner, .glow-fill, .gauge-hero-inner, .kpi-card, .mini-stat-card, .slab-sum-card, .slab-group-head { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
   </style>
 </head>
 <body class="portal-open">
@@ -508,10 +524,27 @@
 
       <div id="reportStage">
         <div id="kpiGrid" class="kpi-grid"></div>
-        <div class="seg-strip-wrap"><div class="seg-strip-header"><span class="seg-strip-title done-t" id="doneStripTitle">✅ Work Done — Segment-wise Achievement</span></div><div id="doneGrid" class="seg-strip-grid"></div></div>
-        <div class="seg-strip-wrap"><div class="seg-strip-header"><span class="seg-strip-title pend-t" id="pendStripTitle">⏳ Work Pending — Remaining Balance to Target</span></div><div id="pendingGrid" class="seg-strip-grid"></div></div>
 
-        <div class="analytics-grid">
+        <!-- Collapsible Work Done Strip -->
+        <div class="sec-toggle-bar no-print" onclick="toggleSection('doneGrid','chevDone')">
+          <span class="seg-strip-title done-t" id="doneStripTitle">✅ Work Done — Segment-wise Achievement (Click any card for logic &amp; details)</span>
+          <span class="sec-toggle-btn" id="chevDone">▾ Collapse</span>
+        </div>
+        <div id="doneGrid" class="seg-strip-grid"></div>
+
+        <!-- Collapsible Work Pending Strip -->
+        <div class="sec-toggle-bar no-print" onclick="toggleSection('pendingGrid','chevPend')">
+          <span class="seg-strip-title pend-t" id="pendStripTitle">⏳ Work Pending — Remaining Balance to Target (Click any card for logic &amp; details)</span>
+          <span class="sec-toggle-btn" id="chevPend">▾ Collapse</span>
+        </div>
+        <div id="pendingGrid" class="seg-strip-grid"></div>
+
+        <!-- Collapsible Gauge + 3D Chart -->
+        <div class="sec-toggle-bar no-print" onclick="toggleSection('analyticsWrap','chevAna')">
+          <span class="seg-strip-title" style="color:var(--ip-red-dark);">📊 Achievement Gauge &amp; 3D Performance Chart</span>
+          <span class="sec-toggle-btn" id="chevAna">▾ Collapse</span>
+        </div>
+        <div id="analyticsWrap" class="analytics-grid">
           <div class="gauge-hero-card" onclick="openAchieversModal('all', reportType==='BO' ? 'Anubandh BOs (500 Connections)' : 'Anubandh HOs/SOs — 100% in All Segments')">
             <div class="gauge-hero-inner">
               <div class="gauge-hero-head"><span class="gauge-hero-title" id="gaugeCardHeading">Anubandh HOs/SOs Achievement Gauge</span><span class="gauge-live-tag">● TARGET</span></div>
@@ -527,36 +560,48 @@
           </div>
         </div>
 
+        <!-- TAB 1: Summary + Collapsible Side-by-Side Leaderboards -->
         <div id="viewSummary">
           <div class="table-card">
             <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div class="report-bar-actions no-print"><button class="btn-excel" onclick="downloadReportExcel('summary')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('summary')">📄 PDF</button></div></div>
             <div class="table-wrap"><table id="tableSummary"><thead id="summaryHead"></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
           </div>
           <div class="lb-section-wrap">
-            <div class="lb-toolbar no-print"><span class="lb-toolbar-title" id="leaderboardHeading">🏆 Performance Leaderboards</span><div id="leaderboardPills" class="chart-pills"></div></div>
-            <div class="leaderboards-dual-grid">
+            <div class="lb-toolbar no-print">
+              <span class="lb-toolbar-title" id="leaderboardHeading" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">🏆 Performance Leaderboards</span>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <div id="leaderboardPills" class="chart-pills"></div>
+                <span class="sec-toggle-btn" id="chevLb" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">▾ Collapse</span>
+              </div>
+            </div>
+            <div id="lbDualWrap" class="leaderboards-dual-grid">
               <div class="leaderboard-card"><div class="chart-title" style="margin-bottom:9px;"><span>🏛️ Division-wise Leaderboard</span><span style="font-size:12px;color:var(--muted);" id="divLbCount">9 Divisions</span></div><div class="lb-scroll-box"><div id="divLeaderboardList" class="lb-list"></div></div></div>
               <div class="leaderboard-card sub-lb"><div class="chart-title" style="margin-bottom:9px;"><span>📍 Sub-Division-wise Leaderboard</span><span style="font-size:12px;color:var(--muted);" id="subLbCount">Scroll ↕</span></div><div class="lb-scroll-box"><div id="subLeaderboardList" class="lb-list"></div></div></div>
             </div>
           </div>
         </div>
 
+        <!-- TAB 2: Offices Achieved -->
         <div id="viewCount" class="table-card hidden">
           <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div class="report-bar-actions no-print"><button class="btn-excel" onclick="downloadReportExcel('count')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('count')">📄 PDF</button></div></div>
           <div class="table-wrap"><table id="tableCount"><thead id="countHead"></thead><tbody id="countBody"></tbody><tfoot id="countFoot"></tfoot></table></div>
         </div>
 
+        <!-- TAB 3: BO Connections Slab -->
         <div id="viewConn" class="table-card hidden">
           <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div class="report-bar-actions no-print"><button class="btn-excel" onclick="downloadReportExcel('conn')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('conn')">📄 PDF</button></div></div>
           <div class="table-wrap"><table id="tableConn"><thead id="connHead"></thead><tbody id="connBody"></tbody><tfoot id="connFoot"></tfoot></table></div>
         </div>
 
+        <!-- TAB 4 (BOs Only): Slab Monitoring Report (Expand/Collapse + 10-Row Scroll) -->
         <div id="viewBoMonitor" class="hidden">
           <div class="table-card" id="boMonitorCaptureArea">
             <div class="report-bar">
               <span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span>
               <div class="report-bar-actions no-print">
-                <button class="btn-gold" id="btnBoMonSnap" onclick="captureBoMonitorPNG()">📸 Screenshot (PNG)</button>
+                <button onclick="setAllSlabsCollapsed(false)">▾ Expand All</button>
+                <button onclick="setAllSlabsCollapsed(true)">▸ Collapse All</button>
+                <button class="btn-gold" id="btnBoMonSnap" onclick="captureBoMonitorPNG()">📸 Screenshot</button>
                 <button class="btn-excel" onclick="downloadBoMonitorExcel()">📊 Excel</button>
                 <button class="btn-pdf" onclick="downloadBoMonitorPDF()">📄 PDF</button>
               </div>
@@ -565,18 +610,28 @@
           </div>
         </div>
 
+        <!-- TAB 5: Detailed -->
         <div id="viewDetail" class="table-card hidden">
           <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div class="report-bar-actions no-print"><button class="btn-excel" onclick="downloadReportExcel('detail')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('detail')">📄 PDF</button></div></div>
           <div class="table-wrap"><table id="tableDetail"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div>
         </div>
 
+        <!-- Collapsible Line Chart -->
         <div class="line-chart-card">
-          <div class="chart-title"><span id="lineChartHeading">Week-wise Performance Line Chart (%)</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print"><div id="lineChartMetricPills" class="chart-pills"></div><div class="view-tabs"><button id="btnLineWeekly" class="tab-btn active" onclick="setMainLineMode('weekly')">Week-wise</button><button id="btnLineMonthly" class="tab-btn" onclick="setMainLineMode('monthly')">Month-wise</button></div></div></div>
+          <div class="chart-title">
+            <span id="lineChartHeading" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">Week-wise Performance Line Chart (%)</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
+              <div id="lineChartMetricPills" class="chart-pills"></div>
+              <div class="view-tabs"><button id="btnLineWeekly" class="tab-btn active" onclick="setMainLineMode('weekly')">Week-wise</button><button id="btnLineMonthly" class="tab-btn" onclick="setMainLineMode('monthly')">Month-wise</button></div>
+              <span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
+            </div>
+          </div>
           <div id="lineChartContainer" class="chart-3d-scroll"></div>
         </div>
       </div>
     </div>
 
+    <!-- TAB 6: Performance Card -->
     <div id="viewPerfCard" class="hidden">
       <div class="pc-controls-panel no-print">
         <div class="pc-controls-grid">
@@ -592,8 +647,10 @@
     <div class="footer-note"><span>Office of the Postmaster General, Southern Region, Ajmer • Rajasthan Postal Circle</span><span>•</span><span><span class="star-100">★</span> = 100% Target Achieved</span><span>•</span><span class="anubandh-seal" style="margin-left:0;">★ ANUBANDH</span> <span id="footerAnubandhNote">= ≥100% in All 5 Segments</span></div>
   </div>
 
-  <div id="groupDetailModal" class="modal-backdrop"><div class="modal modal-wide"><div class="modal-head"><div><h2 id="groupModalTitle">Division Detailed Report</h2><div class="modal-sub" id="groupModalSub">Click any Office Name for Line Chart</div></div><button onclick="closeModal('groupDetailModal')">✕ Close</button></div><div class="table-wrap" style="max-height:70vh;overflow-y:auto;"><table><thead id="groupModalHead"></thead><tbody id="groupModalBody"></tbody></table></div></div></div>
-  <div id="achieversModal" class="modal-backdrop"><div class="modal modal-analytics"><div class="modal-head"><div><h2 id="achieversModalTitle">100% Achievers</h2><div class="modal-sub" id="achieversModalSub">-</div></div><button onclick="closeModal('achieversModal')">✕ Close</button></div><div class="table-wrap" style="max-height:68vh;overflow-y:auto;"><table><thead><tr class="single-head" id="achieversHeadRow"></tr></thead><tbody id="achieversBody"></tbody></table></div></div></div>
+  <!-- MODALS -->
+  <div id="segmentInfoModal" class="modal-backdrop"><div class="modal"><div class="modal-head"><div><h2 id="segModalTitle">Segment Details</h2><div class="modal-sub" id="segModalSub">-</div></div><button onclick="closeModal('segmentInfoModal')">✕ Close</button></div><div id="segModalBody"></div></div></div>
+  <div id="groupDetailModal" class="modal-backdrop"><div class="modal modal-wide"><div class="modal-head"><div><h2 id="groupModalTitle">Division Detailed Report</h2><div class="modal-sub" id="groupModalSub">Click any Office Name for Line Chart</div></div><button onclick="closeModal('groupDetailModal')">✕ Close</button></div><div class="table-wrap" style="max-height:68vh;"><table><thead id="groupModalHead"></thead><tbody id="groupModalBody"></tbody></table></div></div></div>
+  <div id="achieversModal" class="modal-backdrop"><div class="modal modal-analytics"><div class="modal-head"><div><h2 id="achieversModalTitle">100% Achievers</h2><div class="modal-sub" id="achieversModalSub">-</div></div><button onclick="closeModal('achieversModal')">✕ Close</button></div><div class="table-wrap" style="max-height:66vh;"><table><thead><tr class="single-head" id="achieversHeadRow"></tr></thead><tbody id="achieversBody"></tbody></table></div></div></div>
   <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Line Chart</h2><div class="modal-sub" id="officeModalSub">-</div></div><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;"><div id="officeMetricPills" class="chart-pills"></div><div class="view-tabs"><button id="btnOfficeWeekly" class="tab-btn active" onclick="setOfficeChartMode('weekly')">Week-wise</button><button id="btnOfficeMonthly" class="tab-btn" onclick="setOfficeChartMode('monthly')">Month-wise</button></div></div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
   <div id="loginModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:340px;"><div class="modal-head"><h2>Admin Access</h2></div><div class="form-field"><label>Passcode</label><input type="password" id="passcodeInput" onkeydown="if(event.key==='Enter') submitLogin()"></div><div class="modal-footer"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-primary" onclick="submitLogin()">Unlock</button></div></div></div>
   <div id="snapshotModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:440px;"><div class="modal-head"><h2>Save / Update Weekly Snapshot</h2></div><div class="form-field"><label>Select Any Date in That Week</label><input type="date" id="snapDateInput" oninput="updateSnapshotPreview()"></div><div id="snapPreview" class="preview-box">Week Label: -</div><div class="modal-footer"><button onclick="closeModal('snapshotModal')">Cancel</button><button class="btn-primary" id="btnSaveSnap" onclick="submitSnapshot()">Save Weekly Record</button></div></div></div>
@@ -638,21 +695,21 @@
     };
 
     const PO_SCHEMA = [
-      { key:'m1', label:'Total Revenue', short:'Total Rev.', icon:'📈', isRupee:true },
-      { key:'m2', label:'Domestic Mails Revenue', short:'Domestic', icon:'✉️', isRupee:true },
-      { key:'m3', label:'Parcel Revenue', short:'Parcel', icon:'📦', isRupee:true },
-      { key:'m4', label:'International Mails', short:'International', icon:'🌐', isRupee:true },
-      { key:'m5', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', isRupee:false }
+      { key:'m1', label:'Total Revenue', short:'Total Rev.', icon:'📈', isRupee:true, unit:'revenue', logic:'Total operational revenue target across all postal and financial services.' },
+      { key:'m2', label:'Domestic Mails Revenue', short:'Domestic', icon:'✉️', isRupee:true, unit:'revenue', logic:'Revenue from domestic mail products (Speed Post, Registered Post, etc.).' },
+      { key:'m3', label:'Parcel Revenue', short:'Parcel', icon:'📦', isRupee:true, unit:'revenue', logic:'Revenue generated from domestic and business parcel bookings.' },
+      { key:'m4', label:'International Mails', short:'International', icon:'🌐', isRupee:true, unit:'revenue', logic:'Revenue from International Speed Post (EMS), Registered, and Parcel bookings.' },
+      { key:'m5', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', isRupee:false, unit:'accounts', logic:'Net addition in Post Office Savings Bank (POSB) accounts (New opened minus closed).' }
     ];
 
     const BO_SCHEMA = [
-      { key:'m1', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', connections:100, perConn:1, isRupee:false, rule:'1 A/c=1c', unit:'accounts' },
-      { key:'m2', label:'PLI Initial Premium', short:'PLI', icon:'🛡️', connections:100, perConn:500, isRupee:true, rule:'₹500=1c', unit:'premium' },
-      { key:'m3', label:'RPLI Initial Premium', short:'RPLI', icon:'🌾', connections:100, perConn:500, isRupee:true, rule:'₹500=1c', unit:'premium' },
-      { key:'m4', label:'PO Booking Revenue', short:'PO Booking', icon:'📮', connections:100, perConn:50, isRupee:true, rule:'₹50=1c', unit:'booking' },
-      { key:'m5', label:'IPPB GI Policy', short:'IPPB GI', icon:'🏥', connections:25, perConn:1, isRupee:false, rule:'1 Pol.=1c', unit:'policies' },
-      { key:'m6', label:'IPPB Premium Account', short:'IPPB Prem.', icon:'💳', connections:25, perConn:1, isRupee:false, rule:'1 A/c=1c', unit:'accounts' },
-      { key:'m7', label:'Aadhar/POSA/CELC Tran.', short:'Aadhar/CELC', icon:'🆔', connections:50, perConn:1, isRupee:false, rule:'1 Trn=1c', unit:'transactions' }
+      { key:'m1', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', connections:100, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 100 POSB Net Addition accounts per BO = 100 Connections. Formula: 1 Net Account Addition = 1 Connection.' },
+      { key:'m2', label:'PLI Initial Premium', short:'PLI', icon:'🛡️', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 PLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
+      { key:'m3', label:'RPLI Initial Premium', short:'RPLI', icon:'🌾', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 RPLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
+      { key:'m4', label:'PO Booking Revenue', short:'PO Booking', icon:'📮', connections:100, perConn:50, isRupee:true, unit:'booking', logic:'Target is Rs. 5,000 PO Booking Revenue per BO = 100 Connections. Formula: Every Rs. 50 received as Booking Revenue = 1 Connection (Amount ÷ 50).' },
+      { key:'m5', label:'IPPB GI Policy', short:'IPPB GI', icon:'🏥', connections:25, perConn:1, isRupee:false, unit:'policies', logic:'Target is 25 new IPPB GI Policies issued per BO = 25 Connections. Formula: 1 GI Policy Issued = 1 Connection.' },
+      { key:'m6', label:'IPPB Premium Account', short:'IPPB Prem.', icon:'💳', connections:25, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 25 new IPPB Premium Accounts opened per BO = 25 Connections. Formula: 1 Premium Account Opened = 1 Connection.' },
+      { key:'m7', label:'Aadhar/POSA/CELC Tran.', short:'Aadhar/CELC', icon:'🆔', connections:50, perConn:1, isRupee:false, unit:'transactions', logic:'Target is 50 Aadhar Seeding / POSA / CELC transactions per BO = 50 Connections. Formula: 1 Transaction = 1 Connection.' }
     ];
 
     const BO_TOTAL_TARGET_CONNECTIONS = 500;
@@ -669,6 +726,7 @@
     let officeChartMode='weekly', officeChartMetric='m1', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, count:false, conn:false, bomonitor:false, detail:false };
+    let slabCollapsedState = { s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
 
     const toBoConn = (v, s) => (v > 0 && s && s.perConn > 0) ? (v / s.perConn) : 0;
     const getBoSegmentConnections = (r, s) => toBoConn(r[s.key+'Ach']||0, s);
@@ -701,9 +759,16 @@
     const badge = p => `<span class="badge ${badgeClass(p)}">${p.toFixed(1)}%${p >= 100 ? ' ★' : ''}</span>`;
     const inlineValPct = (v, p, sg) => `${sg ? `<span class="${v>=0?'delta-pos':'delta-neg'}">${fmtSigned(v)}</span>` : `<strong>${fmt(v)}</strong>`}${starIf100(p)} <span class="badge ${badgeClass(p)}">(${p.toFixed(1)}%)</span>`;
     const inlineCountPct = (c, t) => { const p = pct(c, t); return `<strong>${c}</strong>${starIf100(p)} <span class="badge ${badgeClass(p)}">(${p.toFixed(1)}%)</span>`; };
-    const shineGradient = p => p < 25 ? 'linear-gradient(90deg,#991b1b,#ef4444,#dc2626)' : (p < 50 ? 'linear-gradient(90deg,#dc2626,#f97316,#fb923c)' : (p < 75 ? 'linear-gradient(90deg,#d97706,#f59e0b,#fde047)' : (p < 95 ? 'linear-gradient(90deg,#16a34a,#22c55e,#4ade80)' : 'linear-gradient(90deg,#059669,#10b981,#34d399,#fde047)')));
+    const glowBarClass = p => p >= 50 ? 'glow-green' : 'glow-red';
     const getOfficeAvgPct = (r, sc) => { let s=0,c=0; sc.forEach(x => { const t=r[x.key+'Tgt']||0; if (t>0) { s+=Math.min(200,((r[x.key+'Ach']||0)/t)*100); c++; } }); return c?s/c:0; };
     const getBucketAvgPct = (b, sc) => { let s=0,c=0; sc.forEach(x => { const t=b[x.key+'Tgt']||0; if (t>0) { s+=Math.min(200,((b[x.key+'Ach']||0)/t)*100); c++; } }); return c?s/c:0; };
+
+    function toggleSection(elId, btnId) {
+      const el = document.getElementById(elId), btn = document.getElementById(btnId);
+      if (!el) return;
+      const isHidden = el.classList.toggle('hidden');
+      if (btn) btn.textContent = isHidden ? '▸ Expand' : '▾ Collapse';
+    }
 
     function initPortal3DTilt() {
       document.querySelectorAll('.portal-card-3d').forEach(c => {
@@ -844,26 +909,99 @@
       return a;
     }
 
+    /* COMPACT KPI CARDS + INTERACTIVE WORK DONE / PENDING CARDS */
     function renderKpiCards(s, isR) {
       const sc = getSchema(), isBO = reportType==='BO', kEl = document.getElementById('kpiGrid'), dEl = document.getElementById('doneGrid'), pEl = document.getElementById('pendingGrid');
       kEl.classList.toggle('cols-7', isBO); dEl.classList.toggle('cols-7', isBO); pEl.classList.toggle('cols-7', isBO);
-      document.getElementById('doneStripTitle').textContent = isBO ? '✅ Work Done — Segment Achievement (Amount & Connections)' : '✅ Work Done — Segment-wise Achievement';
-      document.getElementById('pendStripTitle').textContent = isBO ? '⏳ Work Pending — Remaining Balance (Amount & Connections)' : '⏳ Work Pending — Remaining Balance to Target';
+      document.getElementById('doneStripTitle').textContent = isBO ? '✅ Work Done — Segment Achievement (Click any card for details & logic)' : '✅ Work Done — Segment-wise Achievement (Click for details)';
+      document.getElementById('pendStripTitle').textContent = isBO ? '⏳ Work Pending — Remaining Balance (Click any card for details & logic)' : '⏳ Work Pending — Remaining Balance (Click for details)';
       let kH='', dH='', pH='';
       sc.forEach(seg => {
         const tgt=s[seg.key+'Tgt'], ach=s[seg.key+'Ach'], gain=s[seg.key+'Gain'], p=pct(ach,tgt), is100=p>=100, pend=Math.max(0,tgt-ach), pendP=Math.max(0,100-p);
         const tC=isBO?toBoConn(tgt,seg):0, aC=isBO?toBoConn(isR?gain:ach,seg):0, pC=isBO?toBoConn(pend,seg):0;
-        const valHtml = (isR?fmtSigned(gain):p.toFixed(1)+'%') + (is100?'<span class="star-100">★</span>':'');
-        const dualBox = isBO
-          ? `<div class="kpi-dual"><div class="kpi-dual-row"><span class="kpi-dual-lbl">Ach.</span><span class="kpi-dual-val">${fmtUnitVal(isR?gain:ach,seg)}</span><span class="kpi-dual-conn">(${fmtConn(aC)} conn.)</span></div><div class="kpi-dual-row"><span class="kpi-dual-lbl">Tgt.</span><span class="kpi-dual-val">${fmtUnitVal(tgt,seg)}</span><span class="kpi-dual-conn">(${fmtConn(tC)} conn.)</span></div></div>`
-          : `<div class="kpi-sub">${is100?'Target Met ★':'100% Achievers →'}</div>`;
-        kH += `<div class="kpi-card ${is100?'kpi-achieved':''}" onclick="openAchieversModal('${seg.key}','${esc(seg.label)} — 100% Achievers')"><div class="kpi-top"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-icon-mini">${seg.icon}</span></div>${isBO?`<span class="kpi-conn-mini">${seg.connections}c/BO • ${esc(seg.rule)}</span>`:''}<div class="kpi-value">${valHtml}</div>${dualBox}</div>`;
-        dH += `<div class="mini-stat-card done-card"><div class="ms-head"><span class="ms-name">${esc(seg.short)}</span><span>✅</span></div><div class="ms-val">${fmtVal(isR?gain:ach,seg)}</div>${isBO?`<span class="ms-conn-pill">${fmtConn(aC)} / ${fmtConn(tC)} conn.</span>`:''}<div class="shine-track sm"><div class="shine-fill" style="width:${Math.min(100,p).toFixed(1)}%;background:${shineGradient(p)};"></div></div><div class="ms-sub"><span>Tgt: ${fmtVal(tgt,seg)}</span><strong>${p.toFixed(1)}%</strong></div></div>`;
+
+        if (isBO) {
+          // BOs: Small % beside parameter name, NO formula text, Connections as primary figure
+          kH += `<div class="kpi-card ${is100?'kpi-achieved':''}" onclick="openAchieversModal('${seg.key}','${esc(seg.label)} — 100% Achievers')" title="Click to view 100% achievers">
+            <div class="kpi-top">
+              <div class="kpi-title-row"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-pct-sm">${p.toFixed(1)}%${is100?' ★':''}</span></div>
+              <span class="kpi-icon-mini">${seg.icon}</span>
+            </div>
+            <div class="kpi-value">${fmtConn(aC)} conn.${is100?'<span class="star-100">★</span>':''}</div>
+            <div class="kpi-dual">
+              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><strong>${fmtConn(tC)} conn.</strong></div>
+              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Ach:</span><span>${fmtUnitVal(isR?gain:ach,seg)}</span></div>
+              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><span>${fmtUnitVal(tgt,seg)}</span></div>
+            </div>
+          </div>`;
+        } else {
+          const valHtml = (isR?fmtSigned(gain):p.toFixed(1)+'%') + (is100?'<span class="star-100">★</span>':'');
+          kH += `<div class="kpi-card ${is100?'kpi-achieved':''}" onclick="openAchieversModal('${seg.key}','${esc(seg.label)} — 100% Achievers')"><div class="kpi-top"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-icon-mini">${seg.icon}</span></div><div class="kpi-value">${valHtml}</div><div class="kpi-sub">${is100?'Target Met ★':'100% Achievers →'}</div></div>`;
+        }
+
+        // Work Done Card (Interactive -> Logic Modal)
+        dH += `<div class="mini-stat-card done-card" onclick="openSegmentInfoModal('${seg.key}','done')" title="Click for Target/Achieved breakdown & conversion logic">
+          <div class="ms-head"><span class="ms-name">${esc(seg.short)}</span><span>✅</span></div>
+          <div class="ms-val">${isBO ? fmtConn(aC)+' conn.' : fmtVal(isR?gain:ach,seg)}</div>
+          ${isBO ? `<span class="ms-conn-pill">${fmtUnitVal(isR?gain:ach,seg)}</span>` : ''}
+          <div class="glow-track sm"><div class="glow-fill glow-green" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div>
+          <div class="ms-sub"><span>${isBO ? 'Tgt: '+fmtConn(tC)+'c' : 'Tgt: '+fmtVal(tgt,seg)}</span><strong>${p.toFixed(1)}%</strong></div>
+        </div>`;
+
+        // Work Pending Card (Interactive -> Logic Modal)
         const clr = pend<=0 && tgt>0;
-        pH += `<div class="mini-stat-card ${clr?'pend-cleared':'pend-card'}"><div class="ms-head"><span class="ms-name">${esc(seg.short)}</span><span>${clr?'🌟':'⏳'}</span></div><div class="ms-val">${clr?'0 (Done ★)':fmtVal(pend,seg)}</div>${isBO?`<span class="ms-conn-pill">${clr?'0 conn. left ★':fmtConn(pC)+' conn. left'}</span>`:''}<div class="shine-track sm"><div class="shine-fill" style="width:${clr?100:Math.min(100,pendP).toFixed(1)}%;background:${clr?'linear-gradient(90deg,#16a34a,#4ade80)':'linear-gradient(90deg,#f59e0b,#ef4444,#b91c1c)'};"></div></div><div class="ms-sub"><span>${clr?'Target Achieved':'Pending Gap'}</span><strong>${clr?'100% ★':pendP.toFixed(1)+'% left'}</strong></div></div>`;
+        pH += `<div class="mini-stat-card ${clr?'pend-cleared':'pend-card'}" onclick="openSegmentInfoModal('${seg.key}','pending')" title="Click for Pending breakdown & conversion logic">
+          <div class="ms-head"><span class="ms-name">${esc(seg.short)}</span><span>${clr?'🌟':'⏳'}</span></div>
+          <div class="ms-val">${clr ? '0 (Done ★)' : (isBO ? fmtConn(pC)+' conn.' : fmtVal(pend,seg))}</div>
+          ${isBO ? `<span class="ms-conn-pill">${clr ? '0 pending ★' : fmtUnitVal(pend,seg)}</span>` : ''}
+          <div class="glow-track sm"><div class="glow-fill ${clr?'glow-green':'glow-red'}" style="width:${clr?100:Math.min(100,pendP).toFixed(1)}%;"></div></div>
+          <div class="ms-sub"><span>${clr?'Target Met':'Pending Gap'}</span><strong>${clr?'100% ★':pendP.toFixed(1)+'% left'}</strong></div>
+        </div>`;
       });
       kEl.innerHTML=kH; dEl.innerHTML=dH; pEl.innerHTML=pH;
       document.getElementById('footerAnubandhNote').textContent = isBO ? `= 500 Connections (≥100% in All ${sc.length} Categories)` : `= ≥100% in All ${sc.length} Segments`;
+    }
+
+    /* WORK DONE / PENDING INTERACTIVE LOGIC MODAL */
+    function openSegmentInfoModal(segKey, focusType) {
+      if (!cachedRenderCtx) return;
+      const sc = getSchema(), seg = sc.find(x => x.key===segKey); if (!seg) return;
+      const isBO = reportType==='BO', s = cachedRenderCtx.s, isR = cachedRenderCtx.isR;
+      const tgt = s[seg.key+'Tgt'], ach = isR ? s[seg.key+'Gain'] : s[seg.key+'Ach'], pend = Math.max(0, tgt - ach), p = pct(s[seg.key+'Ach'], tgt);
+      const tC = isBO ? toBoConn(tgt, seg) : 0, aC = isBO ? toBoConn(ach, seg) : 0, pC = isBO ? toBoConn(pend, seg) : 0;
+
+      document.getElementById('segModalTitle').textContent = `${seg.icon} ${seg.label} — ${focusType==='done'?'Work Done':'Work Pending'} Details`;
+      document.getElementById('segModalSub').textContent = `Scope: ${currentScopeText} (${s.pos} Offices) • Overall Achievement: ${p.toFixed(1)}%`;
+
+      document.getElementById('segModalBody').innerHTML = `
+        <div class="logic-grid">
+          <div class="logic-box lb-tgt">
+            <div class="logic-lbl">🎯 Target</div>
+            <div class="logic-big">${isBO ? fmtConn(tC)+' Connections' : fmtUnitVal(tgt, seg)}</div>
+            ${isBO ? `<div class="logic-sub">${fmtUnitVal(tgt, seg)}</div>` : ''}
+          </div>
+          <div class="logic-box lb-ach">
+            <div class="logic-lbl">✅ Achieved</div>
+            <div class="logic-big">${isBO ? fmtConn(aC)+' Connections' : fmtUnitVal(ach, seg)}</div>
+            ${isBO ? `<div class="logic-sub">${fmtUnitVal(ach, seg)}</div>` : ''}
+          </div>
+          <div class="logic-box lb-pend">
+            <div class="logic-lbl">⏳ Pending Balance</div>
+            <div class="logic-big">${pend<=0 ? '0 (Completed ★)' : (isBO ? fmtConn(pC)+' Connections' : fmtUnitVal(pend, seg))}</div>
+            ${isBO ? `<div class="logic-sub">${pend<=0 ? 'Target Achieved' : fmtUnitVal(pend, seg)}</div>` : ''}
+          </div>
+        </div>
+        <div class="glow-track lg" style="margin-bottom:12px;"><div class="glow-fill ${p>=100?'glow-green':(focusType==='pending'?'glow-red':'glow-green')}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div>
+        <div class="logic-formula">
+          <strong>📘 ${isBO ? 'Connection Calculation Logic' : 'Segment Parameter Definition'}:</strong><br>
+          ${esc(seg.logic)}
+          ${isBO ? `<br><br><strong>Anubandh BO Criteria:</strong> A BO must achieve <strong>500 total connections</strong> across all 7 categories (100 POSB + 100 PLI + 100 RPLI + 100 PO Booking + 25 IPPB GI + 25 IPPB Premium + 50 Aadhar/POSA/CELC).` : ''}
+        </div>
+        <div class="modal-footer">
+          <button class="btn-navy" onclick="closeModal('segmentInfoModal'); openAchieversModal('${seg.key}','${esc(seg.label)} — 100% Achievers')">View 100% Achiever Offices →</button>
+          <button onclick="closeModal('segmentInfoModal')">Close</button>
+        </div>`;
+      document.getElementById('segmentInfoModal').classList.add('open');
     }
 
     function renderActiveTab() {
@@ -908,6 +1046,7 @@
       requestAnimationFrame(() => renderMainLineChart());
     }
 
+    /* BO SLAB MONITORING REPORT (EXPAND/COLLAPSE PER CATEGORY + 10-ROW SCROLL) */
     function openBoMonitorForGroup(groupName, isSub) {
       if (!isSub) { const cD = canonicalDiv(groupName); if (DIV_SUBDIV_MAP[cD]) { document.getElementById('fScope').value=cD; syncFilterState(); document.getElementById('fSubDivision').value=''; } }
       else {
@@ -919,7 +1058,13 @@
       renderAll(); switchTab('bomonitor');
       document.getElementById('viewBoMonitor').scrollIntoView({ behavior:'smooth', block:'start' });
     }
-    function setBoMonitorSlab(k) { activeBoMonitorSlab = k; renderBoMonitorReport(currentFilteredData); }
+    function setBoMonitorSlab(k) {
+      activeBoMonitorSlab = k;
+      if (k !== 'all') slabCollapsedState[k] = false;
+      renderBoMonitorReport(currentFilteredData);
+    }
+    function toggleSlabBlock(k) { slabCollapsedState[k] = !slabCollapsedState[k]; renderBoMonitorReport(currentFilteredData); }
+    function setAllSlabsCollapsed(state) { CONN_SLABS.forEach(sl => slabCollapsedState[sl.key] = state); renderBoMonitorReport(currentFilteredData); }
 
     function renderBoMonitorReport(data) {
       const list = (data||[]).map(r => ({ ...r, totalConn:getBoTotalConnections(r) })), total = list.length, groups = {};
@@ -933,12 +1078,12 @@
 
       const slabsToShow = activeBoMonitorSlab==='all' ? CONN_SLABS : CONN_SLABS.filter(sl => sl.key===activeBoMonitorSlab);
       document.getElementById('boMonitorSections').innerHTML = slabsToShow.map(sl => {
-        const rows = groups[sl.key];
-        const bodyHtml = rows.length ? rows.map((r, i) => {
+        const rows = groups[sl.key], isCol = Boolean(slabCollapsedState[sl.key]);
+        const bodyHtml = isCol ? '' : (rows.length ? rows.map((r, i) => {
           const cp = Math.min(100, (r.totalConn/BO_TOTAL_TARGET_CONNECTIONS)*100);
-          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:130px;"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.totalConn>=500?' <span class="star-100">★</span>':''}</div><div class="shine-track sm" style="margin-top:3px;"><div class="shine-fill" style="width:${cp.toFixed(1)}%;background:${shineGradient(cp)};"></div></div></td></tr>`;
-        }).join('') : `<tr><td colspan="${BO_SCHEMA.length+4}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(sl.label)} connections category.</td></tr>`;
-        return `<div class="slab-group-block"><div class="slab-group-head sg-${sl.key}"><span>📌 ${esc(sl.label)} Connections Category</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.connections}c)</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:130px;"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.totalConn>=500?' <span class="star-100">★</span>':''}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td></tr>`;
+        }).join('') : `<tr><td colspan="${BO_SCHEMA.length+4}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(sl.label)} connections category.</td></tr>`);
+        return `<div class="slab-group-block"><div class="slab-group-head sg-${sl.key}" onclick="toggleSlabBlock('${sl.key}')"><span>📌 ${esc(sl.label)} Connections Category</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%) <span class="slab-chevron">${isCol?'▸ Expand':'▾ Collapse'}</span></span></div>${isCol ? '' : `<div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.connections}c)</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div>`}</div>`;
       }).join('');
     }
 
@@ -948,8 +1093,8 @@
       try { const canvas = await html2canvas(document.getElementById('boMonitorCaptureArea'), { scale:2, useCORS:true, backgroundColor:isDarkMode()?'#0f172a':'#ffffff', ignoreElements:el => el.classList && el.classList.contains('no-print') }); downloadCanvasPng(canvas, `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Slab Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       btn.disabled=false; btn.textContent=orig;
     }
-    function downloadBoMonitorExcel() { const c = document.getElementById('boMonitorSections').innerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:#1e3a8a;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+html], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
-    function downloadBoMonitorPDF() { const cards = document.getElementById('boMonitorCards').outerHTML, c = document.getElementById('boMonitorSections').innerHTML, w = window.open('','_blank'); if (!w) return alert('Allow pop-ups.'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BO Slab Monitor</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:#1e3a8a;margin:0 0 6px;}.slab-cards-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px;}.slab-sum-card{border:1px solid #cbd5e1;border-top:3px solid #1e3a8a;border-radius:6px;padding:6px;text-align:center;}.slab-sum-num{font-size:16px;font-weight:bold;}.slab-group-head{background:#1e3a8a;color:#fff;padding:6px 10px;font-weight:bold;margin-top:10px;-webkit-print-color-adjust:exact;}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:10px;}th,td{border:1px solid #cbd5e1;padding:3px 5px;}thead th{background:#334155;color:#fff;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;}a{color:#111;text-decoration:none;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2>${cards}${c}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`); w.document.close(); }
+    function downloadBoMonitorExcel() { setAllSlabsCollapsed(false); const c = document.getElementById('boMonitorSections').innerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:#1e3a8a;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+html], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
+    function downloadBoMonitorPDF() { setAllSlabsCollapsed(false); const cards = document.getElementById('boMonitorCards').outerHTML, c = document.getElementById('boMonitorSections').innerHTML, w = window.open('','_blank'); if (!w) return alert('Allow pop-ups.'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BO Slab Monitor</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:#1e3a8a;margin:0 0 6px;}.slab-cards-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:10px;}.slab-sum-card{border:1px solid #cbd5e1;border-top:3px solid #1e3a8a;border-radius:6px;padding:6px;text-align:center;}.slab-sum-num{font-size:16px;font-weight:bold;}.slab-group-head{background:#1e3a8a;color:#fff;padding:6px 10px;font-weight:bold;margin-top:10px;-webkit-print-color-adjust:exact;}table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:10px;}th,td{border:1px solid #cbd5e1;padding:3px 5px;}thead th{background:#334155;color:#fff;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;}a{color:#111;text-decoration:none;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2>${cards}${c}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`); w.document.close(); }
 
     function renderLeaderboard(data) {
       const sc = getSchema(), selD = getSelectedDiv();
@@ -965,7 +1110,7 @@
       const buildRows = (obj, isSub) => Object.keys(obj).map(k => ({ name:k, meta:isSub?`${(obj[k].parentDiv||'').replace(/\s*Division$/i,'')} • ${obj[k].pos} Off. • ★${obj[k].anubandh}`:`${obj[k].pos} Off. • ★${obj[k].anubandh} Anubandh`, score:scoreOf(obj[k]) })).sort((a,b) => b.score-a.score || a.name.localeCompare(b.name)).map((it,i) => {
         const r=i+1, rC=r<=3?'r'+r:'', rowC=r<=3?'rank-top-'+r:'', dn=isSub?it.name.replace(/\s*Sub Division$/i,''):it.name.replace(/\s*Division$/i,'');
         const fn = reportType==='BO' ? `openBoMonitorForGroup('${esc(it.name)}',${isSub})` : `openGroupDetailModal('${esc(it.name)}',${isSub})`;
-        return `<div class="lb-row ${rowC}" onclick="${fn}"><div class="lb-rank-badge ${rC}">${r<=3?['🥇','🥈','🥉'][r-1]:r}</div><div class="lb-name-wrap"><div class="lb-name">${esc(dn)}</div><div class="lb-meta">${esc(it.meta)}</div></div><div class="lb-bar-cell"><div class="shine-track lg"><div class="shine-fill" style="width:${Math.max(2,Math.min(100,it.score)).toFixed(1)}%;background:${shineGradient(it.score)};"></div></div></div><div class="lb-score-cell">${badge(it.score)}</div></div>`;
+        return `<div class="lb-row ${rowC}" onclick="${fn}"><div class="lb-rank-badge ${rC}">${r<=3?['🥇','🥈','🥉'][r-1]:r}</div><div class="lb-name-wrap"><div class="lb-name">${esc(dn)}</div><div class="lb-meta">${esc(it.meta)}</div></div><div class="lb-bar-cell"><div class="glow-track lg"><div class="glow-fill ${glowBarClass(it.score)}" style="width:${Math.max(2,Math.min(100,it.score)).toFixed(1)}%;"></div></div></div><div class="lb-score-cell">${badge(it.score)}</div></div>`;
       }).join('');
       document.getElementById('divLbCount').textContent = `${Object.keys(divMap).length} Divisions`;
       document.getElementById('subLbCount').textContent = `${Object.keys(subMap).length} Sub-Divisions • Scroll ↕`;
@@ -1118,7 +1263,7 @@
         const [k,id]=offVal.split('::'), isBO=k==='BO', rec=(isBO?boLiveRecords:poLiveRecords).find(r=>r.officeId===id);
         if (!rec) { cv.innerHTML='<div style="padding:20px;text-align:center;">No data</div>'; return; }
         const sc=isBO?BO_SCHEMA:PO_SCHEMA, met=sc.filter(s=>isSegmentAchieved(rec,s.key)).length, isAnu=met===sc.length;
-        cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • Office Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':''}</div><div class="pc-banner-sub">${esc(rec.division)} → ${esc(rec.subDivision)} • ${dateStr}</div></div><div class="pc-office-pills"><div class="pc-count-box"><div class="pc-count-num">${met}/${sc.length}</div><div class="pc-count-lbl">Met</div></div>${isBO?`<div class="pc-count-box"><div class="pc-count-num">${getBoTotalConnections(rec).toFixed(0)}</div><div class="pc-count-lbl">Conn/500</div></div>`:''}</div></div><div class="pc-body"><div class="pc-metric-grid">${sc.map(s=>{const t=rec[s.key+'Tgt']||0,a=rec[s.key+'Ach']||0,p=pct(a,t);return `<div class="pc-metric-tile"><div class="pc-mt-top"><span class="pc-mt-name">${s.icon} ${esc(s.label)}</span>${badge(p)}</div><div class="shine-track"><div class="shine-fill" style="width:${Math.min(100,p).toFixed(1)}%;background:${shineGradient(p)};"></div></div><div class="pc-mt-foot"><span>Ach: <strong>${fmtVal(a,s)}</strong></span><span>Tgt: ${fmtVal(t,s)}</span></div></div>`;}).join('')}</div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer</span><span>${dateStr}</span></div>`;
+        cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • Office Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':''}</div><div class="pc-banner-sub">${esc(rec.division)} → ${esc(rec.subDivision)} • ${dateStr}</div></div><div class="pc-office-pills"><div class="pc-count-box"><div class="pc-count-num">${met}/${sc.length}</div><div class="pc-count-lbl">Met</div></div>${isBO?`<div class="pc-count-box"><div class="pc-count-num">${getBoTotalConnections(rec).toFixed(0)}</div><div class="pc-count-lbl">Conn/500</div></div>`:''}</div></div><div class="pc-body"><div class="pc-metric-grid">${sc.map(s=>{const t=rec[s.key+'Tgt']||0,a=rec[s.key+'Ach']||0,p=pct(a,t);return `<div class="pc-metric-tile"><div class="pc-mt-top"><span class="pc-mt-name">${s.icon} ${esc(s.label)}</span>${badge(p)}</div><div class="glow-track"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div><div class="pc-mt-foot"><span>Ach: <strong>${fmtVal(a,s)}</strong></span><span>Tgt: ${fmtVal(t,s)}</span></div></div>`;}).join('')}</div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer</span><span>${dateStr}</span></div>`;
         return;
       }
       const m = r => normDiv(r.division)===normDiv(div) && (!sub || normSub(r.subDivision)===normSub(sub));
