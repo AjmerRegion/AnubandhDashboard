@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- v8-BO-TD-Sync -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,9 +171,9 @@
 
     /* KPI & Work Done/Pending Cards */
     .kpi-grid, .seg-strip-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:10px; }
-    .kpi-grid.cols-7, .seg-strip-grid.cols-7 { grid-template-columns:repeat(7,1fr); gap:7px; }
-    @media (max-width:1180px) { .kpi-grid.cols-7, .seg-strip-grid.cols-7 { grid-template-columns:repeat(4,1fr); } }
-    @media (max-width:820px) { .kpi-grid, .kpi-grid.cols-7, .seg-strip-grid, .seg-strip-grid.cols-7 { grid-template-columns:repeat(2,1fr); } }
+    .kpi-grid.cols-8, .seg-strip-grid.cols-8 { grid-template-columns:repeat(8,1fr); gap:6px; }
+    @media (max-width:1280px) { .kpi-grid.cols-8, .seg-strip-grid.cols-8 { grid-template-columns:repeat(4,1fr); } }
+    @media (max-width:820px) { .kpi-grid, .kpi-grid.cols-8, .seg-strip-grid, .seg-strip-grid.cols-8 { grid-template-columns:repeat(2,1fr); } }
     .kpi-card { border-radius:10px; padding:8px 9px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:3px; background:linear-gradient(155deg,#fff5f5,#fee2e2); border:1.5px solid #fca5a5; border-top:3.5px solid #dc2626; }
     body.dark-mode .kpi-card { background:linear-gradient(155deg,#2f1315,#451417); border-color:#991b1b; }
     .kpi-card.kpi-achieved { background:linear-gradient(155deg,#f0fdf4,#dcfce7); border:1.5px solid #86efac; border-top:3.5px solid #16a34a; }
@@ -703,13 +704,14 @@
     ];
 
     const BO_SCHEMA = [
-      { key:'m1', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', connections:100, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 100 POSB Net Addition accounts per BO = 100 Connections. Formula: 1 Net Account Addition = 1 Connection.' },
-      { key:'m2', label:'PLI Initial Premium', short:'PLI', icon:'🛡️', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 PLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
-      { key:'m3', label:'RPLI Initial Premium', short:'RPLI', icon:'🌾', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 RPLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
-      { key:'m4', label:'PO Booking Revenue', short:'PO Booking', icon:'📮', connections:100, perConn:50, isRupee:true, unit:'booking', logic:'Target is Rs. 5,000 PO Booking Revenue per BO = 100 Connections. Formula: Every Rs. 50 received as Booking Revenue = 1 Connection (Amount ÷ 50).' },
-      { key:'m5', label:'IPPB GI Policy', short:'IPPB GI', icon:'🏥', connections:25, perConn:1, isRupee:false, unit:'policies', logic:'Target is 25 new IPPB GI Policies issued per BO = 25 Connections. Formula: 1 GI Policy Issued = 1 Connection.' },
-      { key:'m6', label:'IPPB Premium Account', short:'IPPB Prem.', icon:'💳', connections:25, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 25 new IPPB Premium Accounts opened per BO = 25 Connections. Formula: 1 Premium Account Opened = 1 Connection.' },
-      { key:'m7', label:'Aadhar/POSA/CELC Tran.', short:'Aadhar/CELC', icon:'🆔', connections:50, perConn:1, isRupee:false, unit:'transactions', logic:'Target is 50 Aadhar Seeding / POSA / CELC transactions per BO = 50 Connections. Formula: 1 Transaction = 1 Connection.' }
+      { key:'m1', label:'POSB Net Addition', short:'POSB Net', icon:'🏦', connections:50, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 50 POSB Net Addition accounts per BO = 50 Connections (combined with 50 TD Net Addition accounts = 100 POSB+TD Connections). Formula: 1 Net Account Addition = 1 Connection. Both POSB (50) and TD (50) targets must be met for Anubandh badge.' },
+      { key:'m2', label:'TD Net Addition', short:'TD Net', icon:'💰', connections:50, perConn:1, isRupee:false, unit:'accounts', logic:'TD (Term Deposit) is a POSB account category. Target is 50 TD Net Addition accounts per BO = 50 Connections (combined with 50 POSB Net Addition accounts = 100 POSB+TD Connections). Formula: 1 TD Net Addition = 1 Connection. Both POSB (50) and TD (50) targets must be met for Anubandh badge.' },
+      { key:'m3', label:'PLI Initial Premium', short:'PLI', icon:'🛡️', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 PLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
+      { key:'m4', label:'RPLI Initial Premium', short:'RPLI', icon:'🌾', connections:100, perConn:500, isRupee:true, unit:'premium', logic:'Target is Rs. 50,000 RPLI Initial Premium per BO = 100 Connections. Formula: Every Rs. 500 deposited as Initial Premium = 1 Connection (Amount ÷ 500).' },
+      { key:'m5', label:'PO Booking Revenue', short:'PO Booking', icon:'📮', connections:100, perConn:50, isRupee:true, unit:'booking', logic:'Target is Rs. 5,000 PO Booking Revenue per BO = 100 Connections. Formula: Every Rs. 50 received as Booking Revenue = 1 Connection (Amount ÷ 50).' },
+      { key:'m6', label:'IPPB GI Policy', short:'IPPB GI', icon:'🏥', connections:25, perConn:1, isRupee:false, unit:'policies', logic:'Target is 25 new IPPB GI Policies issued per BO = 25 Connections. Formula: 1 GI Policy Issued = 1 Connection.' },
+      { key:'m7', label:'IPPB Premium Account', short:'IPPB Prem.', icon:'💳', connections:25, perConn:1, isRupee:false, unit:'accounts', logic:'Target is 25 new IPPB Premium Accounts opened per BO = 25 Connections. Formula: 1 Premium Account Opened = 1 Connection.' },
+      { key:'m8', label:'Aadhar/POSA/CELC Tran.', short:'Aadhar/CELC', icon:'🆔', connections:50, perConn:1, isRupee:false, unit:'transactions', logic:'Target is 50 Aadhar Seeding / POSA / CELC transactions per BO = 50 Connections. Formula: 1 Transaction = 1 Connection.' }
     ];
 
     const BO_TOTAL_TARGET_CONNECTIONS = 500;
@@ -868,7 +870,7 @@
       google.script.run.withSuccessHandler(res => {
         isPolling = false;
         const poSum = (res.poRecords||[]).reduce((a,r) => a + (r.m1Ach||0), 0);
-        const boSum = (res.boRecords||[]).reduce((a,r) => a + (r.m1Ach||0) + (r.m4Ach||0), 0);
+        const boSum = (res.boRecords||[]).reduce((a,r) => a + (r.m1Ach||0) + (r.m2Ach||0) + (r.m5Ach||0) + (r.m8Ach||0), 0);
         const fp = `${(res.poRecords||[]).length}|${poSum}|${(res.boRecords||[]).length}|${boSum}|${(res.poWeeks||[]).length}|${(res.boWeeks||[]).length}`;
         if (fp !== lastDataFingerprint || isManual || !lastDataFingerprint) {
           lastDataFingerprint = fp;
@@ -912,7 +914,7 @@
     /* COMPACT KPI CARDS + INTERACTIVE WORK DONE / PENDING CARDS */
     function renderKpiCards(s, isR) {
       const sc = getSchema(), isBO = reportType==='BO', kEl = document.getElementById('kpiGrid'), dEl = document.getElementById('doneGrid'), pEl = document.getElementById('pendingGrid');
-      kEl.classList.toggle('cols-7', isBO); dEl.classList.toggle('cols-7', isBO); pEl.classList.toggle('cols-7', isBO);
+      kEl.classList.toggle('cols-8', isBO); dEl.classList.toggle('cols-8', isBO); pEl.classList.toggle('cols-8', isBO);
       document.getElementById('doneStripTitle').textContent = isBO ? '✅ Work Done — Segment Achievement (Click any card for details & logic)' : '✅ Work Done — Segment-wise Achievement (Click for details)';
       document.getElementById('pendStripTitle').textContent = isBO ? '⏳ Work Pending — Remaining Balance (Click any card for details & logic)' : '⏳ Work Pending — Remaining Balance (Click for details)';
       let kH='', dH='', pH='';
@@ -995,7 +997,8 @@
         <div class="logic-formula">
           <strong>📘 ${isBO ? 'Connection Calculation Logic' : 'Segment Parameter Definition'}:</strong><br>
           ${esc(seg.logic)}
-          ${isBO ? `<br><br><strong>Anubandh BO Criteria:</strong> A BO must achieve <strong>500 total connections</strong> across all 7 categories (100 POSB + 100 PLI + 100 RPLI + 100 PO Booking + 25 IPPB GI + 25 IPPB Premium + 50 Aadhar/POSA/CELC).` : ''}
+          ${isBO && (seg.key==='m1' || seg.key==='m2') ? `<br><br><strong>Combined POSB + TD Connections:</strong> Achieved <strong>${fmtConn(toBoConn(isR?s.m1Gain:s.m1Ach, BO_SCHEMA[0]) + toBoConn(isR?s.m2Gain:s.m2Ach, BO_SCHEMA[1]))}</strong> / Target <strong>${fmtConn(toBoConn(s.m1Tgt, BO_SCHEMA[0]) + toBoConn(s.m2Tgt, BO_SCHEMA[1]))} Connections</strong> (50 POSB + 50 TD = 100 combined connections per BO).` : ''}
+          ${isBO ? `<br><br><strong>Anubandh BO Criteria:</strong> A BO must achieve <strong>500 total connections</strong> across all 8 categories (100 Combined POSB+TD [50 POSB + 50 TD] + 100 PLI + 100 RPLI + 100 PO Booking + 25 IPPB GI + 25 IPPB Premium + 50 Aadhar/POSA/CELC).` : ''}
         </div>
         <div class="modal-footer">
           <button class="btn-navy" onclick="closeModal('segmentInfoModal'); openAchieversModal('${seg.key}','${esc(seg.label)} — 100% Achievers')">View 100% Achiever Offices →</button>
@@ -1203,7 +1206,7 @@
       document.getElementById('achieversModalTitle').textContent = `${grp==='__ALL__'?currentScopeText:grp} — ${mLbl} (${list.length} Offices)`;
       document.getElementById('achieversModalSub').textContent = 'Click any Office Name for Line Chart';
       document.getElementById('achieversHeadRow').innerHTML = isAll ? `<th class="center">#</th><th>PO Name</th><th>Division</th><th>Sub Division</th>${sc.map(s=>`<th class="num">${esc(s.short)} %</th>`).join('')}<th class="center">Completed In</th>` : `<th class="center">#</th><th>PO Name</th><th>Division</th><th>Sub Division</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">% Ach.</th><th class="center">Completed In</th>`;
-      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => isAll ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${sc.map(s=>`<td class="num">${badge(pct(r[s.key+'Ach']||0,r[s.key+'Tgt']||0))}</td>`).join('')}<td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>` : `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td class="num">${fmt(r.mT)}</td><td class="num"><strong>${fmt(r.mA)}</strong>★</td><td class="num">${badge(r.mP)}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`).join('') : `<tr><td colspan="10" class="center" style="padding:18px;color:var(--muted);">No offices found.</td></tr>`;
+      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => isAll ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${sc.map(s=>`<td class="num">${badge(pct(r[s.key+'Ach']||0,r[s.key+'Tgt']||0))}</td>`).join('')}<td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>` : `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td class="num">${fmt(r.mT)}</td><td class="num"><strong>${fmt(r.mA)}</strong>★</td><td class="num">${badge(r.mP)}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`).join('') : `<tr><td colspan="13" class="center" style="padding:18px;color:var(--muted);">No offices found.</td></tr>`;
       document.getElementById('achieversModal').classList.add('open');
     }
 
@@ -1222,7 +1225,7 @@
       const list = currentFilteredData.filter(r => (g==='__ALL__' || (isS?normSub(r.subDivision)===normSub(g):normDiv(r.division)===normDiv(g))) && sl.test(getBoTotalConnections(r))).map(r => ({...r, tc:getBoTotalConnections(r)})).sort((a,b) => b.tc-a.tc);
       document.getElementById('achieversModalTitle').textContent = `${g==='__ALL__'?currentScopeText:g} — ${sl.label} Connections (${list.length} BOs)`;
       document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub Division</th>${BO_SCHEMA.map(s=>`<th class="num">${esc(s.short)} (${s.connections}c)</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th>`;
-      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="12" class="center">No BOs found.</td></tr>`;
+      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="13" class="center">No BOs found.</td></tr>`;
       document.getElementById('achieversModal').classList.add('open');
     }
 
@@ -1234,12 +1237,12 @@
       const sc=getSchema(), isBO=reportType==='BO';
       return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${sc.map(s => { const t=r[s.key+'Tgt']||0, a=r[s.key+'Ach']||0, g=r[s.key+'Gain']||0, p=pct(a,t); return isR ? `<td class="num"><span class="${g>=0?'delta-pos':'delta-neg'}">${fmtSigned(g)}</span></td><td class="num">${fmt(a)}</td><td class="num">${badge(p)}</td>` : `<td class="num">${fmt(t)}</td><td class="num">${fmt(a)}</td><td class="num">${badge(p)}</td>`; }).join('')}${isBO?`<td class="num anubandh-col-cell">${fmtConn(getBoTotalConnections(r))}</td>`:''}${incA?`<td class="center admin-col"><button class="btn-edit" onclick="openRecordModal('${esc(r.officeId)}')">Edit</button> <button class="btn-danger" onclick="deleteRec('${esc(r.officeId)}','${esc(r.poName)}')">Del</button></td>`:''}</tr>`;
     }
-    function renderDetail(data, isR) { const sA = isAdmin && !isR; document.getElementById('detailHead').innerHTML = buildDetailedTableHeader(isR, sA); document.getElementById('detailBody').innerHTML = data.length ? data.map(r => buildDetailRowHtml(r, isR, sA)).join('') : `<tr><td colspan="25" class="center">No records found.</td></tr>`; }
+    function renderDetail(data, isR) { const sA = isAdmin && !isR; document.getElementById('detailHead').innerHTML = buildDetailedTableHeader(isR, sA); document.getElementById('detailBody').innerHTML = data.length ? data.map(r => buildDetailRowHtml(r, isR, sA)).join('') : `<tr><td colspan="30" class="center">No records found.</td></tr>`; }
     function openGroupDetailModal(g, isS) {
       const isR = document.getElementById('fPeriodMode').value==='range', offs = currentFilteredData.filter(r => isS ? normSub(r.subDivision)===normSub(g) : normDiv(r.division)===normDiv(g));
       document.getElementById('groupModalTitle').textContent = `${g} — Detailed Report (${offs.length} Offices)`;
       document.getElementById('groupModalHead').innerHTML = buildDetailedTableHeader(isR, false);
-      document.getElementById('groupModalBody').innerHTML = offs.length ? offs.map(r => buildDetailRowHtml(r, isR, false)).join('') : `<tr><td colspan="25" class="center">No offices found.</td></tr>`;
+      document.getElementById('groupModalBody').innerHTML = offs.length ? offs.map(r => buildDetailRowHtml(r, isR, false)).join('') : `<tr><td colspan="30" class="center">No offices found.</td></tr>`;
       document.getElementById('groupDetailModal').classList.add('open');
     }
 
