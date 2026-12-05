@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preload" as="image" href="loader_bg.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="portal_bg.webp">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     :root { --ip-red:#b91c1c; --ip-red-dark:#7f1d1d; --ip-red-light:#fef2f2; --ip-gold:#f59e0b; --ip-gold-bright:#fbbf24; --ip-gold-soft:#fffbeb; --ip-navy:#1e3a8a; --saffron:#ff9933; --india-green:#138808; --bg:#f4f1ee; --surface:rgba(255,255,255,0.96); --surface-alt:rgba(250,248,245,0.94); --input-bg:#fff; --border:#e5dfd8; --shadow-edge:#ddd4ca; --text:#111827; --muted:#4b5563; --red:#b91c1c; --red-bg:#fee2e2; --control-bg:linear-gradient(135deg,#fffbeb,#fef2f2); --tfoot-bg:#fef2f2; --hover-row:#fffbeb; --glow-hover:0 0 0 2px rgba(245,158,11,0.52),0 10px 24px rgba(185,28,28,0.20); --text-glow:0 0 10px rgba(245,158,11,0.45); }
     body.bo-theme { --glow-hover:0 0 0 2px rgba(56,189,248,0.55),0 10px 24px rgba(30,58,138,0.24); --text-glow:0 0 10px rgba(56,189,248,0.45); }
@@ -22,43 +24,365 @@
     .hidden { display:none !important; }
 
     /* Loader & 3D Entry Portal */
-    #appLoader { position:fixed; inset:0; z-index:9999; background:radial-gradient(circle,#111c33,#080e1c); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; transition:opacity 0.35s,visibility 0.35s; }
-    #appLoader.fade-out { opacity:0; visibility:hidden; pointer-events:none; }
-    .loader-ring-wrap { position:relative; width:64px; height:64px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-    .loader-ring { position:absolute; inset:0; border-radius:50%; border:4px solid rgba(245,158,11,0.22); border-top-color:#f59e0b; border-left-color:#fbbf24; animation:ipSpin 1s linear infinite; }
-    .loader-ip-text { font-family:Cambria,serif; font-size:17px; font-weight:700; color:#f59e0b; }
-    .loader-brand { font-family:Cambria,serif; font-size:22px; font-weight:700; color:#fbbf24; letter-spacing:1.4px; margin-bottom:6px; }
-    .loader-title { font-size:15.5px; font-weight:700; color:#f8fafc; margin-bottom:4px; }
-    .loader-sub { font-size:13px; color:#94a3b8; }
-    @keyframes ipSpin { to { transform:rotate(360deg); } }
+    .bg-stage {
+      position:fixed; inset:0;
+      width:100%; height:100dvh;
+      overflow:hidden;
+    }
+    .bg-stage::before {
+      content:""; position:fixed; inset:-28px; z-index:0; pointer-events:none;
+      background-position:center center; background-size:cover; background-repeat:no-repeat;
+      filter:blur(24px) brightness(0.68) saturate(1.12);
+      transform:scale(1.06);
+    }
+    .bg-stage::after {
+      content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+      background-position:center center; background-size:contain; background-repeat:no-repeat;
+    }
 
-    #entryPortal { position:fixed; inset:0; z-index:9000; overflow-y:auto; background:radial-gradient(circle at 18% 18%,rgba(185,28,28,0.36),transparent 44%),radial-gradient(circle at 82% 82%,rgba(30,58,138,0.44),transparent 46%),linear-gradient(155deg,#090e1c,#111827 52%,#1a0b10); color:#f8fafc; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px; transition:opacity 0.35s,transform 0.35s,visibility 0.35s; }
+    /* 1. Loading Dashboard */
+    #appLoader {
+      z-index:9999;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center;
+      padding:max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      overflow-y:auto;
+      background:#090e1c;
+      transition:opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #appLoader::before, #appLoader::after { background-image:url('loader_bg.webp'); }
+    #appLoader::after { filter:none; }
+    #appLoader.fade-out { opacity:0; visibility:hidden; pointer-events:none; }
+
+    .loader-scrim {
+      position:fixed; inset:0; z-index:2; pointer-events:none;
+      background:radial-gradient(ellipse at 50% 62%, rgba(20, 42, 18, 0.28) 0%, rgba(148, 96, 40, 0.12) 48%, rgba(24, 38, 60, 0.26) 100%);
+    }
+    .loader-panel {
+      position:relative; z-index:3;
+      width:min(475px, 92vw);
+      margin-top:clamp(96px, 16vh, 170px);
+      border-radius:22px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 224, 150, 0.24) 0%, transparent 62%),
+        linear-gradient(160deg, rgba(36, 52, 76, 0.60) 0%, rgba(124, 78, 34, 0.50) 46%, rgba(26, 56, 24, 0.72) 100%);
+      backdrop-filter:blur(16px) saturate(1.35);
+      -webkit-backdrop-filter:blur(16px) saturate(1.35);
+      border:1.5px solid rgba(253, 220, 134, 0.72);
+      box-shadow:
+        0 24px 56px rgba(12, 24, 14, 0.56),
+        0 0 38px rgba(245, 184, 84, 0.26),
+        inset 0 1px 0 rgba(255, 246, 218, 0.45);
+      padding:24px 30px 21px;
+      display:flex; flex-direction:column; align-items:center;
+      animation:loaderFadeIn 0.55s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes loaderFadeIn {
+      from { opacity:0; transform:translateY(12px) scale(0.98); }
+      to { opacity:1; transform:translateY(0) scale(1); }
+    }
+    .loader-tiranga {
+      position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%);
+    }
+    .loader-ring-wrap {
+      position:relative; width:70px; height:70px;
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:14px;
+    }
+    .loader-ring-outer {
+      position:absolute; inset:0; border-radius:50%;
+      border:3px solid rgba(251, 191, 36, 0.18);
+      border-top-color:#fbbf24; border-right-color:#f59e0b;
+      animation:ipSpin 1.15s cubic-bezier(0.55, 0.25, 0.45, 0.75) infinite;
+    }
+    .loader-ring-inner {
+      position:absolute; inset:8px; border-radius:50%;
+      border:2.5px solid rgba(255, 244, 214, 0.20);
+      border-bottom-color:#4ade80; border-left-color:#60a5fa;
+      animation:ipSpinRev 1.6s linear infinite;
+    }
+    .loader-ip-badge {
+      width:42px; height:42px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #b91c1c, #7f1d1d);
+      border:1.5px solid rgba(253, 224, 71, 0.85);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 0 18px rgba(251, 191, 36, 0.32);
+    }
+    .loader-ip-text {
+      font-family:Cambria,serif; font-size:16px; font-weight:800; color:#fef08a; letter-spacing:0.6px;
+    }
+    @keyframes ipSpin { to { transform:rotate(360deg); } }
+    @keyframes ipSpinRev { to { transform:rotate(-360deg); } }
+    .loader-eyebrow {
+      font-family:Cambria,serif;
+      font-size:clamp(9.5px, 2.3vw, 11px); font-weight:700; letter-spacing:1.8px; text-transform:uppercase;
+      color:#fde68a; margin-bottom:5px;
+    }
+    .loader-title {
+      font-family:Cambria,serif;
+      font-size:clamp(17px, 4.2vw, 21px); font-weight:700; color:#ffffff;
+      text-shadow:0 2px 8px rgba(0, 0, 0, 0.4);
+      margin-bottom:4px; line-height:1.25;
+    }
+    .loader-hindi {
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:clamp(12.5px, 3.2vw, 14px); font-weight:700; color:#fef08a;
+      margin-bottom:16px;
+    }
+    .loader-bar-track {
+      width:100%; height:6px; border-radius:999px;
+      background:rgba(255, 255, 255, 0.14);
+      overflow:hidden; margin-bottom:12px;
+      box-shadow:inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+    .loader-bar-fill {
+      width:44%; height:100%; border-radius:999px;
+      background:linear-gradient(90deg, #f59e0b, #fde047 50%, #4ade80);
+      box-shadow:0 0 14px rgba(251, 191, 36, 0.72);
+      animation:loaderGlide 1.6s ease-in-out infinite;
+    }
+    @keyframes loaderGlide {
+      0% { transform:translateX(-110%); }
+      50% { transform:translateX(120%); }
+      100% { transform:translateX(260%); }
+    }
+    .loader-status {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      font-family:Cambria,serif; font-size:clamp(11.5px, 2.9vw, 12.5px); color:#fef9c3;
+      letter-spacing:0.2px; line-height:1.3;
+    }
+    .loader-dot {
+      width:8px; height:8px; flex-shrink:0; border-radius:50%;
+      background:#22c55e; box-shadow:0 0 10px #22c55e;
+      animation:dotPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.45; transform:scale(0.8); }
+    }
+
+    /* 2. Option Selection Portal */
+    #entryPortal {
+      z-index:9000;
+      background:#090e1c;
+      color:#f8fafc;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:clamp(76px, 12vh, 128px) 18px clamp(34px, 5.5vh, 58px);
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+      transition:opacity 0.4s, transform 0.4s, visibility 0.4s;
+    }
+    #entryPortal::before, #entryPortal::after { background-image:url('portal_bg.webp'); }
+    #entryPortal::after { filter:none; }
     #entryPortal.portal-hidden { opacity:0; transform:scale(1.03); visibility:hidden; pointer-events:none; }
-    .portal-tiranga { position:fixed; top:0; left:0; right:0; height:5px; z-index:9005; background:linear-gradient(90deg,var(--saffron) 33.3%,#fff 33.3%,#fff 66.6%,var(--india-green) 66.6%); }
-    .portal-inner { width:100%; max-width:1200px; margin:auto; text-align:center; }
-    .portal-header { margin-bottom:14px; }
-    .portal-emblem-row { display:inline-flex; align-items:center; gap:8px; padding:4px 13px; border-radius:20px; background:rgba(185,28,28,0.30); border:1px solid rgba(251,191,36,0.65); color:#fef08a; font-family:'Noto Sans Devanagari',Cambria,sans-serif; font-size:13px; font-weight:700; margin-bottom:6px; }
-    .portal-title { font-family:Cambria,'Noto Sans Devanagari',serif; font-size:22px; font-weight:700; color:#fff; margin-bottom:3px; }
-    .portal-hindi-tagline { font-family:'Noto Sans Devanagari',sans-serif; font-size:14px; font-weight:700; color:#fde047; margin-bottom:2px; }
-    .portal-subtitle { font-size:12.5px; color:#cbd5e1; }
-    .portal-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; perspective:1200px; }
-    @media (max-width:860px) { .portal-grid { grid-template-columns:1fr; gap:14px; } }
-    .portal-card-3d { --rx:0deg; --ry:0deg; position:relative; border-radius:16px; padding:12px 14px 14px; cursor:pointer; transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition:transform 0.2s,box-shadow 0.25s,border-color 0.25s; border:2px solid rgba(251,191,36,0.52); box-shadow:0 20px 42px rgba(0,0,0,0.52); overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; }
-    .portal-card-3d:hover { border-color:#fde047; box-shadow:0 26px 54px rgba(0,0,0,0.68),0 0 28px rgba(251,191,36,0.36); }
-    .portal-card-dbu { background:linear-gradient(155deg,#7f1d1d,#991b1b 48%,#450a0a); }
-    .portal-card-sdbu { background:linear-gradient(155deg,#1e3a8a,#1d4ed8 48%,#0f172a); }
-    .portal-top-row { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
-    .portal-perf-pill { padding:3px 10px; border-radius:18px; background:rgba(0,0,0,0.34); border:1px solid rgba(251,191,36,0.70); color:#fde68a; font-family:Cambria,serif; font-size:13px; font-weight:700; }
-    .portal-mini-slogan { font-family:'Noto Sans Devanagari',sans-serif; font-size:12px; font-weight:700; color:#fef3c7; background:rgba(255,255,255,0.13); padding:2px 9px; border-radius:12px; }
-    .portal-photo-stage { position:relative; width:100%; height:285px; border-radius:12px; overflow:hidden; border:2px solid rgba(253,224,71,0.68); margin-bottom:10px; background:rgba(0,0,0,0.35); display:flex; align-items:center; justify-content:center; }
-    .portal-photo-stage img { width:100%; height:100%; object-fit:contain; transition:transform 0.35s; }
-    .portal-card-3d:hover .portal-photo-stage img { transform:scale(1.04); }
-    .portal-logo-badge { position:absolute; top:7px; left:7px; background:rgba(153,27,27,0.92); border:1px solid #fde047; padding:2px 8px; border-radius:7px; color:#fff; font-family:'Noto Sans Devanagari',sans-serif; font-size:11px; font-weight:700; }
-    .portal-gold-seal { position:absolute; bottom:7px; right:7px; background:radial-gradient(circle at 30% 30%,#fef08a,#d97706 72%,#78350f); color:#3b0707; border:1px solid #fef9c3; border-radius:16px; padding:3px 9px; font-family:'Noto Sans Devanagari',sans-serif; font-size:11px; font-weight:800; }
-    .portal-card-heading { font-family:Cambria,'Noto Sans Devanagari',serif; font-size:16.5px; font-weight:700; color:#fff; margin-bottom:5px; }
-    .portal-slogan-box { font-family:'Noto Sans Devanagari',sans-serif; font-size:13px; font-weight:700; color:#fef08a; background:rgba(0,0,0,0.26); border-left:3px solid #fbbf24; border-right:3px solid #fbbf24; border-radius:8px; padding:6px 10px; margin-bottom:10px; }
-    .portal-enter-btn { width:100%; padding:8px 12px; border-radius:8px; background:linear-gradient(180deg,#fde047,#f59e0b); color:#451a03; font-family:Cambria,serif; font-size:14px; font-weight:700; box-shadow:0 3px 0 #92400e; }
-    .portal-footer-note { margin-top:12px; font-family:'Noto Sans Devanagari',Cambria,serif; font-size:12.5px; color:#cbd5e1; }
+
+    .portal-inner {
+      position:relative; z-index:3;
+      width:100%; max-width:1060px;
+      margin:auto;
+      text-align:center;
+    }
+    .portal-grid {
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:24px;
+      perspective:1300px;
+      align-items:stretch;
+    }
+    .card-glide-wrap {
+      animation:cardIdleGlide 5.2s ease-in-out infinite;
+      will-change:transform;
+    }
+    .card-glide-wrap.delay-2 { animation-delay:-2.6s; }
+    .card-glide-wrap:hover { animation-play-state:paused; }
+    @keyframes cardIdleGlide {
+      0%, 100% { transform:translateY(0px); }
+      50% { transform:translateY(-8px); }
+    }
+    .portal-card-3d {
+      --rx:0deg; --ry:0deg; --mx:50%; --my:50%; --lift:0px; --scale:1;
+      position:relative;
+      height:100%;
+      border-radius:16px;
+      padding:13px 15px 13px;
+      cursor:pointer;
+      transform-style:preserve-3d;
+      transform:perspective(1100px) translateY(var(--lift)) scale(var(--scale)) rotateX(var(--rx)) rotateY(var(--ry));
+      transition:box-shadow 0.35s cubic-bezier(0.22,1,0.36,1), border-color 0.3s ease;
+      border:2px solid rgba(251, 191, 36, 0.78);
+      box-shadow:0 20px 42px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      overflow:hidden;
+      display:flex; flex-direction:column; justify-content:space-between; gap:9px;
+      text-align:center;
+      will-change:transform;
+    }
+    .portal-card-3d::before {
+      content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+      background:radial-gradient(circle 260px at var(--mx) var(--my), rgba(255,255,255,0.26), rgba(253,224,71,0.08) 45%, transparent 72%);
+      opacity:0; transition:opacity 0.3s ease;
+    }
+    .portal-card-3d:hover::before { opacity:1; }
+    .portal-card-3d::after {
+      content:""; position:absolute; top:-20%; bottom:-20%; left:-130%; width:65%; z-index:3; pointer-events:none;
+      background:linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.06) 35%, rgba(254,240,138,0.30) 50%, rgba(255,255,255,0.06) 65%, transparent 100%);
+      transform:skewX(-20deg);
+      animation:cardSheenGlide 5.5s ease-in-out infinite;
+    }
+    .portal-card-3d:hover::after { animation:cardSheenHover 0.9s cubic-bezier(0.22,1,0.36,1) 1; }
+    @keyframes cardSheenGlide { 0%, 62% { left:-130%; } 100% { left:160%; } }
+    @keyframes cardSheenHover { 0% { left:-130%; } 100% { left:160%; } }
+    .portal-card-3d:hover {
+      border-color:#fef08a;
+      box-shadow:0 28px 56px rgba(0,0,0,0.70), 0 0 32px rgba(251,191,36,0.48), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .portal-card-dbu { background:linear-gradient(155deg, rgba(127,29,29,0.91), rgba(153,27,27,0.89) 48%, rgba(69,10,10,0.94)); }
+    .portal-card-sdbu { background:linear-gradient(155deg, rgba(30,58,138,0.91), rgba(29,78,216,0.89) 48%, rgba(15,23,42,0.94)); }
+
+    .portal-top-row {
+      position:relative; z-index:4;
+      display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:8px;
+      transform:translateZ(24px);
+    }
+    .portal-perf-pill {
+      padding:4px 11px; border-radius:18px;
+      background:rgba(0,0,0,0.42); border:1.5px solid rgba(251,191,36,0.85);
+      color:#fde68a; font-family:Cambria,serif; font-size:13.5px; font-weight:800; white-space:nowrap;
+      letter-spacing:0.2px;
+    }
+    .portal-card-heading {
+      text-align:center;
+      font-family:'Noto Sans Devanagari',Cambria,serif;
+      font-size:17px; font-weight:800; color:#ffffff;
+      text-shadow:0 2px 5px rgba(0,0,0,0.48);
+      line-height:1.22;
+    }
+    .portal-mini-slogan {
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:13px; font-weight:700; color:#fef9c3;
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(254,243,199,0.34);
+      padding:4px 10px; border-radius:14px; white-space:nowrap;
+    }
+    .portal-photo-stage {
+      position:relative; z-index:4;
+      width:100%; aspect-ratio:16 / 9; height:auto; max-height:clamp(190px, 31vh, 276px);
+      border-radius:11px; overflow:hidden;
+      border:2px solid rgba(253,224,71,0.78);
+      background:rgba(0,0,0,0.28);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 10px 22px rgba(0,0,0,0.42);
+      transform:translateZ(30px);
+    }
+    .portal-photo-stage img {
+      width:100%; height:100%; display:block;
+      object-fit:cover; object-position:center 22%;
+      transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .portal-card-3d:hover .portal-photo-stage img { transform:scale(1.05); }
+    .portal-slogan-box {
+      position:relative; z-index:4;
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:15px; font-weight:800; line-height:1.38;
+      color:#fef08a; background:rgba(0,0,0,0.30);
+      border-left:3.5px solid #fbbf24; border-right:3.5px solid #fbbf24;
+      border-radius:8px; padding:7px 12px;
+      text-shadow:0 1px 3px rgba(0,0,0,0.45);
+      transform:translateZ(18px);
+    }
+    .portal-enter-btn {
+      position:relative; z-index:4;
+      align-self:center;
+      width:auto; min-width:230px; max-width:80%;
+      padding:6px 18px;
+      border-radius:8px;
+      background:linear-gradient(180deg, #ffffff 0%, #f8fafc 65%, #e2e8f0 100%);
+      color:#1e293b;
+      border:1.5px solid #ffffff;
+      font-family:Cambria,serif; font-size:12.5px; font-weight:800;
+      letter-spacing:0.2px;
+      box-shadow:0 3px 0 #cbd5e1, 0 7px 16px rgba(0,0,0,0.36), inset 0 1px 0 #ffffff;
+      transform:translateZ(26px);
+      transition:filter 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .portal-card-3d:hover .portal-enter-btn {
+      background:linear-gradient(180deg, #ffffff 0%, #ffffff 70%, #f1f5f9 100%);
+      box-shadow:0 3px 0 #cbd5e1, 0 0 18px rgba(255,255,255,0.65), 0 8px 18px rgba(0,0,0,0.38);
+    }
+    .portal-select-prompt {
+      position:relative;
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      margin-top:14px;
+      padding:6px 17px;
+      border-radius:999px;
+      background:linear-gradient(135deg, #fffbeb 0%, #fde047 50%, #f59e0b 100%);
+      border:2px solid #ffffff;
+      box-shadow:
+        0 0 0 2px rgba(185, 28, 28, 0.85),
+        0 8px 20px rgba(0, 0, 0, 0.52),
+        0 0 20px rgba(253, 224, 71, 0.78);
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:13px; font-weight:800; color:#450a0a;
+      text-shadow:0 1px 0 rgba(255, 255, 255, 0.65);
+      letter-spacing:0.15px;
+      line-height:1.3;
+      animation:promptPulse 2.4s ease-in-out infinite;
+    }
+    .prompt-hand { display:inline-block; font-size:15px; animation:handBounce 1.25s ease-in-out infinite; }
+    @keyframes promptPulse {
+      0%, 100% { transform:scale(1); box-shadow:0 0 0 2px rgba(185,28,28,0.85), 0 8px 20px rgba(0,0,0,0.52), 0 0 18px rgba(253,224,71,0.72); }
+      50% { transform:scale(1.02); box-shadow:0 0 0 3px rgba(220,38,38,0.95), 0 10px 24px rgba(0,0,0,0.56), 0 0 28px rgba(253,224,71,0.95); }
+    }
+    @keyframes handBounce { 0%, 100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+
+    /* Responsive Portal & Loader Rules */
+    @media (max-width:1100px) {
+      .portal-top-row { grid-template-columns:1fr; justify-items:center; gap:5px; }
+    }
+    @media (max-aspect-ratio:1/1) {
+      .bg-stage::after { background-size:100% auto; background-position:center top; }
+    }
+    @media (max-width:768px) {
+      #appLoader { align-items:center; padding:max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)); }
+      .loader-panel { width:min(420px, 94vw); margin-top:clamp(54px, 14vw, 100px); padding:20px 18px 18px; border-radius:18px; }
+      .loader-ring-wrap { width:60px; height:60px; margin-bottom:12px; }
+      .loader-ip-badge { width:36px; height:36px; }
+      .loader-ip-text { font-size:14.5px; }
+      .loader-hindi { margin-bottom:14px; }
+      #entryPortal { justify-content:flex-start; padding:clamp(74px, 19vw, 122px) 12px max(28px, env(safe-area-inset-bottom)); }
+      .portal-inner { max-width:450px; }
+      .portal-grid { grid-template-columns:1fr; gap:14px; }
+      .card-glide-wrap { animation:none; }
+      .portal-card-3d { padding:11px 12px 11px; gap:8px; border-radius:14px; }
+      .portal-perf-pill { font-size:12.5px; padding:3px 10px; }
+      .portal-card-heading { font-size:16px; }
+      .portal-mini-slogan { font-size:12px; padding:3px 9px; }
+      .portal-photo-stage { aspect-ratio:16 / 9; height:auto; max-height:none; border-radius:10px; }
+      .portal-slogan-box { font-size:13.5px; padding:6px 10px; }
+      .portal-enter-btn { min-width:205px; padding:6px 15px; font-size:12px; }
+      .portal-select-prompt { margin-top:12px; padding:6px 12px; font-size:11.5px; border-radius:14px; width:auto; max-width:96%; }
+      .prompt-hand { font-size:14px; }
+    }
+    @media (max-width:390px) {
+      .loader-panel { padding:16px 14px 15px; }
+      .portal-photo-stage { aspect-ratio:16 / 9; height:auto; }
+      .portal-slogan-box { font-size:12.5px; }
+      .portal-select-prompt { font-size:11px; padding:5px 10px; }
+    }
+    @media (max-height:540px) and (orientation:landscape) {
+      #appLoader { align-items:flex-start; padding-top:16px; }
+      .loader-panel { margin-top:22px; padding:14px 20px; }
+      .loader-ring-wrap { width:50px; height:50px; margin-bottom:8px; }
+      .loader-ip-badge { width:32px; height:32px; }
+      .loader-hindi { margin-bottom:10px; }
+      #entryPortal { justify-content:flex-start; padding:56px 14px 24px; }
+      .portal-photo-stage { max-height:145px; }
+    }
+    @media (hover:none), (pointer:coarse) {
+      .portal-card-3d, .card-glide-wrap { transform:none !important; will-change:auto !important; }
+      .portal-card-3d::before { display:none; }
+    }
 
     /* Mobile Mode */
     body.mobile-view { padding:6px; overflow-x:hidden; font-size:13.5px; }
@@ -427,38 +751,61 @@
   </style>
 </head>
 <body class="portal-open">
-  <div id="appLoader"><div class="loader-ring-wrap"><div class="loader-ring"></div><span class="loader-ip-text">IP</span></div><div class="loader-brand">INDIA POST</div><div class="loader-title">Loading Anubandh Dashboard – Ajmer Region...</div><div class="loader-sub">Fetching live operational data from Google Sheets</div></div>
+  <div id="appLoader" class="bg-stage">
+    <div class="loader-scrim"></div>
+    <div class="loader-panel">
+      <div class="loader-tiranga"></div>
+      <div class="loader-ring-wrap">
+        <div class="loader-ring-outer"></div>
+        <div class="loader-ring-inner"></div>
+        <div class="loader-ip-badge"><span class="loader-ip-text">IP</span></div>
+      </div>
+      <div class="loader-eyebrow">Department of Posts • Southern Region, Ajmer</div>
+      <div class="loader-title">Anubandh Performance Dashboard</div>
+      <div class="loader-hindi">अनुबंध डाकघर प्रदर्शन पोर्टल</div>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+      <div class="loader-status"><span class="loader-dot"></span><span>Fetching live operational data from Google Sheets...</span></div>
+    </div>
+  </div>
 
-  <div id="entryPortal" role="dialog" aria-modal="true">
-    <div class="portal-tiranga"></div>
+  <div id="entryPortal" class="bg-stage" role="dialog" aria-modal="true">
     <div class="portal-inner">
-      <div class="portal-header">
-        <div class="portal-emblem-row"><span>भारतीय डाक (डाक सेवा - जन सेवा) • Southern Region, Ajmer</span></div>
-        <div class="portal-title">Ajmer Region — अनुबंध डाकघर प्रदर्शन पोर्टल</div>
-        <div class="portal-hindi-tagline">विश्वसनीय | भरोसेमंद | हर जगह • भारतीय डाक – मुस्कान पहुँचाते हुए</div>
-        <div class="portal-subtitle">कृपया देखने के लिए रिपोर्ट चुनें • Select Performance Report</div>
-      </div>
       <div class="portal-grid">
-        <div class="portal-card-3d portal-card-dbu" tabindex="0" onclick="enterDashboard('HOSO')">
-          <div>
-            <div class="portal-top-row"><span class="portal-perf-pill">🏛️ DBU Performance</span><span class="portal-mini-slogan">सेवा ही संकल्प, विश्वास ही पहचान</span></div>
-            <div class="portal-photo-stage"><img src="so_card.jpg" alt="HO/SO" onerror="this.style.display='none'"><div class="portal-logo-badge">भारतीय डाक</div><div class="portal-gold-seal">★ साथ मिलकर हम हासिल करें और अधिक</div></div>
-            <div class="portal-card-heading">प्रधान एवं उप डाकघर</div>
+        <div class="card-glide-wrap">
+          <div class="portal-card-3d portal-card-dbu" tabindex="0" role="button" onclick="enterDashboard('HOSO')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterDashboard('HOSO');}">
+            <div class="portal-top-row">
+              <span class="portal-perf-pill">🏛️ DBU Performance</span>
+              <div class="portal-card-heading">प्रधान एवं उप डाकघर</div>
+              <span class="portal-mini-slogan">सेवा ही संकल्प, विश्वास ही पहचान</span>
+            </div>
+            <div class="portal-photo-stage">
+              <img src="so_card.webp" decoding="async" alt="DBU — प्रधान एवं उप डाकघर">
+            </div>
             <div class="portal-slogan-box">“प्रत्येक एस.ओ. एक लाभकारी और व्यवसाय-उन्मुख कार्यालय बने”</div>
+            <div class="portal-enter-btn">Open DBU (HOs / SOs) Dashboard →</div>
           </div>
-          <div class="portal-enter-btn">Open DBU (HOs / SOs) Dashboard →</div>
         </div>
-        <div class="portal-card-3d portal-card-sdbu" tabindex="0" onclick="enterDashboard('BO')">
-          <div>
-            <div class="portal-top-row"><span class="portal-perf-pill">🏘️ SDBU Performance</span><span class="portal-mini-slogan">मेरा गाँव... मेरा डाकघर...</span></div>
-            <div class="portal-photo-stage"><img src="bo_card.jpg" alt="BO" onerror="this.style.display='none'"><div class="portal-logo-badge">अनुबंध शाखा डाकघर</div><div class="portal-gold-seal">★ ग्रामीण समुदाय से सीधा जुड़ाव</div></div>
-            <div class="portal-card-heading">शाखा डाकघर</div>
+
+        <div class="card-glide-wrap delay-2">
+          <div class="portal-card-3d portal-card-sdbu" tabindex="0" role="button" onclick="enterDashboard('BO')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterDashboard('BO');}">
+            <div class="portal-top-row">
+              <span class="portal-perf-pill">🏘️ SDBU Performance</span>
+              <div class="portal-card-heading">शाखा डाकघर</div>
+              <span class="portal-mini-slogan">मेरा गाँव... मेरा डाकघर...</span>
+            </div>
+            <div class="portal-photo-stage">
+              <img src="bo_card.webp" decoding="async" alt="SDBU — अनुबंध शाखा डाकघर">
+            </div>
             <div class="portal-slogan-box">“अनुबंध से शाखा डाकघर बने गाँव के विकास का विश्वसनीय साथी”</div>
+            <div class="portal-enter-btn">Open SDBU (BOs) Dashboard →</div>
           </div>
-          <div class="portal-enter-btn">Open SDBU (BOs) Dashboard →</div>
         </div>
       </div>
-      <div class="portal-footer-note">कार्यालय पोस्टमास्टर जनरल, दक्षिणी क्षेत्र, अजमेर • राजस्थान परिमण्डल • भारतीय डाक</div>
+
+      <div class="portal-select-prompt">
+        <span class="prompt-hand">👆</span>
+        <span>कृपया संबंधित डैशबोर्ड खोलने के लिए ऊपर दिए गए विकल्पों में से किसी एक का चयन करें</span>
+      </div>
     </div>
   </div>
 
@@ -772,14 +1119,69 @@
       if (btn) btn.textContent = isHidden ? '▸ Expand' : '▾ Collapse';
     }
 
+    const LOADER_STARTED_AT = Date.now();
+    const LOADER_MIN_MS = 2000;
+    let loaderDismissed = false;
+
     function initPortal3DTilt() {
-      document.querySelectorAll('.portal-card-3d').forEach(c => {
-        c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height; c.style.setProperty('--rx',((0.5-y)*12).toFixed(2)+'deg'); c.style.setProperty('--ry',((x-0.5)*14).toFixed(2)+'deg'); });
-        c.addEventListener('mouseleave', () => { c.style.setProperty('--rx','0deg'); c.style.setProperty('--ry','0deg'); });
+      const isTouch = window.matchMedia('(hover:none), (pointer:coarse)').matches;
+      if (isTouch) return;
+      document.querySelectorAll('.portal-card-3d').forEach(card => {
+        const state = { rx:0, ry:0, trx:0, try:0, lift:0, tlift:0, scale:1, tscale:1, raf:null };
+        function tick() {
+          state.rx += (state.trx - state.rx) * 0.11;
+          state.ry += (state.try - state.ry) * 0.11;
+          state.lift += (state.tlift - state.lift) * 0.12;
+          state.scale += (state.tscale - state.scale) * 0.12;
+          card.style.setProperty('--rx', state.rx.toFixed(2) + 'deg');
+          card.style.setProperty('--ry', state.ry.toFixed(2) + 'deg');
+          card.style.setProperty('--lift', state.lift.toFixed(2) + 'px');
+          card.style.setProperty('--scale', state.scale.toFixed(4));
+          const done = Math.abs(state.trx - state.rx) < 0.02 && Math.abs(state.try - state.ry) < 0.02 && Math.abs(state.tlift - state.lift) < 0.05 && Math.abs(state.tscale - state.scale) < 0.0005;
+          state.raf = done ? null : requestAnimationFrame(tick);
+        }
+        function wake() { if (!state.raf) state.raf = requestAnimationFrame(tick); }
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          state.trx = (0.5 - y) * 16;
+          state.try = (x - 0.5) * 18;
+          state.tlift = -10;
+          state.tscale = 1.03;
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          wake();
+        });
+        card.addEventListener('mouseleave', () => {
+          state.trx = 0; state.try = 0; state.tlift = 0; state.tscale = 1;
+          wake();
+        });
       });
     }
-    function enterDashboard(t) { document.getElementById('reportToggle').checked = (t==='BO'); onToggleChange(); const p = document.getElementById('entryPortal'); if (p) { p.classList.add('portal-hidden'); setTimeout(() => p.style.display='none', 380); } document.body.classList.remove('portal-open'); window.scrollTo(0,0); }
-    function hideLoader() { const el = document.getElementById('appLoader'); if (el && !el.classList.contains('fade-out')) { el.classList.add('fade-out'); setTimeout(() => el.style.display='none', 380); } }
+    function enterDashboard(t) {
+      document.getElementById('reportToggle').checked = (t === 'BO');
+      onToggleChange();
+      const p = document.getElementById('entryPortal');
+      if (p) {
+        p.classList.add('portal-hidden');
+        setTimeout(() => p.remove(), 420);
+      }
+      document.body.classList.remove('portal-open');
+      window.scrollTo(0, 0);
+    }
+    function hideLoader(forceNow) {
+      if (loaderDismissed) return;
+      const el = document.getElementById('appLoader');
+      if (!el || el.classList.contains('fade-out')) return;
+      const elapsed = Date.now() - LOADER_STARTED_AT;
+      const wait = forceNow ? 0 : Math.max(0, LOADER_MIN_MS - elapsed);
+      loaderDismissed = true;
+      setTimeout(() => {
+        el.classList.add('fade-out');
+        setTimeout(() => el.remove(), 460);
+      }, wait);
+    }
     function initDisplayPreferences() { try { if (localStorage.getItem('ajmer_dash_theme')==='dark') document.body.classList.add('dark-mode'); const v = localStorage.getItem('ajmer_dash_view'); if (v==='mobile'||(!v && window.innerWidth<=680)) document.body.classList.add('mobile-view'); } catch(e){} updatePreferenceButtons(); }
     function updatePreferenceButtons() { document.getElementById('btnViewMode').textContent = document.body.classList.contains('mobile-view') ? '🖥️ Desktop' : '📱 Mobile'; document.getElementById('btnThemeMode').textContent = isDarkMode() ? '☀️ Light' : '🌙 Dark'; }
     function toggleViewMode() { document.body.classList.toggle('mobile-view'); try { localStorage.setItem('ajmer_dash_view', document.body.classList.contains('mobile-view')?'mobile':'desktop'); } catch(e){} updatePreferenceButtons(); }
@@ -1337,7 +1739,7 @@
     function deleteRec(id, nm) { if (!confirm(`Delete ${nm}?`)) return; google.script.run.withSuccessHandler(res => { activeRecords=normalizeRecords(res.records); if (getActiveEditWeekKey()==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Deleted.','success',2500); }).deleteRecord(adminPasscode, id, getActiveEditWeekKey(), reportType); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    setTimeout(hideLoader, 9000);
+    setTimeout(() => hideLoader(true), 9000);
     initPortal3DTilt(); initDisplayPreferences(); initDropdowns(); renderAll(); fetchLatestFromSheet(false); startLiveAutoSync();
   </script>
 </body>
